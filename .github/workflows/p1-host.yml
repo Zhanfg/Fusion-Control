@@ -1,0 +1,20 @@
+name: Fusion Control P1 host
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Rust toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt,clippy
+      - name: Check format
+        run: cargo +1.85.1 fmt --check
+      - name: Lint all targets
+        run: cargo +1.85.1 clippy --locked --all-targets -- -D warnings
+      - name: Run unprivileged host tests
+        run: cargo +1.85.1 test --locked --all-targets

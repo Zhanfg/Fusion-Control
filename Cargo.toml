@@ -1,0 +1,17 @@
+[package]
+name = "fusion-control"
+version = "0.1.0-dev"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[lib]
+path = "core/src/lib.rs"
+
+[[bin]]
+name = "fusionctl"
+path = "cli/src/main.rs"
