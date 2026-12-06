@@ -2,6 +2,15 @@
 
 更新：2026-12-06
 
+## OEM 候选开发已启动（2026-12-06）
+
+- 新公开源码 fork [Zhanfg/Fusion-V3-Kernel](https://github.com/Zhanfg/Fusion-V3-Kernel/tree/fusion-v3/oem-6.6.144-candidate)，从 palazik 固定提交 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b 建立独立候选分支；没有继承旧自研源码。
+- 新控制分支 [integration/fusion-v3-oem-refresh](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-oem-refresh) @ d6719ccb3a778947b506102160390aa60917ba59，固定 OEM、ACK LTS 新旧提交；CI 执行源码差异统计、三方 patch 试应用与冲突留档，不自动提交。
+- [审计 CI #47655117330](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47655117330) 首次查询 in_progress。尚未合并源码、完成编译或真机验证。
+- 官方缺失四提交包括 ABI、F2FS、UFS、CFI 与厂商 hooks；最新 OEM 同步提交本身变动 79062 行，须拆解审查，禁止整体盲目 cherry-pick。
+- 6.12.23 @ d9053b90 来自 CPH2745/2747/2749 与 PLK110 官方源码；6.12.90 @ 8dd99e80 明确将所有冲突选为 Google 侧，保留 6.6.142 仅作祖先。两次 6.12.23 测试 CI 成功（29354511678、29355221684），未取得可验证产物或 PJZ110 启动证据。研究 NTSYNC、SCX/EEVDF、ZRAM ioctl/压缩后端、Gunyah/pKVM；优先独立 backport，不直接更换大版本 KMI。
+- 下次先看 CI 冲突输出，核对厂商差异与 Google 增量；建立完整 OKI 候选编译。纯 ACK CI 仅参考。
+
 ## 最新基线决策（2026-12-06，用户澄清优先）
 
 用户明确要求保留 OnePlusOSS 厂商源码谱系，寻找更新的公开 OnePlus 13 GKI/OKI 衍生实现，再选择性合并 Google 更新，而非以纯 ACK 替换 OEM。下列纯 ACK 工作流降级为参考，不作为设备内核基线。
