@@ -1,18 +1,23 @@
 # Project status
 
+## Current project version (2026-12-06)
+
+Fusion Kernel and Fusion Control independently start at 0.1.0-dev. The previous Fusion V3 label is historical, not a released version. The source fork is now [Fusion-Kernel](https://github.com/Zhanfg/Fusion-Kernel/tree/main); active build control remains OnePlus13-kernel/main. Historical release tags are unchanged. No release has been created. See VERSIONING.md.
+
+
 更新：2026-12-06
 
 ## Branch consolidation (2026-12-06)
 
 - Active control plane moved to [OnePlus13-kernel main](https://github.com/Zhanfg/OnePlus13-kernel/tree/main) @ d633b0750a8bd19ee65bdc8de5cd3367d9e9c6da via fast-forward. Original main retained at archive/legacy-main-20261206; historic files not active build inputs. See [BRANCHES.md](https://github.com/Zhanfg/OnePlus13-kernel/blob/main/BRANCHES.md) for inventory.
 - Removed only two exact duplicate aliases tmp-ignore and ci/accelerate-pjz110-oki; their identical target refs remain. Open PRs, release branches and incompatible/unfinished source branches retained.
-- [Fusion-V3-Kernel main](https://github.com/Zhanfg/Fusion-V3-Kernel/tree/main) is now default, same pinned 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b as candidate; no unreviewed LTS changes merged. Legacy common fork unchanged.
+- [Fusion-V3-Kernel main](https://github.com/Zhanfg/Fusion-Kernel/tree/main) is now default, same pinned 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b as candidate; no unreviewed LTS changes merged. Legacy common fork unchanged.
 - Fresh preflight tests (source pins, shell syntax, negative patch conflict) passed locally and [CI #47655512457](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47655512457) success. Full delta audit #47655117330 is separate, not a build result.
 - Future development starts from current main refs, small review branches only as necessary. Do not reuse old source/patch/config/binaries.
 
 ## OEM 候选开发已启动（2026-12-06）
 
-- 新公开源码 fork [Zhanfg/Fusion-V3-Kernel](https://github.com/Zhanfg/Fusion-V3-Kernel/tree/fusion-v3/oem-6.6.144-candidate)，从 palazik 固定提交 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b 建立独立候选分支；没有继承旧自研源码。
+- 新公开源码 fork [Zhanfg/Fusion-Kernel](https://github.com/Zhanfg/Fusion-Kernel/tree/fusion-v3/oem-6.6.144-candidate)，从 palazik 固定提交 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b 建立独立候选分支；没有继承旧自研源码。
 - 新控制分支 [integration/fusion-v3-oem-refresh](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-oem-refresh) @ d6719ccb3a778947b506102160390aa60917ba59，固定 OEM、ACK LTS 新旧提交；CI 执行源码差异统计、三方 patch 试应用与冲突留档，不自动提交。
 - [审计 CI #47655117330](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47655117330) 首次查询 in_progress。尚未合并源码、完成编译或真机验证。
 - 官方缺失四提交包括 ABI、F2FS、UFS、CFI 与厂商 hooks；最新 OEM 同步提交本身变动 79062 行，须拆解审查，禁止整体盲目 cherry-pick。

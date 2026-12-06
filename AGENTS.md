@@ -9,3 +9,5 @@ Start with [IMPLEMENTATION.md](IMPLEMENTATION.md), [FEATURES.md](FEATURES.md), [
 - Record immutable upstream revisions and licenses before importing code; do not distribute private binaries as source.
 - Use small feature branches/PRs, reproducible tests and documented rollback conditions. Preserve stable branches.
 - Update STATUS.md with actual evidence and blockers at the end of each task. Do not claim tasks completed if only designed.
+
+Follow VERSIONING.md; never infer a release from an internal development label.

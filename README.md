@@ -32,6 +32,8 @@ schemas/       # versioned protocol and configuration
 tests/         # host and device test fixtures
 ```
 
-Related: [Fusion V3 kernel](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-fullstack), [PatchNest](https://github.com/Zhanfg/PatchNest), [KernelPatch-Public](https://github.com/Zhanfg/KernelPatch-Public).
+Related: [Fusion Kernel kernel](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-fullstack), [PatchNest](https://github.com/Zhanfg/PatchNest), [KernelPatch-Public](https://github.com/Zhanfg/KernelPatch-Public).
 
 Public repository; final license selection and component-specific license notices are pending before distributing implementation code.
+
+Current version: **0.1.0-dev**. See [VERSIONING.md](VERSIONING.md).

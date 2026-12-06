@@ -25,7 +25,7 @@ CPU/UTS/version 模拟仅在合法隔离测试或虚拟机中；不实现对真�
 | kpm.catalog | 多 HTTPS 目录、搜索、分类、下载、版本、更新、离线导入、回退；完整性及信任链验证 |
 | kpm.compat | Nova Bridge v2、KernelPatch、KPatch-Next、FolkPatch 的公开 ABI 兼容性研究；不强制所有任意 KPM 兼容 |
 
-## 内核功能（Fusion V3 项目负责源码与构建，Fusion Control 负责能力探测和配置）
+## 内核功能（Fusion Kernel 项目负责源码与构建，Fusion Control 负责能力探测和配置）
 
 | 类别 | 目标能力 |
 |---|---|

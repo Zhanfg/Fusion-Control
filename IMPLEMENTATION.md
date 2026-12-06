@@ -9,7 +9,7 @@
 Fusion Control 是 Android 内核功能兼容层（Root Compatibility Layer / RCL），不是新的 Root 框架，不替换现有 Root 管理器。用户可通过一个普通启动模块、离线 WebUI、CLI 或经授权的第三方 API 管理受支持的内核能力。Root 权限和应用授权仍由已安装的 Root 框架负责；不伪造授权、身份、安全状态或审计记录。
 
 - 目标平台首先为 OnePlus 13 / PJZ110 / SM8750 / ARM64 / 4K pages / ColorOS 17，24 GB RAM + 1 TB 的设备配置作为容量设计参考。实际固件版本、KMI 与模块 CRC 须从目标设备确认。
-- Fusion V3 目标 Linux 6.6.163 或较新兼容版本，不以提高版本号替代原厂兼容性。
+- Fusion Kernel 目标 Linux 6.6.163 或较新兼容版本，不以提高版本号替代原厂兼容性。
 - 兼容其他 Android 设备与内核是可扩展目标；不能承诺每种设备均具备全部功能。
 - 对齐 SpiderDroid 6.6.163 AK3、Sakura v0.2.1 AK3 的可验证功能，以及 SukiSU Nova 的公开能力面；额外补齐虚拟机和容器能力。
 - 闭源原创功能仅进行公开资料研究和合法独立等效设计，不声称还原私有源码或专有算法；未知功能保持待核实。
@@ -32,7 +32,7 @@ WebUI / CLI / third-party client
     | Supported programmable interfaces (eBPF)
     | Native kernel provider / matching standard LKM
           |
- Fusion V3 or another compatible kernel
+ Fusion Kernel or another compatible kernel
 ```
 
 管理界面与底层功能分离；单个 Provider 的不可用不得阻止其他独立功能。内核控制代码用 C，用户态核心及 CLI 优先 Rust，启动脚本 POSIX Shell，WebUI 暂定 TypeScript + Svelte。技术栈为初始设计决策，允许通过 ADR 修订。用户态组件应尽量按需执行、事件驱动，不常驻轮询；本地控制不依赖网络或远程 CDN。
@@ -88,7 +88,7 @@ WebUI 信息架构：总览、权限管理、扩展中心、KPM 商店、模块�
 ## 9. 仓库职责
 
 - Zhanfg/Fusion-Control：RCL、Provider、Root Adapter、启动模块、WebUI、CLI、SDK、协议及配置。
-- Zhanfg/OnePlus13-kernel：Fusion V3 控制工程，integration/fusion-v3-fullstack 分支；完整 OKI 构建、AK3、验收。
+- Zhanfg/OnePlus13-kernel：Fusion Kernel 控制工程，integration/fusion-v3-fullstack 分支；完整 OKI 构建、AK3、验收。
 - ZhanfgBuild/android_kernel_common_oneplus_sm8750：common 源码与内核补丁。
 - Zhanfg/PatchNest：KPM CLI、管理与 catalog。
 - Zhanfg/KernelPatch-Public：核心依赖与 Runtime 研究。
@@ -98,7 +98,7 @@ WebUI 信息架构：总览、权限管理、扩展中心、KPM 商店、模块�
 
 GitHub Actions 首选公开 CI；CircleCI 可作为完整编译备用。预检、宿主单测、实际 Kbuild、ABI/KMI、真机验证分别记录。没有构建产物或真机结果不得声称通过。发布等级：planned / implemented / host-tested / kernel-built / device-tested / stable。完整基线须使用 pinned full OKI manifest，不使用 stub 构建作为刷机产物。
 
-最终交付：Fusion V3 AK3（内核项目），Fusion Control 普通模块 ZIP，CLI/SDK、兼容 Runtime 与独立诊断工具（后四项尽可能随管理模块交付）。现阶段只交付文档与项目骨架，不提供可刷入包。
+最终交付：Fusion Kernel AK3（内核项目），Fusion Control 普通模块 ZIP，CLI/SDK、兼容 Runtime 与独立诊断工具（后四项尽可能随管理模块交付）。现阶段只交付文档与项目骨架，不提供可刷入包。
 
 ## 11. 禁止隐含决策
 

@@ -4,7 +4,7 @@
 
 | 项目 | 研究用途 |
 |---|---|
-| [OnePlus13-kernel](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-fullstack) | Fusion V3 控制工程；已建立预检分支，尚无完整 V3 build |
+| [OnePlus13-kernel](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-fullstack) | Fusion Kernel 控制工程；已建立预检分支，尚无完整 V3 build |
 | [common fork](https://github.com/ZhanfgBuild/android_kernel_common_oneplus_sm8750) | 源码候选；旧合并冲突不能视为完成 |
 | [OnePlusOSS manifest](https://github.com/OnePlusOSS/kernel_manifest) | 完整 OKI 官方基线 |
 | [OnePlusOSS modules/DT](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8750) | 厂商模块、设备树与 KMI |
