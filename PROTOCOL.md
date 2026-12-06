@@ -1,0 +1,40 @@
+# Fusion Control Protocol — draft v1
+
+未实现。本文件定义用户态契约，不固定内核 ioctl 编号，不授权绕过现有 Root 安全模型。
+
+## Capability record
+
+```json
+{
+  "id": "scheduler.bore",
+  "schema_version": 1,
+  "provider": "native",
+  "supported": null,
+  "enabled": null,
+  "requires_reboot": false,
+  "dependencies": [],
+  "conflicts": [],
+  "permission": "kernel.tuning",
+  "verification": "unknown",
+  "last_error": null
+}
+```
+
+supported/enabled 可为 null（未知）；不允许将未知当成 false 或 true。verification: unknown / config / binary / runtime。state: unsupported / unknown / disabled / active / reboot_required / conflict / failed。provider: existing_api / existing_runtime / programmable / lkm / native。对于互斥的编译特性，不提供假装能实时切换的 API。
+
+## Commands (planned)
+
+- status, capabilities, feature get ID, diagnostics, runtime status：只读。
+- plan PROFILE：生成不可隐式执行的变更计划，列出来源、目标、依赖、冲突、风险和需要重启的项目。
+- apply PLAN：重新检查权限、当前状态、计划有效性及并发修改；明确用户确认后执行。
+- rollback TRANSACTION：仅回退本次已记录且可安全恢复的项目。
+
+输出 JSON：schema_version、request_id、ok、result/error。错误必须包含 stable code、简明 message 和可恢复性，不暴露凭据或内核地址。只读接口不需要写权限。输入大小有限制，未知字段/操作失败关闭；不接收任意 shell 命令或任意内核内存访问。
+
+## Transport and authorization
+
+CLI 为参考接口；WebUI 使用管理器支持的受限本地桥接或认证的本地 RPC，不默认开放网络监听。Root Adapter 使用真实现有授权。只读与修改分别授权；模块安装、内核扩展加载等敏感操作不能由远程目录自动触发。所有写入形成事务：probe → validate → snapshot → apply → verify → commit/rollback。无法安全回退的操作明确拒绝或标记需重启。
+
+## Versioning and tests
+
+Major 不兼容；minor 仅向后兼容添加。未知能力可忽略，未知写操作必须拒绝。测试覆盖 schema、权限拒绝、冲突、缺失 provider、参数边界、超时、重复操作、状态回读与可逆变更。内核 ABI 单独版本化，用户态不得以 Root 品牌推断支持。
