@@ -18,3 +18,9 @@ jobs:
         run: cargo +1.85.1 clippy --locked --all-targets -- -D warnings
       - name: Run unprivileged host tests
         run: cargo +1.85.1 test --locked --all-targets
+      - name: Validate P1 JSON contract against CLI output
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-jsonschema
+          cargo +1.85.1 build --locked --bin fusionctl
+          /usr/bin/python3 tests/check_cli_schema.py target/debug/fusionctl

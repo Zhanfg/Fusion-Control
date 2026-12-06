@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fusion Control P1 host CLI responses (v1)",
+  "description": "Snapshot contract for the two implemented config-only commands. Runtime responses are outside this schema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "ok"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "request_id": {
+      "const": null
+    },
+    "ok": {
+      "type": "boolean"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "result"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      },
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/capability"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/capability"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "required": [
+        "error"
+      ],
+      "not": {
+        "required": [
+          "result"
+        ]
+      },
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": [
+        "id",
+        "schema_version",
+        "provider",
+        "supported",
+        "enabled",
+        "requires_reboot",
+        "dependencies",
+        "conflicts",
+        "permission",
+        "verification",
+        "state",
+        "last_error"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "provider": {
+          "const": "native"
+        },
+        "supported": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "enabled": {
+          "const": null
+        },
+        "requires_reboot": {
+          "const": false
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "permission": {
+          "const": "kernel.read"
+        },
+        "verification": {
+          "enum": [
+            "unknown",
+            "config"
+          ]
+        },
+        "state": {
+          "enum": [
+            "unknown",
+            "unsupported"
+          ]
+        },
+        "last_error": {
+          "const": null
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "supported": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verification": {
+                "const": "unknown"
+              },
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "verification": {
+                "const": "config"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "supported": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "unsupported"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "recoverable"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "input_too_large",
+            "invalid_encoding",
+            "input_read_failed",
+            "invalid_config",
+            "conflicting_config",
+            "unknown_feature",
+            "invalid_command"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recoverable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
