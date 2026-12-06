@@ -1,5 +1,12 @@
 # Project status
 
+## 0.1.0-dev first implementation (2026-12-06)
+
+- Active source [Fusion-Kernel](https://github.com/Zhanfg/Fusion-Kernel/tree/main) retains OEM-derived 6.6.144 baseline 7c4d3772. Actual feature branch [feature/container-vm-foundation](https://github.com/Zhanfg/Fusion-Kernel/tree/feature/container-vm-foundation) @ d5185700cdb8b82ca43f3609ebea46e029940e3d updates gki_defconfig with 14 container/VM options. Source Kconfig inspected; final resolved values, KMI, runtime unknown. Preserve HMBIRD and platform hardening; no automatic flashing.
+- Control main @ eb850bd07c784c48264480e6a67b58176d8e064b: freshly retrieved official OnePlus manifest f8e50677, all 35 projects pinned, replace common only with above candidate. Complete sun perf build and final Image IKCONFIG verification. Previous audit #47655117330 failed before patch application with Git shallow file changed; new audit isolates each shallow fetch in separate bare repository with alternates. No conflict resolution or LTS merge claimed.
+- [Control preflight #47656338764](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47656338764) success; [revised LTS audit #47656348007](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47656348007) and [complete OEM candidate build #47656350882](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47656350882) first queried in progress. No flashable release.
+- Next inspect actual CI evidence, resolve LTS/vendor changes per subsystem; port NTSYNC independently after checking upstream ABI/dependencies. Project version stays 0.1.0-dev.
+
 ## Current project version (2026-12-06)
 
 Fusion Kernel and Fusion Control independently start at 0.1.0-dev. The previous Fusion V3 label is historical, not a released version. The source fork is now [Fusion-Kernel](https://github.com/Zhanfg/Fusion-Kernel/tree/main); active build control remains OnePlus13-kernel/main. Historical release tags are unchanged. No release has been created. See VERSIONING.md.
