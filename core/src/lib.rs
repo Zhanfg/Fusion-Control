@@ -1,0 +1,267 @@
+use serde::Serialize;
+
+pub const MAX_CONFIG_BYTES: usize = 1024 * 1024;
+pub const SCHEMA_VERSION: u8 = 1;
+
+#[derive(Clone, Copy)]
+struct Feature {
+    id: &'static str,
+    symbol: &'static str,
+}
+
+const FEATURES: [Feature; 4] = [
+    Feature {
+        id: "container.pid_namespace",
+        symbol: "CONFIG_PID_NS",
+    },
+    Feature {
+        id: "container.user_namespace",
+        symbol: "CONFIG_USER_NS",
+    },
+    Feature {
+        id: "vm.kvm",
+        symbol: "CONFIG_KVM",
+    },
+    Feature {
+        id: "vm.virtio_net",
+        symbol: "CONFIG_VIRTIO_NET",
+    },
+];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Verification {
+    Unknown,
+    Config,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum State {
+    Unsupported,
+    Unknown,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Capability {
+    pub id: &'static str,
+    pub schema_version: u8,
+    pub provider: &'static str,
+    pub supported: Option<bool>,
+    pub enabled: Option<bool>,
+    pub requires_reboot: bool,
+    pub dependencies: [&'static str; 0],
+    pub conflicts: [&'static str; 0],
+    pub permission: &'static str,
+    pub verification: Verification,
+    pub state: State,
+    pub last_error: Option<&'static str>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ProbeError {
+    TooLarge,
+    InvalidEncoding,
+    ReadFailed,
+    InvalidConfig,
+    ConflictingConfig,
+    UnknownFeature,
+    InvalidCommand,
+}
+
+impl ProbeError {
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::TooLarge => "input_too_large",
+            Self::InvalidEncoding => "invalid_encoding",
+            Self::ReadFailed => "input_read_failed",
+            Self::InvalidConfig => "invalid_config",
+            Self::ConflictingConfig => "conflicting_config",
+            Self::UnknownFeature => "unknown_feature",
+            Self::InvalidCommand => "invalid_command",
+        }
+    }
+    pub fn message(self) -> &'static str {
+        match self {
+            Self::TooLarge => "Config input exceeds 1 MiB.",
+            Self::InvalidEncoding => "Config input must be UTF-8.",
+            Self::ReadFailed => "Could not read config input.",
+            Self::InvalidConfig => "A tracked option has an invalid value.",
+            Self::ConflictingConfig => "A tracked option has conflicting values.",
+            Self::UnknownFeature => "The feature ID is not in this registry.",
+            Self::InvalidCommand => {
+                "Use capabilities or feature get ID; optional prefix: --config-stdin."
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ConfigValue {
+    BuiltIn,
+    Module,
+    Off,
+}
+
+fn parse_config(input: &[u8]) -> Result<[Option<ConfigValue>; FEATURES.len()], ProbeError> {
+    if input.len() > MAX_CONFIG_BYTES {
+        return Err(ProbeError::TooLarge);
+    }
+    let config = std::str::from_utf8(input).map_err(|_| ProbeError::InvalidEncoding)?;
+    let mut values = [None; FEATURES.len()];
+    for line in config.lines() {
+        let (symbol, value) = if let Some(setting) = line.strip_prefix("# ") {
+            let Some(symbol) = setting.strip_suffix(" is not set") else {
+                continue;
+            };
+            (symbol, "n")
+        } else {
+            let Some(pair) = line.split_once('=') else {
+                continue;
+            };
+            pair
+        };
+        let Some(index) = FEATURES.iter().position(|f| f.symbol == symbol) else {
+            continue;
+        };
+        let value = match value {
+            "y" => ConfigValue::BuiltIn,
+            "m" => ConfigValue::Module,
+            "n" => ConfigValue::Off,
+            _ => return Err(ProbeError::InvalidConfig),
+        };
+        if values[index].is_some_and(|previous| previous != value) {
+            return Err(ProbeError::ConflictingConfig);
+        }
+        values[index] = Some(value);
+    }
+    Ok(values)
+}
+
+pub fn capabilities(config: Option<&[u8]>) -> Result<Vec<Capability>, ProbeError> {
+    let values = match config {
+        Some(input) => parse_config(input)?,
+        None => [None; FEATURES.len()],
+    };
+    Ok(FEATURES
+        .iter()
+        .zip(values)
+        .map(|(feature, value)| {
+            let supported = value.map(|status| status != ConfigValue::Off);
+            Capability {
+                id: feature.id,
+                schema_version: SCHEMA_VERSION,
+                provider: "native",
+                supported,
+                // Neither built-in nor modular Kconfig proves a usable device interface.
+                enabled: None,
+                requires_reboot: false,
+                dependencies: [],
+                conflicts: [],
+                permission: "kernel.read",
+                verification: if value.is_some() {
+                    Verification::Config
+                } else {
+                    Verification::Unknown
+                },
+                state: if supported == Some(false) {
+                    State::Unsupported
+                } else {
+                    State::Unknown
+                },
+                last_error: None,
+            }
+        })
+        .collect())
+}
+
+pub fn feature(id: &str, config: Option<&[u8]>) -> Result<Capability, ProbeError> {
+    if !FEATURES.iter().any(|feature| feature.id == id) {
+        return Err(ProbeError::UnknownFeature);
+    }
+    capabilities(config)?
+        .into_iter()
+        .find(|feature| feature.id == id)
+        .ok_or(ProbeError::UnknownFeature)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn absent_input_is_unknown() {
+        assert!(capabilities(None)
+            .unwrap()
+            .iter()
+            .all(|c| c.supported.is_none()
+                && c.enabled.is_none()
+                && c.verification == Verification::Unknown));
+    }
+
+    #[test]
+    fn fixture_preserves_config_vs_runtime_and_missing_vs_disabled() {
+        let input = include_bytes!("../../tests/fixtures/kernel.config");
+        for (id, expected, verification, state) in [
+            (
+                "container.pid_namespace",
+                Some(false),
+                Verification::Config,
+                State::Unsupported,
+            ),
+            (
+                "container.user_namespace",
+                Some(true),
+                Verification::Config,
+                State::Unknown,
+            ),
+            ("vm.kvm", None, Verification::Unknown, State::Unknown),
+            (
+                "vm.virtio_net",
+                Some(true),
+                Verification::Config,
+                State::Unknown,
+            ),
+        ] {
+            let result = feature(id, Some(input)).unwrap();
+            assert_eq!(
+                (
+                    result.supported,
+                    result.enabled,
+                    result.verification,
+                    result.state
+                ),
+                (expected, None, verification, state)
+            );
+        }
+    }
+
+    #[test]
+    fn conflicts_and_invalid_values_fail_closed() {
+        assert_eq!(
+            capabilities(Some(b"CONFIG_KVM=y\nCONFIG_KVM=m")).unwrap_err(),
+            ProbeError::ConflictingConfig
+        );
+        assert_eq!(
+            capabilities(Some(b"CONFIG_KVM=yes")).unwrap_err(),
+            ProbeError::InvalidConfig
+        );
+        assert!(capabilities(Some(b"CONFIG_KVM=n\n# CONFIG_KVM is not set\n")).is_ok());
+    }
+
+    #[test]
+    fn size_encoding_and_unknown_ids_are_checked() {
+        assert_eq!(
+            capabilities(Some(&vec![b' '; MAX_CONFIG_BYTES + 1])).unwrap_err(),
+            ProbeError::TooLarge
+        );
+        assert_eq!(
+            capabilities(Some(&[0xff])).unwrap_err(),
+            ProbeError::InvalidEncoding
+        );
+        assert_eq!(
+            feature("vm.missing", None).unwrap_err(),
+            ProbeError::UnknownFeature
+        );
+    }
+}

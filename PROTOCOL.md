@@ -1,6 +1,6 @@
 # Fusion Control Protocol — draft v1
 
-未实现。本文件定义用户态契约，不固定内核 ioctl 编号，不授权绕过现有 Root 安全模型。
+P1 原型已覆盖下文注明的两项只读查询；其余仍是草案。本文件定义用户态契约，不固定内核 ioctl 编号，不授权绕过现有 Root 安全模型。
 
 ## Capability record
 
@@ -22,7 +22,13 @@
 
 supported/enabled 可为 null（未知）；不允许将未知当成 false 或 true。verification: unknown / config / binary / runtime。state: unsupported / unknown / disabled / active / reboot_required / conflict / failed。provider: existing_api / existing_runtime / programmable / lkm / native。对于互斥的编译特性，不提供假装能实时切换的 API。
 
-## Commands (planned)
+## Commands
+
+P1 已实现 `capabilities` 和 `feature get ID`。可用 `--config-stdin` 输入
+调用方提供的纯文本 Kconfig（最多 1 MiB）；缺失或未观察到的值保持未知。
+`verification=config` 只表示提供的配置中有明确记录，不代表在当前设备上
+启用；此时 `enabled=null`。单次 CLI 调用使用 `request_id=null`。
+其他命令尚未实现。
 
 - status, capabilities, feature get ID, diagnostics, runtime status：只读。
 - plan PROFILE：生成不可隐式执行的变更计划，列出来源、目标、依赖、冲突、风险和需要重启的项目。
