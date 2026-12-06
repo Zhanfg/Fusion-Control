@@ -10,6 +10,13 @@
 - PatchNest 已有统一仓库、catalog 设计及双后端只读探测分支。
 - Nova 源码参考点：1439545f12bffe0263690ba862139b70ee5f20cf。在线 KPM 商店未核实。
 
+## Fusion V3 内核 P1（2026-12-06）
+
+- 官方 common 基线 e1b346b6b4f4096eb342ae3684838a942fd6f6c4，msm 6028f47faddaa27700f8dd3a1d83906ea8f27170，vendor d50b305f7da9e14715a25120a4ac7b1a4b8b97c3；仍是公开 6.6.118 OKI，不能视为 ColorOS 17 匹配。
+- 独立源码分支 [fusion-v3/official-fullstack-p1](https://github.com/ZhanfgBuild/android_kernel_common_oneplus_sm8750/tree/fusion-v3/official-fullstack-p1)，提交 [98633fe](https://github.com/ZhanfgBuild/android_kernel_common_oneplus_sm8750/commit/98633fe94f0ebd763fb9eec61aae810a08b07f23)：真实 gki_defconfig 新增 13 项容器/VM 配置。保留官方 SCX/SLIM，不强行引入 HMBIRD/KPM。
+- 构建工程 [6434786](https://github.com/Zhanfg/OnePlus13-kernel/commit/643478652017ffa58eacf822674dbe6526106ef4)：锁定源码、完整 35 项目 OKI 同步、基线与候选 sun perf 构建、最终 Image IKCONFIG 检验、失败证据留存。
+- [完整构建 CI #47653879241](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47653879241) 已提交，首次查询 queued；未确认成功，不发布刷机包。下一次读取真实 CI 日志，解决源码同步/构建/Kconfig/KMI 问题；然后再进行 NTSYNC backport、其他虚拟化功能和调度器独立候选。
+
 ## 尚未完成
 
 RCL 代码、Root Adapters、Provider、CLI、WebUI、模块 ZIP、LKM Runtime、完整 V3 build、实际 KMI/CRC 检查、设备验证、许可证最终选择。
