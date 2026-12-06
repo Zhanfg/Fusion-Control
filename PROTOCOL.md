@@ -28,7 +28,8 @@ P1 已实现 `capabilities` 和 `feature get ID`。可用 `--config-stdin` 输�
 调用方提供的纯文本 Kconfig（最多 1 MiB）；缺失或未观察到的值保持未知。
 `verification=config` 只表示提供的配置中有明确记录，不代表在当前设备上
 启用；此时 `enabled=null`。单次 CLI 调用使用 `request_id=null`。
-其他命令尚未实现。
+其他命令尚未实现。可用 [P1 CLI 响应 JSON Schema](schemas/p1-cli-response.schema.json)
+校验这两个命令的成功与错误响应。该 Schema 不适用于未来的真机探测响应。
 
 - status, capabilities, feature get ID, diagnostics, runtime status：只读。
 - plan PROFILE：生成不可隐式执行的变更计划，列出来源、目标、依赖、冲突、风险和需要重启的项目。

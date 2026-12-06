@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Validate the actual P1 CLI output and counterexamples against the v1 schema."""
+
+import copy
+import json
+import pathlib
+import subprocess
+import sys
+import unittest
+
+from jsonschema import Draft202012Validator
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+VALIDATOR = Draft202012Validator(json.loads(
+    (ROOT / "schemas/p1-cli-response.schema.json").read_text(encoding="utf-8")
+))
+BINARY = pathlib.Path(sys.argv.pop(1)).resolve() if __name__ == "__main__" else ROOT / "target/debug/fusionctl"
+
+
+def invoke(args, fixture=b""):
+    p = subprocess.run([str(BINARY), *args], input=fixture, capture_output=True, check=False)
+    return p, json.loads(p.stdout)
+
+
+class SchemaContractTest(unittest.TestCase):
+    def test_meta_schema(self):
+        Draft202012Validator.check_schema(VALIDATOR.schema)
+
+    def test_real_cli_success_envelopes(self):
+        fixture = (ROOT / "tests/fixtures/kernel.config").read_bytes()
+        for args, data in [
+            (["capabilities"], b""),
+            (["--config-stdin", "capabilities"], fixture),
+            (["--config-stdin", "feature", "get", "vm.virtio_net"], fixture),
+            (["--config-stdin", "feature", "get", "container.pid_namespace"], fixture),
+        ]:
+            with self.subTest(args=args):
+                p, response = invoke(args, data)
+                self.assertEqual(p.returncode, 0)
+                self.assertTrue(response["ok"])
+                VALIDATOR.validate(response)
+
+    def test_real_cli_error_envelopes(self):
+        for args, data, code in [
+            (["apply", "demo"], b"", "invalid_command"),
+            (["feature", "get", "vm.missing"], b"", "unknown_feature"),
+            (["--config-stdin", "capabilities"], b"\xff", "invalid_encoding"),
+            (["--config-stdin", "capabilities"], b"CONFIG_KVM=YES\n", "invalid_config"),
+            (["--config-stdin", "capabilities"], b"CONFIG_KVM=y\nCONFIG_KVM=n\n", "conflicting_config"),
+            (["--config-stdin", "capabilities"], b" " * (1024 * 1024 + 1), "input_too_large"),
+        ]:
+            with self.subTest(code=code):
+                p, response = invoke(args, data)
+                self.assertEqual(p.returncode, 2)
+                self.assertEqual(response["error"]["code"], code)
+                VALIDATOR.validate(response)
+
+    def test_rejects_false_runtime_and_mixed_envelopes(self):
+        _, response = invoke(["feature", "get", "vm.kvm"])
+        for field, value in [
+            ("enabled", True), ("verification", "runtime"), ("state", "unsupported"),
+            ("supported", True), ("schema_version", 2),
+        ]:
+            with self.subTest(field=field):
+                changed = copy.deepcopy(response)
+                changed["result"][field] = value
+                self.assertFalse(VALIDATOR.is_valid(changed))
+        for key in ("request_id", "schema_version"):
+            with self.subTest(missing=key):
+                changed = copy.deepcopy(response)
+                del changed[key]
+                self.assertFalse(VALIDATOR.is_valid(changed))
+        _, error = invoke(["invalid"])
+        response["error"] = error["error"]
+        self.assertFalse(VALIDATOR.is_valid(response))
+        error["result"] = response["result"]
+        self.assertFalse(VALIDATOR.is_valid(error))
+
+
+if __name__ == "__main__":
+    unittest.main()
