@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev CI remediation (2026-12-06)
+
+- Original complete OEM run 47656350882 failed with runner ENOSPC; no build artifact, no verified final config or KMI. [Draft PR #27](https://github.com/Zhanfg/OnePlus13-kernel/pull/27) @ 7db02dda641a529769146356d9a042b556a4d267 splits sync/build evidence, uses depth-1 sync, limits fetch concurrency, expands runner cleanup, and reserves 6 GiB via a disk guard. Host tests 9/9; [preflight 47663959885](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47663959885) success; [full OEM rerun 47663959629](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47663959629) in progress at inspection. Remaining: verify sync, build, IKCONFIG and KMI; shallow history and space sufficiency are not yet proven.
+- Original LTS audit conflict reproduced from independently verified stage blobs. [Draft PR #28](https://github.com/Zhanfg/OnePlus13-kernel/pull/28) @ 6e1905696cf43e8790b254ee99f776216de3e7fa adds an explicit, opt-in trial of the ICE single-hunk resolution with exact stage and output blob checks. Local 7/7 existing host tests; [preflight 47664150304](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47664150304) success; [trial 47664148816](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47664148816) in progress at inspection. Original failure evidence retained; no source merge. Historical OEM omission of IPv6 Jumbo helper and build/runtime compatibility require further review.
+- No version bump, source pin change, release, flash or merge. Both PRs remain drafts. Next inspect actual new run evidence and only proceed on verified results.
+
 ## 0.1.0-dev continuity — immutable OEM build inputs (2026-12-06)
 
 - [LTS audit #47656348007](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47656348007) completed with `apply_exit=1`, `conflict_files=1`. The [evidence archive](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47656348007/artifacts/15990767429) matched its published SHA-256. The only recorded conflict is `drivers/net/ethernet/intel/ice/ice_txrx.c`; independently verified the three index-stage blob IDs and reproduced the single conflict locally with `git merge-file --diff3`. This is a trial application against the OEM candidate, not an LTS merge. No side was chosen automatically.
