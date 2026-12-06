@@ -1,0 +1,25 @@
+name: Documentation preflight
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify specification and scaffold
+        run: |
+          python3 - <<'PYTEST'
+          from pathlib import Path
+          required = ['README.md','IMPLEMENTATION.md','FEATURES.md','PROTOCOL.md','ROADMAP.md','UPSTREAMS.md','STATUS.md','AGENTS.md']
+          required += [f'{d}/README.md' for d in ['core','adapters','providers','cli','module','webui','sdk','schemas','tests']]
+          for name in required:
+              p = Path(name)
+              assert p.is_file() and p.stat().st_size > 0, name
+              p.read_text(encoding='utf-8')
+          print('Documentation and skeleton present; no runtime or kernel validation.')
+          PYTEST
