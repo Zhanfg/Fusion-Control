@@ -2,7 +2,16 @@
 
 更新：2026-12-06
 
-## 当前唯一内核开发基线（2026-12-06）
+## 最新基线决策（2026-12-06，用户澄清优先）
+
+用户明确要求保留 OnePlusOSS 厂商源码谱系，寻找更新的公开 OnePlus 13 GKI/OKI 衍生实现，再选择性合并 Google 更新，而非以纯 ACK 替换 OEM。下列纯 ACK 工作流降级为参考，不作为设备内核基线。
+- 首选审计候选： [palazik common 6.6.144](https://github.com/palazik/android_kernel_common_oneplus_sm8750/tree/6.6.144_oneplus13_coloros16) @ 7c4d3772a8db0a7ba1f010ffe87fa9e5cfbd237b。GitHub fork parent cctv18，source OnePlusOSS；实际 merge 父提交 2a8b8b889b839616bbeddbdd457b9c2d7e74cb00 与 Google ACK LTS 712c2cd5cdc1c35470b3142e46622c0a8decc7c4。公开发布记录确认 6.6.143 ColorOS/OOS 构建，6.6.144 源码尚无对应已核实发布或 PJZ110 ColorOS 17 真机证据。与当前官方 common 分叉（ahead 11140 / behind 4），需独立审查厂商差异。
+- 次选：Hipuu common 6.6.142 @ 75c2486ddccdde89a560d72ed334d92e7563ec8d，实际 manifest 搭配官方 msm 6028f47f 和 modules/DT d50b305f；适合作为完整 OKI 构建参考。
+- LineageOS 24.0 SM8750 6.6.144 @ 01ee97578159bc9cb2a60f559d20510ce33add6a，OnePlus 13 dodge 支持，独立 modules/DT；ROM ABI 不等价于原厂 ColorOS。
+- 更合适的 Google 更新源： [android15-6.6-lts](https://android.googlesource.com/kernel/common/+/75935bb82f02aecb14e6ff43ac03116b7a6a4242) @ 75935bb82f02aecb14e6ff43ac03116b7a6a4242，2026-11-25，实际 Linux 6.6.163。优先按该分支与 palazik 已合入的 LTS 父提交审计增量；android15-6.6 主线 6.6.144 的独有安全修复单独核对，Linux stable v6.6.164 最后增量评估。
+- 本轮只完成研究与记录，不确认候选最终选定、源码合并、编译或真机兼容。
+
+## 纯 ACK 参考基线（2026-12-06，非设备开发基线）
 
 按用户明确要求：不复用此前源码、补丁、配置、构建产物，仅复用方法。原 6.6.118 候选降级为历史记录；不继续在其上移植功能。
 - 新的干净构建分支：[integration/fusion-v3-upstream-20261206](https://github.com/Zhanfg/OnePlus13-kernel/tree/integration/fusion-v3-upstream-20261206)，提交 ddaf27a2620cf2c6e84aad08bd87075ce82a6ee3；工作树重新生成，34 项 Google manifest 固定 SHA。
