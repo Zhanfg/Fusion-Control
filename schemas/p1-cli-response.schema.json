@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Fusion Control P1 host CLI responses (v1)",
-  "description": "Snapshot contract for the two implemented config-only commands. Runtime responses are outside this schema.",
+  "description": "Snapshot contract for P1 offline commands. Runtime responses are outside this schema.",
   "type": "object",
   "required": [
     "schema_version",
@@ -44,6 +44,9 @@
               "items": {
                 "$ref": "#/$defs/capability"
               }
+            },
+            {
+              "$ref": "#/$defs/status"
             }
           ]
         }
@@ -218,6 +221,36 @@
           "type": "boolean"
         }
       }
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "kind",
+        "version",
+        "registered_capabilities",
+        "runtime_probe_performed",
+        "runtime_state"
+      ],
+      "properties": {
+        "kind": {
+          "const": "status"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registered_capabilities": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "runtime_probe_performed": {
+          "const": false
+        },
+        "runtime_state": {
+          "const": "unknown"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

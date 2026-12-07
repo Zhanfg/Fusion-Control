@@ -1,6 +1,7 @@
 # fusionctl: P1 read-only prototype
 
 ```sh
+cargo run --locked -- status
 cargo run --locked -- capabilities
 cargo run --locked -- --config-stdin feature get vm.virtio_net < tests/fixtures/kernel.config
 ```
@@ -10,8 +11,12 @@ plain-text kernel config (up to 1 MiB). It describes compiled availability in
 that config, not a booted kernel. A missing symbol stays unknown; an explicit
 `n` is unsupported in the supplied config; `y` or `m` never proves runtime
 enablement. For this one-shot CLI, `request_id` is null. Commands other than
-`capabilities` and `feature get ID` are not implemented. No Root, writes,
+`status`, `capabilities` and `feature get ID` are not implemented. No Root, writes,
 device probes, daemon or release artifact is involved.
+
+`status` reports the CLI version and how many capabilities are registered.
+It does not read stdin or probe the device and reports runtime state as
+unknown. Use the config queries separately; `--config-stdin status` is rejected.
 
 ## 4K build evidence fixture
 

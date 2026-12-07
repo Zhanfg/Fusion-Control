@@ -1,6 +1,6 @@
 # Fusion Control Protocol — draft v1
 
-P1 原型已覆盖下文注明的两项只读查询；其余仍是草案。本文件定义用户态契约，不固定内核 ioctl 编号，不授权绕过现有 Root 安全模型。
+P1 原型已覆盖下文注明的三项只读查询；其余仍是草案。本文件定义用户态契约，不固定内核 ioctl 编号，不授权绕过现有 Root 安全模型。
 
 ## Capability record
 
@@ -24,14 +24,15 @@ supported/enabled 可为 null（未知）；不允许将未知当成 false 或 t
 
 ## Commands
 
-P1 已实现 `capabilities` 和 `feature get ID`。可用 `--config-stdin` 输入
+P1 已实现 `status`、`capabilities` 和 `feature get ID`。后两项可用 `--config-stdin` 输入
 调用方提供的纯文本 Kconfig（最多 1 MiB）；缺失或未观察到的值保持未知。
 `verification=config` 只表示提供的配置中有明确记录，不代表在当前设备上
 启用；此时 `enabled=null`。单次 CLI 调用使用 `request_id=null`。
 注册表覆盖 4K 和 14 项已核对的容器 / VM 构建选项，并保留 KVM 查询。
 构建配置中有记录仍不代表能启动容器或虚拟机，或与厂商模块兼容。
-其他命令尚未实现。可用 [P1 CLI 响应 JSON Schema](schemas/p1-cli-response.schema.json)
-校验这两个命令的成功与错误响应。该 Schema 不适用于未来的真机探测响应。
+`status` 仅报告 CLI 版本和注册表项数，不读取 stdin，不探测运行状态；
+`runtime_probe_performed=false`、`runtime_state=unknown`。其他命令尚未实现。可用 [P1 CLI 响应 JSON Schema](schemas/p1-cli-response.schema.json)
+校验这三个命令的成功与错误响应。该 Schema 不适用于未来的真机探测响应。
 
 - status, capabilities, feature get ID, diagnostics, runtime status：只读。
 - plan PROFILE：生成不可隐式执行的变更计划，列出来源、目标、依赖、冲突、风险和需要重启的项目。
