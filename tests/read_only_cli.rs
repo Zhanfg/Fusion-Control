@@ -36,7 +36,7 @@ fn no_input_does_not_probe_the_host() {
     let (exit, value) = invoke(&["capabilities"], b"");
     assert_eq!(exit, Some(0));
     let rows = value["result"].as_array().unwrap();
-    assert_eq!(rows.len(), 4);
+    assert_eq!(rows.len(), 16);
     assert!(rows
         .iter()
         .all(|row| row["supported"].is_null() && row["verification"] == "unknown"));
@@ -54,4 +54,40 @@ fn rejects_mutations_and_keeps_error_envelopes_stable() {
         assert_eq!(value["error"]["code"], code);
         assert!(value.get("result").is_none());
     }
+}
+
+#[test]
+fn isolated_fourk_image_config_covers_the_required_options_without_runtime_claims() {
+    let (exit, value) = invoke(
+        &["--config-stdin", "capabilities"],
+        include_bytes!("fixtures/fusion-4k-image.config"),
+    );
+    assert_eq!(exit, Some(0));
+    let rows = value["result"].as_array().unwrap();
+    for id in [
+        "kernel.page_4k",
+        "container.sysv_ipc",
+        "container.posix_mqueue",
+        "container.ipc_namespace",
+        "container.cgroup_pids",
+        "container.cgroup_device",
+        "container.checkpoint_restore",
+        "container.bridge_netfilter",
+        "container.netfilter_addrtype",
+        "container.devtmpfs",
+        "vm.virtio_mmio",
+        "vm.vhost_net",
+        "container.pid_namespace",
+        "container.user_namespace",
+        "vm.virtio_net",
+    ] {
+        let row = rows.iter().find(|row| row["id"] == id).unwrap();
+        assert_eq!(row["supported"], true, "{id}");
+        assert_eq!(row["verification"], "config", "{id}");
+        assert_eq!(row["state"], "unknown", "{id}");
+        assert!(row["enabled"].is_null(), "{id}");
+    }
+    let kvm = rows.iter().find(|row| row["id"] == "vm.kvm").unwrap();
+    assert!(kvm["supported"].is_null());
+    assert_eq!(kvm["verification"], "unknown");
 }
