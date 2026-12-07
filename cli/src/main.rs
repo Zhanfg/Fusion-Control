@@ -1,4 +1,6 @@
-use fusion_control::{capabilities, feature, ProbeError, MAX_CONFIG_BYTES, SCHEMA_VERSION};
+use fusion_control::{
+    capabilities, feature, registered_capabilities, ProbeError, MAX_CONFIG_BYTES, SCHEMA_VERSION,
+};
 use serde_json::{json, Value};
 use std::io::{self, Read};
 use std::process::ExitCode;
@@ -9,6 +11,15 @@ fn run(args: &[String], input: impl Read) -> Result<Value, ProbeError> {
     } else {
         (false, args)
     };
+    if !read_config && matches!(args, [only] if only == "status") {
+        return Ok(json!({
+            "kind": "status",
+            "version": env!("CARGO_PKG_VERSION"),
+            "registered_capabilities": registered_capabilities(),
+            "runtime_probe_performed": false,
+            "runtime_state": "unknown",
+        }));
+    }
     let target = match args {
         [only] if only == "capabilities" => None,
         [first, second, id] if first == "feature" && second == "get" => Some(id),

@@ -138,7 +138,7 @@ impl ProbeError {
             Self::ConflictingConfig => "A tracked option has conflicting values.",
             Self::UnknownFeature => "The feature ID is not in this registry.",
             Self::InvalidCommand => {
-                "Use capabilities or feature get ID; optional prefix: --config-stdin."
+                "Use status, capabilities or feature get ID. Config queries accept --config-stdin."
             }
         }
     }
@@ -184,6 +184,10 @@ fn parse_config(input: &[u8]) -> Result<[Option<ConfigValue>; FEATURES.len()], P
         values[index] = Some(value);
     }
     Ok(values)
+}
+
+pub fn registered_capabilities() -> usize {
+    FEATURES.len()
 }
 
 pub fn capabilities(config: Option<&[u8]>) -> Result<Vec<Capability>, ProbeError> {

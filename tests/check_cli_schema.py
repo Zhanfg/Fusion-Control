@@ -29,6 +29,7 @@ class SchemaContractTest(unittest.TestCase):
     def test_real_cli_success_envelopes(self):
         fixture = (ROOT / "tests/fixtures/kernel.config").read_bytes()
         for args, data in [
+            (["status"], b""),
             (["capabilities"], b""),
             (["--config-stdin", "capabilities"], fixture),
             (["--config-stdin", "feature", "get", "vm.virtio_net"], fixture),
@@ -43,6 +44,7 @@ class SchemaContractTest(unittest.TestCase):
     def test_real_cli_error_envelopes(self):
         for args, data, code in [
             (["apply", "demo"], b"", "invalid_command"),
+            (["--config-stdin", "status"], b"", "invalid_command"),
             (["feature", "get", "vm.missing"], b"", "unknown_feature"),
             (["--config-stdin", "capabilities"], b"\xff", "invalid_encoding"),
             (["--config-stdin", "capabilities"], b"CONFIG_KVM=YES\n", "invalid_config"),
@@ -54,6 +56,16 @@ class SchemaContractTest(unittest.TestCase):
                 self.assertEqual(p.returncode, 2)
                 self.assertEqual(response["error"]["code"], code)
                 VALIDATOR.validate(response)
+
+    def test_status_rejects_runtime_claims(self):
+        _, status = invoke(["status"])
+        for field, value in [("runtime_probe_performed", True),
+                             ("runtime_state", "active"),
+                             ("registered_capabilities", -1)]:
+            with self.subTest(field=field):
+                changed = copy.deepcopy(status)
+                changed["result"][field] = value
+                self.assertFalse(VALIDATOR.is_valid(changed))
 
     def test_rejects_false_runtime_and_mixed_envelopes(self):
         _, response = invoke(["feature", "get", "vm.kvm"])

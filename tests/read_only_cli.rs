@@ -91,3 +91,19 @@ fn isolated_fourk_image_config_covers_the_required_options_without_runtime_claim
     assert!(kvm["supported"].is_null());
     assert_eq!(kvm["verification"], "unknown");
 }
+
+#[test]
+fn status_is_local_metadata_and_does_not_read_stdin() {
+    let (exit, response) = invoke(&["status"], b"\xff");
+    assert_eq!(exit, Some(0));
+    assert_eq!(response["result"]["kind"], "status");
+    assert_eq!(response["result"]["version"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(response["result"]["runtime_probe_performed"], false);
+    assert_eq!(response["result"]["runtime_state"], "unknown");
+    let (_, registry) = invoke(&["capabilities"], b"");
+    let count = registry["result"].as_array().unwrap().len() as u64;
+    assert_eq!(response["result"]["registered_capabilities"], count);
+    let (exit, response) = invoke(&["--config-stdin", "status"], b"");
+    assert_eq!(exit, Some(2));
+    assert_eq!(response["error"]["code"], "invalid_command");
+}
