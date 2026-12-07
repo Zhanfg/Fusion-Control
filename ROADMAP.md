@@ -17,3 +17,7 @@
 | P10 | 发布 | 目标设备真机测试、恢复路径、可复现构建、签名及发布说明 |
 
 P1、P2 的只读用户态开发可以与内核基线并行。禁止以宿主测试代替 Kbuild 或真机测试。KPM 及内核实验后端独立，不阻塞正常控制模块。每阶段以小 PR 和测试报告推进。GitHub Actions 优先；完整内核构建必要时使用 CircleCI。发布之前明确具体许可证。
+
+
+## Charon 研发规范（2026-12-07）
+以 [CHARON_PLAN.md](CHARON_PLAN.md) 为新增跨工程规划，[COMPATIBILITY.md](COMPATIBILITY.md) 为冲突及证据门禁，[BENCHMARKS.md](BENCHMARKS.md) 为验收；与历史规划冲突时采用更严格的安全/兼容约束。均为规划，真实进度见 STATUS.md；不改变现有 P0–P10 编号或版本。

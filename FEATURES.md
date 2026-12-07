@@ -54,3 +54,7 @@ CPU/UTS/version 模拟仅在合法隔离测试或虚拟机中；不实现对真�
 - Provider 的只读探测、输入边界、权限、冲突、故障行为。
 - 在目标内核真实运行与回退；虚拟化实际启动 guest，容器实际运行进程并验证隔离。
 - 记录 tested device / firmware / kernel / root / evidence；未实测标 unknown。
+
+
+## Charon 研发规范（2026-12-07）
+以 [CHARON_PLAN.md](CHARON_PLAN.md) 为新增跨工程规划，[COMPATIBILITY.md](COMPATIBILITY.md) 为冲突及证据门禁，[BENCHMARKS.md](BENCHMARKS.md) 为验收；与历史规划冲突时采用更严格的安全/兼容约束。均为规划，真实进度见 STATUS.md；不改变现有 P0–P10 编号或版本。

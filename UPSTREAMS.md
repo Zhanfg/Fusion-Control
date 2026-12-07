@@ -24,3 +24,7 @@
 | [memcomp RFC branch](https://github.com/nakixii/linux/tree/memcomp/android16-6.12) | 候选公开 6.12 实现；与 Sakura 的同源关系未确认，6.6 移植待研究 |
 
 每次移植记录：origin URL, commit SHA, license, file list, patch hash, conflicts, test evidence。保留作者归属和许可证。不得将闭源原始二进制或未授权附件作为开源源码发布。
+
+
+## 新增候选
+见 [UPSTREAM_CANDIDATES.md](UPSTREAM_CANDIDATES.md)。未固定提交、未验收的候选不是已集成依赖。
