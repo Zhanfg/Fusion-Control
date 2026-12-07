@@ -1,0 +1,7 @@
+# 候选上游索引（新增）
+以下为研究入口，非锁定依赖。先验证仓库身份、许可证、固定 commit、目标硬件和维护状态；不自动拉取、执行、发布。未知闭源实现仅研究公开资料。
+- [Linux sched_ext 文档](https://docs.kernel.org/scheduler/sched-ext.html) / [SCX](https://github.com/sched-ext/scx) / [fas-rs](https://github.com/shadow3aaa/fas-rs) / [ADPF](https://developer.android.com/games/optimize/adpf) / [Swappy](https://developer.android.com/games/sdk/frame-pacing/)
+- [ANVIL 论文](https://arxiv.org/abs/2603.26835)、[ANVIL](https://github.com/NihilDigit/anvil)、[RIFE](https://github.com/hzwer/Practical-RIFE)、[Snapdragon GSR](https://github.com/SnapdragonGameStudios/snapdragon-gsr)、[QAI AppBuilder](https://github.com/qualcomm/qai-appbuilder)；游戏与视频区别验证。Lightforge-HVX、GenieX、llama.cpp Hexagon 候选待固定提交。
+- [Mesa](https://gitlab.freedesktop.org/mesa/mesa)、[ANGLE](https://chromium.googlesource.com/angle/angle)、[libadrenotools](https://github.com/bylaws/libadrenotools)、[AnyKernel3](https://github.com/osm0sis/AnyKernel3)、[AOSP Graphics](https://source.android.com/docs/core/graphics)；KGSL、Turnip Adreno 830、DriverLab 待目标源码/许可审计。
+- [KernelSU 元模块规范](https://kernelsu.org/guide/metamodule.html)、[OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html)。NoMount、NoMount Suite、Mountify、MountSerial（身份待确认）、Hybrid Mount、Magic Mount 仅为正常部署兼容候选；NyaZygisk 与 SUSFS 的确切版本待审计，不包含检测规避开发。
+- [GKI stable KMI](https://source.android.com/docs/core/architecture/kernel/stable-kmi)、[ABI monitoring](https://source.android.com/docs/core/architecture/kernel/abi-monitor)、[Qualcomm virtualization](https://docs.qualcomm.com/bundle/publicresource/topics/80-70022-3/virtualization.html)。

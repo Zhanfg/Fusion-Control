@@ -103,3 +103,7 @@ GitHub Actions 首选公开 CI；CircleCI 可作为完整编译备用。预检�
 ## 11. 禁止隐含决策
 
 不自动修改 boot/init_boot/vendor_boot/vendor_dlkm，不关闭 SELinux、KCFI/BTI 或签名验证，不重复 SU，不假设内核支持任意 API，不声称闭源原创功能复刻，不默认全功能开启。遇到未知 KMI、签名、ABI、许可证或安全边界时停止对应操作并记录阻塞；保留正常系统运行路径。
+
+
+## Charon 研发规范（2026-12-07）
+以 [CHARON_PLAN.md](CHARON_PLAN.md) 为新增跨工程规划，[COMPATIBILITY.md](COMPATIBILITY.md) 为冲突及证据门禁，[BENCHMARKS.md](BENCHMARKS.md) 为验收；与历史规划冲突时采用更严格的安全/兼容约束。均为规划，真实进度见 STATUS.md；不改变现有 P0–P10 编号或版本。
