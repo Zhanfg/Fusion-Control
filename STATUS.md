@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev paired OEM hibernation control is building (2026-12-07 18:00 UTC)
+
+- Added opt-in `official-hibernate-control` on [OEM draft #27](https://github.com/Zhanfg/OnePlus13-kernel/pull/27) at `4257154b1bba040745ab7018a177c2f2b4da3eed`. It reuses the pinned official control manifest and applies only the two reviewed upstream hibernation changes to **both** writable runner checkouts before the normal header overlay; the default candidate, scheduler, DMA, configs, manifest pins and protections are unchanged. Helper gates exact Git commits, patch hashes, eight preimages and eight outputs.
+- 35 host tests passed. Replayed the actual helper against sparse checkouts of both official pins, with all eight outputs matching the expected Charon blobs (evidence TSV SHA-256 `89c050e5f3041359443ce0ce94c463772f626b58184afed6dd74cc3f0391e6e1`). Independently modified an msm input to show the helper rejects it before touching common or writing evidence.
+- [Same-head preflight 47885881733](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47885881733) passed. [Full official hibernation-only control 47885950602](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47885950602) is running. This diagnostic retains only text evidence; it is neither a Charon full OEM build nor a flash candidate. Next verify 4K, the input replay record, and the official reference KMI comparison if compilation passes. DMA remains a separate planned control, the scheduler mismatch remains open, and ColorOS 17 exact KMI and device verification remain outstanding.
+
 ## 0.1.0-dev OEM pairing: upstream lineage and two local transplant checks (2026-12-07 17:00 UTC)
 
 - Verified [overlay preflight on merged OnePlus13-kernel main](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47861182589), and [Fusion-Control host CI](https://github.com/Zhanfg/Fusion-Control/actions/runs/47861240033). Compared committed input blobs across eight actual Git source snapshots. The sampled scheduler interfaces, hibernation files and both DMA headers already differ from the official pairing at palazik 6.6.138; rolling back only the 6.6.144 merge cannot remove those conflicts. The four hibernation blobs and both DMA header blobs are identical in 6.6.138, 6.6.143, 6.6.144 and the checked ACK 6.6.144 parent.
