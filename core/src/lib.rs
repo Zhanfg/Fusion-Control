@@ -9,7 +9,7 @@ struct Feature {
     symbol: &'static str,
 }
 
-const FEATURES: [Feature; 4] = [
+const FEATURES: [Feature; 16] = [
     Feature {
         id: "container.pid_namespace",
         symbol: "CONFIG_PID_NS",
@@ -25,6 +25,54 @@ const FEATURES: [Feature; 4] = [
     Feature {
         id: "vm.virtio_net",
         symbol: "CONFIG_VIRTIO_NET",
+    },
+    Feature {
+        id: "kernel.page_4k",
+        symbol: "CONFIG_ARM64_4K_PAGES",
+    },
+    Feature {
+        id: "container.sysv_ipc",
+        symbol: "CONFIG_SYSVIPC",
+    },
+    Feature {
+        id: "container.posix_mqueue",
+        symbol: "CONFIG_POSIX_MQUEUE",
+    },
+    Feature {
+        id: "container.ipc_namespace",
+        symbol: "CONFIG_IPC_NS",
+    },
+    Feature {
+        id: "container.cgroup_pids",
+        symbol: "CONFIG_CGROUP_PIDS",
+    },
+    Feature {
+        id: "container.cgroup_device",
+        symbol: "CONFIG_CGROUP_DEVICE",
+    },
+    Feature {
+        id: "container.checkpoint_restore",
+        symbol: "CONFIG_CHECKPOINT_RESTORE",
+    },
+    Feature {
+        id: "container.bridge_netfilter",
+        symbol: "CONFIG_BRIDGE_NETFILTER",
+    },
+    Feature {
+        id: "container.netfilter_addrtype",
+        symbol: "CONFIG_NETFILTER_XT_MATCH_ADDRTYPE",
+    },
+    Feature {
+        id: "container.devtmpfs",
+        symbol: "CONFIG_DEVTMPFS",
+    },
+    Feature {
+        id: "vm.virtio_mmio",
+        symbol: "CONFIG_VIRTIO_MMIO",
+    },
+    Feature {
+        id: "vm.vhost_net",
+        symbol: "CONFIG_VHOST_NET",
     },
 ];
 
