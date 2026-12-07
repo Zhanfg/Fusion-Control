@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev P1 registry covers the verified Image configuration (2026-12-07 01:04 UTC)
+
+- [Fusion-Control PR #3](https://github.com/Zhanfg/Fusion-Control/pull/3) at `3797a4189e20b8ad005fe60bca44309a57bcbbd2` merged at `adf16314e4f1e0c3b9ebef00f41ce89dd6efce33`. The read-only registry now covers 4K and the fourteen VM/container build options from [candidate evidence 16011394379](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47707299417/artifacts/16011394379), plus the existing KVM query. The minimal fixture keeps KVM unobserved; an independent run of the CLI against the full verified Image IKCONFIG returned 16/16 entries with config evidence (including `CONFIG_KVM=y`), all with `enabled=null` and runtime state unknown. No live probe, guest boot, vendor-module compatibility, or authorization claim.
+- Rust 1.85.1 format/Clippy, 8 Rust tests and 4 schema test groups passed locally; [PR host CI](https://github.com/Zhanfg/Fusion-Control/actions/runs/47726433321) and [docs CI](https://github.com/Zhanfg/Fusion-Control/actions/runs/47726433320) passed on the exact head.
+- The public [palazik source fork](https://github.com/palazik/android_kernel_common_oneplus_sm8750) ref scan still shows `6.6.144_oneplus13_coloros16` at the existing candidate base and no OnePlus 13 ColorOS 17 branch there. A newer matched vendor pairing has not been established; no source pin, OEM fixture, flash or release changed. The exact target firmware ID remains needed for the genuine import audit.
+
 ## 0.1.0-dev official fixture and Fusion export CRCs do not match (2026-12-07 00:04 UTC)
 
 - [Official paired-source fixture 47701185372](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47701185372) completed on control `6d72701ce77fe4d9a5127d4f1e5d27f961fb826d`. Verified [archive 16014769309](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/47701185372/artifacts/16014769309) SHA-256 `b9dab4a82ed324f89b34fbbd79c0182be863b816545bd3f933c381e249e30b78` and official 4K `Module.symvers` SHA-256 `4a0a507959cc281a6cd7996c2dd084ec1f92c9af9a80d9a0c51fa02b958cb238` (11,638 unique nonzero-CRC exports). This fixture is PJZ110 16.0.9.401(CN01) public sources, not shipped ColorOS 17 vendor modules.
