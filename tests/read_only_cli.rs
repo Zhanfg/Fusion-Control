@@ -1,6 +1,8 @@
 use serde_json::Value;
 use std::io::Write;
 use std::process::{Command, Stdio};
+use std::thread;
+use std::time::{Duration, Instant};
 
 fn invoke(args: &[&str], data: &[u8]) -> (Option<i32>, Value) {
     let mut child = Command::new(env!("CARGO_BIN_EXE_fusionctl"))
@@ -94,7 +96,28 @@ fn isolated_fourk_image_config_covers_the_required_options_without_runtime_claim
 
 #[test]
 fn status_is_local_metadata_and_does_not_read_stdin() {
-    let (exit, response) = invoke(&["status"], b"\xff");
+    let mut child = Command::new(env!("CARGO_BIN_EXE_fusionctl"))
+        .arg("status")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    // Hold the pipe open without writing. A status implementation that reads
+    // stdin would block here; there is no racing write to a closed pipe.
+    let stdin = child.stdin.take().unwrap();
+    let start = Instant::now();
+    while child.try_wait().unwrap().is_none() {
+        if start.elapsed() >= Duration::from_secs(10) {
+            child.kill().ok();
+            child.wait().unwrap();
+            panic!("status waited for stdin");
+        }
+        thread::sleep(Duration::from_millis(10));
+    }
+    drop(stdin);
+    let output = child.wait_with_output().unwrap();
+    let exit = output.status.code();
+    let response: Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(exit, Some(0));
     assert_eq!(response["result"]["kind"], "status");
     assert_eq!(response["result"]["version"], env!("CARGO_PKG_VERSION"));
