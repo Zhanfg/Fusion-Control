@@ -26,3 +26,16 @@ verified settings (4K plus fourteen VM/container build requirements) from
 The registry also keeps its existing KVM query, which remains unknown when
 KVM is not in the input. No option, even when compiled in, implies actual
 device enablement, vendor module compatibility or a successful guest boot.
+
+## ZRAM and swap build evidence
+
+`memory.swap`, `memory.zram`, `memory.zram_writeback`,
+`memory.zram_multi_comp`, `memory.zram_lz4_default` and `memory.zswap`
+inspect corresponding Kconfig flags from stdin. The
+[memory fixture](../tests/fixtures/charon-118-memory-lz4.config) uses the six
+settings from the Clang 18 control Image in
+[run 48171865848](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48171865848).
+`memory.zram_lz4_default` checks the build's default selection; it does not
+read the currently active compressor. Writeback support does not mean a
+backing device is configured, and swap support does not mean swap is active.
+No sysfs, procfs, privilege or mutation is used.

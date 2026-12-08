@@ -38,7 +38,7 @@ fn no_input_does_not_probe_the_host() {
     let (exit, value) = invoke(&["capabilities"], b"");
     assert_eq!(exit, Some(0));
     let rows = value["result"].as_array().unwrap();
-    assert_eq!(rows.len(), 16);
+    assert_eq!(rows.len(), 22);
     assert!(rows
         .iter()
         .all(|row| row["supported"].is_null() && row["verification"] == "unknown"));
@@ -129,4 +129,57 @@ fn status_is_local_metadata_and_does_not_read_stdin() {
     let (exit, response) = invoke(&["--config-stdin", "status"], b"");
     assert_eq!(exit, Some(2));
     assert_eq!(response["error"]["code"], "invalid_command");
+}
+
+#[test]
+fn charon_zram_options_report_build_support_only() {
+    let (exit, value) = invoke(
+        &["--config-stdin", "capabilities"],
+        include_bytes!("fixtures/charon-118-memory-lz4.config"),
+    );
+    assert_eq!(exit, Some(0));
+    let rows = value["result"].as_array().unwrap();
+    for (id, supported) in [
+        ("memory.swap", true),
+        ("memory.zram", true),
+        ("memory.zram_writeback", true),
+        ("memory.zram_multi_comp", true),
+        ("memory.zram_lz4_default", true),
+        ("memory.zswap", false),
+    ] {
+        let row = rows.iter().find(|row| row["id"] == id).unwrap();
+        assert_eq!(row["supported"], supported, "{id}");
+        assert_eq!(row["verification"], "config", "{id}");
+        assert!(row["enabled"].is_null(), "{id}");
+        assert_eq!(
+            row["state"],
+            if supported { "unknown" } else { "unsupported" }
+        );
+    }
+}
+
+#[test]
+fn a_missing_or_disabled_config_flag_is_not_an_active_algorithm() {
+    for (input, supported, verification) in [
+        (&b"CONFIG_ZRAM=m\n"[..], Value::Null, "unknown"),
+        (
+            &b"CONFIG_ZRAM=m\n# CONFIG_ZRAM_DEF_COMP_LZ4 is not set\n"[..],
+            Value::Bool(false),
+            "config",
+        ),
+    ] {
+        let (exit, value) = invoke(
+            &[
+                "--config-stdin",
+                "feature",
+                "get",
+                "memory.zram_lz4_default",
+            ],
+            input,
+        );
+        assert_eq!(exit, Some(0));
+        assert_eq!(value["result"]["supported"], supported);
+        assert_eq!(value["result"]["verification"], verification);
+        assert!(value["result"]["enabled"].is_null());
+    }
 }
