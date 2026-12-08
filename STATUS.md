@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev signed Debug ZRAM pair passes isolated ARM64 runtime check (2026-12-08 21:02 UTC)
+
+- [PR #40 commit 14f0651b](https://github.com/Zhanfg/OnePlus13-kernel/commit/14f0651b0a4af72c2d56c04235e34acb0373dba8) records a digest-pinned replay and guest-only smoke check. Reused original [stock Debug 48087134821](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48087134821) and [LZ4 Debug 48112171080](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48112171080). Locally SHA-256 verified both Image archives, both symbols/modules archives and both actual Images. Each arm's two AArch64 modules use its own embedded Image certificate. OpenSSL verified all four signatures against the matching certificate and rejected each against the other image's certificate.
+- Debian QEMU 10.0.13 ARM64 TCG `virt` booted both unchanged 4K Images without network or disks. The modules loaded normally with Android's compiled signature-protection policy unchanged. The guest read `[lzo-rle]` for stock and `[lz4]` for the candidate before any config write. Both passed 16 direct-I/O 4 KiB page round trips, compressed-storage and reset checks, then shut down cleanly. The replay rejected a mismatched module before boot; the guest program rejected host execution outside PID 1. Exact final serial SHA-256: stock `d8f2be616d4e0cda42c7b00d2931f6463f574ed0f9d258ef393d74d5c5959935`; LZ4 `7ff1f6be1dc93d827b7e8be3fb28c70e07ac52c966e4244738d72eeb834bd768`.
+- All 62 existing host tests passed with this diff. No new heavy build or cache action. Same-head hosted preflight not yet observed at time of writing. This is Debug guest runtime only: no ColorOS userspace, compressed-memory performance benchmark, OEM module/KMI acceptance, device boot, release, or flash. The historical ColorOS 17 OTA lead remains unverified. Next: retain these checks and compare Clang 18 vs custom 19 on the same runner before considering a toolchain change.
+
 ## 0.1.0-dev ColorOS 17 candidate lookup, not accepted as a KMI fixture (2026-12-08 20:58 UTC)
 
 - Rechecked open [integration PR #40](https://github.com/Zhanfg/OnePlus13-kernel/pull/40) at `15c4ab8898f11bf29ad0beb7262713d3c4bc3e48`; [same-head preflight 48137108214](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48137108214) is still passing. No new build dispatched or modified.
