@@ -9,7 +9,7 @@ struct Feature {
     symbol: &'static str,
 }
 
-const FEATURES: [Feature; 16] = [
+const FEATURES: [Feature; 22] = [
     Feature {
         id: "container.pid_namespace",
         symbol: "CONFIG_PID_NS",
@@ -73,6 +73,30 @@ const FEATURES: [Feature; 16] = [
     Feature {
         id: "vm.vhost_net",
         symbol: "CONFIG_VHOST_NET",
+    },
+    Feature {
+        id: "memory.swap",
+        symbol: "CONFIG_SWAP",
+    },
+    Feature {
+        id: "memory.zram",
+        symbol: "CONFIG_ZRAM",
+    },
+    Feature {
+        id: "memory.zram_writeback",
+        symbol: "CONFIG_ZRAM_WRITEBACK",
+    },
+    Feature {
+        id: "memory.zram_multi_comp",
+        symbol: "CONFIG_ZRAM_MULTI_COMP",
+    },
+    Feature {
+        id: "memory.zram_lz4_default",
+        symbol: "CONFIG_ZRAM_DEF_COMP_LZ4",
+    },
+    Feature {
+        id: "memory.zswap",
+        symbol: "CONFIG_ZSWAP",
     },
 ];
 
