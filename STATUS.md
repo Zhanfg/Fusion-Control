@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev ten storage Kconfig queries merged into P1 (2026-12-09 12:02 UTC)
+
+- [Fusion-Control PR #9](https://github.com/Zhanfg/Fusion-Control/pull/9) (`ae9a259d`, main `dc026c88`) adds F2FS, compression, five codec flags, TMPFS, POSIX ACL and XATTR, for 38 read-only registry entries. Schema stays v1. Unsupported/missing/compiled values are still distinguished and `enabled` stays null. No mount inspection, active codec, file compression or access-permission inference is made.
+- Stock and TMPFS ACL candidate evidence ZIPs passed digest verification. The two ten-record fixtures match their full Image IKCONFIG. Running the CLI on both complete configs confirmed F2FS and five codecs in both, and TMPFS ACL/XATTR off versus built-in. Local formatting, Clippy, 15 Rust tests and 5 JSON schema tests passed; same-head [host CI 48297065014](https://github.com/Zhanfg/Fusion-Control/actions/runs/48297065014) and [docs CI 48297064992](https://github.com/Zhanfg/Fusion-Control/actions/runs/48297064992) passed.
+- This was a user-space registry update only; no kernel rebuild, production default, real-device action or release. Next: use the pinned 4K artifacts to test the next container filesystem feature in isolation, keeping the ColorOS 17 firmware/KMI gate in place.
+
 ## 0.1.0-dev TMPFS user XATTR and named-user ACL pass paired isolated 4K guests (2026-12-09 11:01 UTC)
 
 - [TMPFS ACL lab 48277228741](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48277228741) succeeded at `c5b99aa5`. Independently verified evidence ZIP `16269704695`, guest ZIP `16270858989`, and exact Image digest. Compared against archived stock 4K Debug: compiler/linker and common source match; only TMPFS POSIX ACL and selected XATTR change in normalized IKCONFIG; all 16,923 export/CRC rows and module order and built-in list are byte-identical.
