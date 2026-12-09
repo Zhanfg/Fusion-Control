@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev OverlayFS copy-up and deletion pass paired 4K guest replays (2026-12-09 13:03 UTC)
+
+- [PR #40 replay commit](https://github.com/Zhanfg/OnePlus13-kernel/commit/3d6945d68eb9fc24fd0f798fdb62e325a4f99d02) reuses the exact stock and opt-in TMPFS ACL Images. Verified both Image ZIPs and both evidence ZIPs; complete Image IKCONFIG agrees on every OverlayFS option and has `CONFIG_OVERLAY_FS=y` for both. The runner pins both Image members and rejects corrupt inputs before launching QEMU.
+- Both 4K guests used only temporary lower/upper/work trees on guest TMPFS and no NIC, disk or share. Copy-up changed upper bytes without modifying the read-only lower. New files appeared only above it. A lower-origin deletion remained absent after remount while the original lower file stayed intact. A separate read-only view over two lower directories denied writes with EROFS. All mounts were removed and the guests shut down cleanly.
+- On stock TMPFS, OverlayFS logs its automatic upper-xattr fallback (redirect_dir=nofollow and uuid=null); the opt-in ACL/XATTR candidate did not emit that warning. No mount options were used to force either result. Stock serial SHA-256 `a1566db1806e7bc17462e4b742ae8c70456242344e6f7c6e9591dc9581383d7d`, ACL `66eed2d4fd452ac2f49391d13c432e1d43952f05f26f2474468a17b49c3fdf58`. C/Python checks and [same-head preflight 48307661970](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48307661970) passed. No kernel rebuild, device mount, container-isolation claim, default change or release. Next: check mount-namespace isolation with a fresh guest fixture.
+
 ## 0.1.0-dev ten storage Kconfig queries merged into P1 (2026-12-09 12:02 UTC)
 
 - [Fusion-Control PR #9](https://github.com/Zhanfg/Fusion-Control/pull/9) (`ae9a259d`, main `dc026c88`) adds F2FS, compression, five codec flags, TMPFS, POSIX ACL and XATTR, for 38 read-only registry entries. Schema stays v1. Unsupported/missing/compiled values are still distinguished and `enabled` stays null. No mount inspection, active codec, file compression or access-permission inference is made.
