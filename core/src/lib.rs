@@ -9,7 +9,7 @@ struct Feature {
     symbol: &'static str,
 }
 
-const FEATURES: [Feature; 28] = [
+const FEATURES: [Feature; 38] = [
     Feature {
         id: "container.pid_namespace",
         symbol: "CONFIG_PID_NS",
@@ -121,6 +121,46 @@ const FEATURES: [Feature; 28] = [
     Feature {
         id: "network.qdisc_pie",
         symbol: "CONFIG_NET_SCH_PIE",
+    },
+    Feature {
+        id: "storage.f2fs",
+        symbol: "CONFIG_F2FS_FS",
+    },
+    Feature {
+        id: "storage.f2fs_compression",
+        symbol: "CONFIG_F2FS_FS_COMPRESSION",
+    },
+    Feature {
+        id: "storage.f2fs_lzo",
+        symbol: "CONFIG_F2FS_FS_LZO",
+    },
+    Feature {
+        id: "storage.f2fs_lzo_rle",
+        symbol: "CONFIG_F2FS_FS_LZORLE",
+    },
+    Feature {
+        id: "storage.f2fs_lz4",
+        symbol: "CONFIG_F2FS_FS_LZ4",
+    },
+    Feature {
+        id: "storage.f2fs_lz4hc",
+        symbol: "CONFIG_F2FS_FS_LZ4HC",
+    },
+    Feature {
+        id: "storage.f2fs_zstd",
+        symbol: "CONFIG_F2FS_FS_ZSTD",
+    },
+    Feature {
+        id: "storage.tmpfs",
+        symbol: "CONFIG_TMPFS",
+    },
+    Feature {
+        id: "storage.tmpfs_posix_acl",
+        symbol: "CONFIG_TMPFS_POSIX_ACL",
+    },
+    Feature {
+        id: "storage.tmpfs_xattr",
+        symbol: "CONFIG_TMPFS_XATTR",
     },
 ];
 
