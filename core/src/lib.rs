@@ -9,7 +9,7 @@ struct Feature {
     symbol: &'static str,
 }
 
-const FEATURES: [Feature; 22] = [
+const FEATURES: [Feature; 28] = [
     Feature {
         id: "container.pid_namespace",
         symbol: "CONFIG_PID_NS",
@@ -97,6 +97,30 @@ const FEATURES: [Feature; 22] = [
     Feature {
         id: "memory.zswap",
         symbol: "CONFIG_ZSWAP",
+    },
+    Feature {
+        id: "network.tcp_cubic",
+        symbol: "CONFIG_TCP_CONG_CUBIC",
+    },
+    Feature {
+        id: "network.tcp_bbr",
+        symbol: "CONFIG_TCP_CONG_BBR",
+    },
+    Feature {
+        id: "network.qdisc_cake",
+        symbol: "CONFIG_NET_SCH_CAKE",
+    },
+    Feature {
+        id: "network.qdisc_fq",
+        symbol: "CONFIG_NET_SCH_FQ",
+    },
+    Feature {
+        id: "network.qdisc_fq_codel",
+        symbol: "CONFIG_NET_SCH_FQ_CODEL",
+    },
+    Feature {
+        id: "network.qdisc_pie",
+        symbol: "CONFIG_NET_SCH_PIE",
     },
 ];
 

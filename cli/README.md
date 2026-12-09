@@ -39,3 +39,19 @@ settings from the Clang 18 control Image in
 read the currently active compressor. Writeback support does not mean a
 backing device is configured, and swap support does not mean swap is active.
 No sysfs, procfs, privilege or mutation is used.
+
+## TCP and queue build evidence
+
+The six read-only `network.*` IDs inspect CUBIC, BBR, CAKE, FQ, FQ-CoDel and
+PIE. [Stock 4K Debug](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48087134821)
+has CAKE explicitly off; the [opt-in CAKE Image](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48217891769)
+has it modular. In both, CUBIC, BBR, FQ and FQ-CoDel are built in; PIE is off.
+
+```sh
+cargo run --locked -- --config-stdin feature get network.qdisc_cake \
+  < tests/fixtures/charon-118-network-cake.config
+```
+
+This checks the supplied build’s `CONFIG_NET_SCH_CAKE`, not whether its
+module is present, loaded, compatible, or attached to a device interface.
+BBR is not labeled v3. No active queue or TCP default is inferred.
