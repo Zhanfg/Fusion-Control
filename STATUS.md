@@ -1,5 +1,10 @@
 # Project status
 
+## 0.1.0-dev OnePlus 13 6.18 fork network compared; current integration left intact (2026-12-09 15:07 UTC)
+
+- [Fork audit](UPSTREAM-618-FORK-AUDIT.md) enumerated 11 publicly listed direct forks and two visible descendants, 23 refs including upstream. [JlANBA LTS](https://github.com/JlANBA/op13_kernel_6.18/commit/949c1309624d0a1c8d2168c9e6793b83905131c6) is a targeted RMNET/IPA and gamepad lead with author-reported PJZ110_17.0.2.301 testing; it is **not** confirmation of the user's firmware or OEM module KMI. [walunt236](https://github.com/walunt236/op13_kernel_6.18/commit/fad2b1c86f2856817480fde42bfb08ff5cb7df00) is an AutoFDO method lead, not a fresher kernel or a measured speed win. The only branch strictly ahead covers OPD2413 target work, not established PJZ110 compatibility.
+- Rechecked live PR #40: the new exact-head preflights are green. [Clang 20 PGO training 48328721204](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48328721204) and [batch lab 48330427432](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48330427432) were already active, so no parallel duplicate or integration ref change. Research only: no import, kernel build, device verification or release from this audit. Compare compiled CRCs and matched wall-time evidence before changing the compiler or any baseline.
+
 ## 0.1.0-dev paired 4K guests pass mount namespace separation (2026-12-09 14:02 UTC)
 
 - [PR #40 replay](https://github.com/Zhanfg/OnePlus13-kernel/commit/81c8619f554040c055d44f69a4f4b8fd78eb9637) uses the original stock 4K and opt-in TMPFS ACL 4K Images, with ZIP and Image digests verified. Both ARM64 guests have no NIC, disk or share. A child with non-root IDs and no supplemental groups received EPERM for plain mount-namespace creation. The privileged scratch fixture inherited a shared mount, acquired a different mount namespace inode, made its own mounts private, and overmounted a scratch directory with its own TMPFS. The parent remained shared and could see only its unchanged original contents while the child could see its own marker. Child unmount restored its original view; parent cleanup and guest shutdown passed.
