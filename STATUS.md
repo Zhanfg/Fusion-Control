@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev built-in FQ and FQ-CoDel pass dual 4K guest replay (2026-12-09 06:00 UTC)
+
+- [PR #40 commit](https://github.com/Zhanfg/OnePlus13-kernel/commit/643df9e5a483c0aa1a9e1d348285159eec599352) extends the digest-pinned queue replay using the unchanged [stock 4K Debug Image](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48087134821) and [memory-LZ4 4K Debug Image](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48112171080). Both ZIPs and Image hashes were verified. The guests booted without a NIC, disk, shared filesystem or qdisc modules. Each Image passed both built-in FQ and FQ-CoDel: queue type and handle checked, 16 datagrams and 1,536 payload bytes per queue verified with exact queue packet counts, prior loopback root kind/handle (or absence) restored after detach, and clean shutdown.
+- Re-ran [signed CAKE](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48217891769) with its original digest-pinned Image/module: ordinary load, queue traffic, restoration, unload and clean shutdown passed. Local C syntax checks in both modes and two fail-closed Python tests passed. [Same-head control preflight 48240356430](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48240356430) passed. Serial SHA-256 stock `8ca537da8659f16c65dfe2a7bb6fb5f96ec52277f6e3275e9107924e12e6399b`, LZ4 `3d053fb681070a59e55dda343e43f51007ed25e694d0701df5419a9b20b4bac5`, CAKE `df390390405c5c79887a0f056f2832174b7530465b0662d0ba1b23b28941b8e1`.
+- Only replay tooling and its preflight changed. No new kernel build, default qdisc, WAN/network performance claim, ColorOS 17 vendor ABI, device validation or release. Next: evaluate a one-flag opt-in PIE module lane independently; keep the current default and release gates intact.
+
 ## 0.1.0-dev P1 TCP and queue build-config queries merged (2026-12-09 05:06 UTC)
 
 - [Fusion-Control PR #8](https://github.com/Zhanfg/Fusion-Control/pull/8) (`9f535d24`, main `cab0cf98`) adds CUBIC, BBR, CAKE, FQ, FQ-CoDel and PIE under `network.*`, for 28 registry rows total. Schema stays v1. Inputs are caller-supplied Kconfig only; absence stays unknown, explicit off is config-unsupported, built-in and modular flags report compiled availability only. No BBR generation, active congestion control, module or queue state, or device compatibility is inferred.
