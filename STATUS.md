@@ -1,5 +1,10 @@
 # Project status
 
+## Charon CI completion relay pilot (2026-12-09 17:21 UTC)
+
+- With the user's approval, [default-branch relay `556de2ce68c77697555ce547cd54ef192f491bc0`](https://github.com/Zhanfg/OnePlus13-kernel/commit/556de2ce68c77697555ce547cd54ef192f491bc0) listens for finished trusted `oem-container.yml` dispatches on the three named 6.6 refs. It reads only GitHub metadata, checks source workflow, repository, branch, status and attempt, then posts only run number, conclusion and link on open PR #40, at most once per run attempt. No artifact or source is executed by the relay, and no logs or credentials are published.
+- [Smoke 48360519304](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48360519304) replayed the already handled preflight 48357758283, attempt 1. [Bot comment](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7559752629) posted at 17:21:06 UTC; the PR subscription received it at 17:21:09.528 UTC. Independently verified the bot account ID and original completed workflow; no kernel build was rerun for the smoke. The next naturally completed new 6.6 run is the test of the automatic workflow_run leg. Keep the original hourly fallback; Charon-Next 6.18 is outside this approved public-comment pilot.
+
 ## 0.1.0-dev M04H-1 source and independent ARM64 ZRAM baseline (2026-12-09 17:20 UTC cycle)
 
 - [M04H-1 source `e00c5b5dbdb3b917d4c6814114d23c1845402b4e`](https://github.com/Zhanfg/Charon/commit/e00c5b5dbdb3b917d4c6814114d23c1845402b4e) on `research/sddc-slot-shadow-118` implements a default-off, opt-in shadow read of real compressed ZRAM slots: bounded scalar identities, epochs, normal slot locking, scratch wipe and drained teardown. Adds KUnit cases and an isolated fixture. Host fixture compiles with `-Werror` and rejects non-guest invocation; kernel compilation has been dispatched on [48359385050](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48359385050), exact control `44bbc64a0340e05f5e40a0084b61f9bb1201e077`. KUnit execution and shadow guest validation are outstanding, not implied by baseline replay.
