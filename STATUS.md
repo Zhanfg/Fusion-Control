@@ -1,5 +1,11 @@
 # Project status
 
+## Charon real anonymous ZRAM swap and swapoff passed (2026-12-09 18:49 UTC event)
+
+- [Run 48375100010 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48375100010) verified from [natural completion event](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7562136717), received at 18:49:17.087 UTC. Verified ZIP 16322288553 SHA-256 `2df12f12f7eb81ebb88bbe4b7b5d3ff716b4c87952dee843976e360b644ecb93`, source `24d3a171961c64b986b14032c82a48f1ad6303af`, control `ed2c967ab7944148e5f7c7fd474458b794697a12`. Raw serial SHA-256 `8b53037c9d1f300bb86bd1e2f6829f491675095ccdd590b988aaf392bb5c0162`; CI recorded Image SHA-256 `568f2abfe811746bc627ba776636e4f8ff21c1427f20edeb422c87969835906a` (Image not uploaded).
+- ARM64 4 KiB guest: seven KUnit passed, no failures or skips. Scratch /dev/zram1 became a real swap device (16,380 KiB usable); anonymous pages were evicted and byte-verified on both page fault and swapoff, with shadow-slot checks, reset and clean shutdown. Baseline LZ4 is unchanged. This is not cross-MemCG verification, Alias/Delta, full OEM KMI, Android hardware validation, or a release.
+- [Ownership gate a3630fd](https://github.com/Zhanfg/Charon/commit/a3630fdd27527d958578bb769afcec41f4416520) records exact MM/driver source review and a constrained provenance-only next slice. Equal MemCG charges do not imply equal Android application identity. Cross-slot sharing remains disabled. No repeat build for a docs-only change.
+
 ## Clang 20 BOLT runner disconnect; bounded standalone replay queued (2026-12-09 18:39 UTC event)
 
 - [Run 48328721204 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48328721204) woke the Dot at 18:39:03.940 UTC via [PR #40 completion signal](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7561867525). The training, PGO+ThinLTO, and Clang 19 replay jobs succeeded; only [BOLT job 148513427381](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48328721204/job/148513427381) failed. The GitHub check annotation says the hosted runner lost server communication; the BOLT shell step never recorded a conclusion, the log ZIP was unavailable, and there is no BOLT evidence/compiler artifact. The underlying resource or network cause is not established; do not count this as either a BOLT compiler error or a qualified build.
