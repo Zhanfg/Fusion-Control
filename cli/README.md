@@ -55,3 +55,21 @@ cargo run --locked -- --config-stdin feature get network.qdisc_cake \
 This checks the supplied build’s `CONFIG_NET_SCH_CAKE`, not whether its
 module is present, loaded, compatible, or attached to a device interface.
 BBR is not labeled v3. No active queue or TCP default is inferred.
+
+## F2FS and TMPFS build evidence
+
+The ten `storage.*` queries report F2FS, compression, its five codec
+options, TMPFS, and TMPFS POSIX ACL / XATTR flags. The
+[stock fixture](../tests/fixtures/charon-118-storage-stock.config)
+and [ACL fixture](../tests/fixtures/charon-118-storage-acl.config) record
+exact settings from [stock Debug](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48087134821)
+and the [opt-in lab](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48277228741).
+
+```sh
+cargo run --locked -- --config-stdin feature get storage.tmpfs_xattr \
+  < tests/fixtures/charon-118-storage-acl.config
+```
+
+This does not discover a mounted filesystem, file compression, an active
+algorithm or applied ACLs. Each flag is examined independently; a missing
+subfeature is not inferred from its parent flag.

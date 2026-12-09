@@ -38,7 +38,7 @@ fn no_input_does_not_probe_the_host() {
     let (exit, value) = invoke(&["capabilities"], b"");
     assert_eq!(exit, Some(0));
     let rows = value["result"].as_array().unwrap();
-    assert_eq!(rows.len(), 28);
+    assert_eq!(rows.len(), 38);
     assert!(rows
         .iter()
         .all(|row| row["supported"].is_null() && row["verification"] == "unknown"));
@@ -234,4 +234,60 @@ fn missing_and_conflicting_cake_flags_do_not_claim_support() {
     );
     assert_eq!(exit, Some(2));
     assert_eq!(value["error"]["code"], "conflicting_config");
+}
+
+#[test]
+fn stock_and_tmpfs_lab_configs_only_report_storage_build_support() {
+    for (input, opt_in) in [
+        (
+            &include_bytes!("fixtures/charon-118-storage-stock.config")[..],
+            false,
+        ),
+        (
+            &include_bytes!("fixtures/charon-118-storage-acl.config")[..],
+            true,
+        ),
+    ] {
+        let (exit, reply) = invoke(&["--config-stdin", "capabilities"], input);
+        assert_eq!(exit, Some(0));
+        let rows = reply["result"].as_array().unwrap();
+        for (id, supported) in [
+            ("storage.f2fs", true),
+            ("storage.f2fs_compression", true),
+            ("storage.f2fs_lzo", true),
+            ("storage.f2fs_lzo_rle", true),
+            ("storage.f2fs_lz4", true),
+            ("storage.f2fs_lz4hc", true),
+            ("storage.f2fs_zstd", true),
+            ("storage.tmpfs", true),
+            ("storage.tmpfs_posix_acl", opt_in),
+            ("storage.tmpfs_xattr", opt_in),
+        ] {
+            let row = rows.iter().find(|row| row["id"] == id).unwrap();
+            assert_eq!(row["supported"], supported, "{id}");
+            assert_eq!(row["verification"], "config", "{id}");
+            assert_eq!(
+                row["state"],
+                if supported { "unknown" } else { "unsupported" },
+                "{id}",
+            );
+            assert!(row["enabled"].is_null(), "{id}");
+        }
+    }
+}
+
+#[test]
+fn tmpfs_subfeatures_are_not_inferred_from_a_filesystem_flag() {
+    let args = &["--config-stdin", "feature", "get", "storage.tmpfs_xattr"];
+    let (exit, reply) = invoke(args, b"CONFIG_TMPFS=y\n");
+    assert_eq!(exit, Some(0));
+    assert!(reply["result"]["supported"].is_null());
+    assert!(reply["result"]["enabled"].is_null());
+    assert_eq!(reply["result"]["verification"], "unknown");
+    let (exit, reply) = invoke(
+        args,
+        b"CONFIG_TMPFS_XATTR=y\n# CONFIG_TMPFS_XATTR is not set\n",
+    );
+    assert_eq!(exit, Some(2));
+    assert_eq!(reply["error"]["code"], "conflicting_config");
 }
