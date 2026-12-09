@@ -34,3 +34,9 @@
 
 ## 仓库职责
 Charon：内核源码；OnePlus13-kernel：构建、配置、ABI、CCG 机器约束；Fusion-Control：规范、用户态和管理；PatchNest/KernelPatch-Public：受信扩展。Charon-Graphics 与 NyaZygisk/NoMount 独立 fork 为后续候选，本文不自动创建。上游和专有实现不得混为可重编译源码。
+
+## NPU research track (2026-12-09 scope clarification)
+NPU remains an explicit planned workstream for both 6.6 and 6.18, not excluded or frozen, and not a prerequisite for basic daily-use builds. Preserve existing CRE/CHS/CEP/CMR requirements: SM8750 Hexagon/HTP and QNN compatibility, on-demand runtime, model quantization, video interpolation and spatial super-resolution first, then authorized per-game integration, CPU/GPU/NPU frame coordination, DMA-BUF/AHardwareBuffer/fence synchronization, thermal/energy budgeting, fallback and independent benchmarking. Existing ANVIL/GSR/RIFE candidates remain research inputs, not device-validated capabilities. No promise of global frame generation or arbitrary CPU-to-NPU migration. Report implementation, build and device evidence separately; NPU tasks do not block other subsystem work.
+
+## Native 6.18 donor priority (2026-12-09 correction)
+OnePlus 16 (PYB110; community stock kernel evidence 6.18.21-android17-5) is the priority native-generation vendor-source research target. OnePlus 15/15T SM8850 uses 6.12 and remains an intermediate API reference only. OnePlus 13 SM8750 remains the hardware/firmware authority. The paginated public OnePlusOSS repository and manifest listings did not expose a verified OnePlus 16 source/manifest at audit time; do not claim that it has been imported. Use ACK android17-6.18 as core, reviewed existing port/forks and pinned OEM 13/15 files until authentic native 6.18 donor sources can be identified. Never replace hardware-specific firmware, device trees, modem or trusted-world interfaces on the basis of kernel generation alone. Previous CNSS2/IPA/VNET candidate retained for independent validation.
