@@ -38,7 +38,7 @@ fn no_input_does_not_probe_the_host() {
     let (exit, value) = invoke(&["capabilities"], b"");
     assert_eq!(exit, Some(0));
     let rows = value["result"].as_array().unwrap();
-    assert_eq!(rows.len(), 22);
+    assert_eq!(rows.len(), 28);
     assert!(rows
         .iter()
         .all(|row| row["supported"].is_null() && row["verification"] == "unknown"));
@@ -182,4 +182,56 @@ fn a_missing_or_disabled_config_flag_is_not_an_active_algorithm() {
         assert_eq!(value["result"]["verification"], verification);
         assert!(value["result"]["enabled"].is_null());
     }
+}
+
+#[test]
+fn charon_stock_and_cake_config_keep_runtime_unknown() {
+    for (input, cake) in [
+        (
+            &include_bytes!("fixtures/charon-118-network-stock.config")[..],
+            false,
+        ),
+        (
+            &include_bytes!("fixtures/charon-118-network-cake.config")[..],
+            true,
+        ),
+    ] {
+        let (exit, value) = invoke(&["--config-stdin", "capabilities"], input);
+        assert_eq!(exit, Some(0));
+        let rows = value["result"].as_array().unwrap();
+        for (id, supported) in [
+            ("network.tcp_cubic", true),
+            ("network.tcp_bbr", true),
+            ("network.qdisc_cake", cake),
+            ("network.qdisc_fq", true),
+            ("network.qdisc_fq_codel", true),
+            ("network.qdisc_pie", false),
+        ] {
+            let row = rows.iter().find(|row| row["id"] == id).unwrap();
+            assert_eq!(row["supported"], supported, "{id}");
+            assert_eq!(row["verification"], "config", "{id}");
+            assert!(row["enabled"].is_null(), "{id}");
+            assert_eq!(
+                row["state"],
+                if supported { "unknown" } else { "unsupported" },
+                "{id}",
+            );
+        }
+    }
+}
+
+#[test]
+fn missing_and_conflicting_cake_flags_do_not_claim_support() {
+    let args = &["--config-stdin", "feature", "get", "network.qdisc_cake"];
+    let (exit, value) = invoke(args, b"CONFIG_NET_SCH_FQ=y\n");
+    assert_eq!(exit, Some(0));
+    assert!(value["result"]["supported"].is_null());
+    assert!(value["result"]["enabled"].is_null());
+    assert_eq!(value["result"]["verification"], "unknown");
+    let (exit, value) = invoke(
+        args,
+        b"CONFIG_NET_SCH_CAKE=m\n# CONFIG_NET_SCH_CAKE is not set\n",
+    );
+    assert_eq!(exit, Some(2));
+    assert_eq!(value["error"]["code"], "conflicting_config");
 }

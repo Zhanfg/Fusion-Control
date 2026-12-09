@@ -28,12 +28,14 @@ class SchemaContractTest(unittest.TestCase):
 
     def test_real_cli_success_envelopes(self):
         fixture = (ROOT / "tests/fixtures/kernel.config").read_bytes()
+        network_fixture = (ROOT / "tests/fixtures/charon-118-network-cake.config").read_bytes()
         for args, data in [
             (["status"], b""),
             (["capabilities"], b""),
             (["--config-stdin", "capabilities"], fixture),
             (["--config-stdin", "feature", "get", "vm.virtio_net"], fixture),
             (["--config-stdin", "feature", "get", "container.pid_namespace"], fixture),
+            (["--config-stdin", "feature", "get", "network.qdisc_cake"], network_fixture),
         ]:
             with self.subTest(args=args):
                 p, response = invoke(args, data)
