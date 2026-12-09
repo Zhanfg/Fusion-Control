@@ -1,5 +1,11 @@
 # Project status
 
+## 0.1.0-dev dedicated TMPFS ACL/XATTR candidate building (2026-12-09 10:04 UTC)
+
+- Stock and memory-LZ4 4K Image IKCONFIG explicitly disable TMPFS POSIX ACL and XATTR. [PR #40 commit](https://github.com/Zhanfg/OnePlus13-kernel/commit/c5b99aa51fa314b0720c4e0762001ebc3358642d) adds a separate opt-in common Debug lane. The exact Charon and official ColorOS 16 source defconfig blobs accept only one new source line `CONFIG_TMPFS_POSIX_ACL=y`; pinned `fs/Kconfig` selects `CONFIG_TMPFS_XATTR` and `CONFIG_FS_POSIX_ACL` (the latter already enabled in the stock normalized config). No shmem source or policy changes. Official tree was inspected, not built.
+- The normalized config guard allows only ACL and selected XATTR turning on; it rejects missing XATTR, unexpected changes, and changed SELinux/module protections. Four focused host tests, Bash/YAML and both pinned overlays passed; [same-head preflight 48277225459](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48277225459) passed. [Clang 18 TMPFS lab 48277228741](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48277228741) is running. It verifies savedefconfig and embedded Image config, records exports and module order, and uploads only a short-retention research Image and evidence. No existing cache or defaults changed.
+- Next: after build success compare original export/CRC rows and do paired isolated guest testing: stock rejects unsupported ACL/XATTR, candidate reads and removes user attributes and proves named-user read access, unrelated-user denial, and denial again after ACL removal. No module ABI, runtime behavior, OEM ColorOS 17 status, or release claimed for this candidate yet.
+
 ## 0.1.0-dev five F2FS compression modes pass two pinned 4K guest replays (2026-12-09 09:00 UTC)
 
 - [PR #40 commit](https://github.com/Zhanfg/OnePlus13-kernel/commit/efc5b15060400cf7c8d3da4eda785370af34280e) reuses the unchanged [stock Debug 48087134821](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48087134821) and [memory-LZ4 Debug 48112171080](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48112171080) Images. Both Image and evidence ZIP digests were verified, and final IKCONFIG confirms F2FS compression and required compressors are built in. The runner checked both Image hashes and rejected a corrupt Image before creating guest outputs.
