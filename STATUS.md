@@ -1,5 +1,10 @@
 # Project status
 
+## 0.1.0-dev paired 4K guests pass mount namespace separation (2026-12-09 14:02 UTC)
+
+- [PR #40 replay](https://github.com/Zhanfg/OnePlus13-kernel/commit/81c8619f554040c055d44f69a4f4b8fd78eb9637) uses the original stock 4K and opt-in TMPFS ACL 4K Images, with ZIP and Image digests verified. Both ARM64 guests have no NIC, disk or share. A child with non-root IDs and no supplemental groups received EPERM for plain mount-namespace creation. The privileged scratch fixture inherited a shared mount, acquired a different mount namespace inode, made its own mounts private, and overmounted a scratch directory with its own TMPFS. The parent remained shared and could see only its unchanged original contents while the child could see its own marker. Child unmount restored its original view; parent cleanup and guest shutdown passed.
+- Serial SHA-256 stock `d95cd9073d1055039aad650137881eff9a260bf24caddab0e6fedef49ac6ae60`, ACL `be010faa4af77b27b63155bfe27f8d1150e078ac2bd286eb358934458f548b04`. C/Python syntax and invalid Image rejection passed locally, and [same-head control preflight 48319088492](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48319088492) passed. No kernel build, default change, host access, full container isolation claim, OEM module verification, physical device test or release. Next: inspect the stock BINFMT_MISC interface for a positive/negative guest replay without adding global modes or device changes.
+
 ## 0.1.0-dev OverlayFS copy-up and deletion pass paired 4K guest replays (2026-12-09 13:03 UTC)
 
 - [PR #40 replay commit](https://github.com/Zhanfg/OnePlus13-kernel/commit/3d6945d68eb9fc24fd0f798fdb62e325a4f99d02) reuses the exact stock and opt-in TMPFS ACL Images. Verified both Image ZIPs and both evidence ZIPs; complete Image IKCONFIG agrees on every OverlayFS option and has `CONFIG_OVERLAY_FS=y` for both. The runner pins both Image members and rejects corrupt inputs before launching QEMU.
