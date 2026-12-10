@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 07:17 UTC: bounded Delta group shows first tracked net saving at 32 targets
+
+- PR #40 signal for [#48492368006](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48492368006) attempt 1 was verified and delivered 10 seconds after the run update. Source `39f91676f9a7d0133fb0b925737ea57bda116eca`, control `6c0ec552b4f8e80eee51292250940f9790e4d932`. Artifact 16376555775 SHA-256 `88770480612af4d1806a24f76bdc7a53abbf392d47e7b6cb2ecbe2d977887512`; checked archive and all three serial digests.
+- Closed, no-Swap ARM64 KASAN/lockdep guests: 2 CPU disarmed, 2/8 CPU armed. For 8 and 32 scratch targets, last-target identical rejection left all native data unchanged, armed publication read back every byte, original base discard and alternating target frees preserved surviving records, then reset cleared charges. No guest sanitizer/lockdep warning in the checked logs.
+- Same 2-CPU fixture, live checkpoint: **8 targets** had 20 KiB zsmalloc either way, plus 8 KiB Delta-owned, for 28 vs 20 KiB. **32 targets** went from 40 KiB native to 20 KiB zsmalloc + 11 KiB owned = 31 KiB, a 9 KiB (22.5%) decrease in tracked allocations. Armed 8 CPU reported the same ledger. Both sizes retained 5 KiB service allocation after last target release until reset. Ordinary compressed payload alone overstates savings; these numbers exclude setup peak and global allocator overhead and are not representative of application or phone swap.
+- Next [#48494533247](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48494533247), source `cf771fb3ca6a1c8b64a0f83b87d41a097be929bf`, control `bd3e089901075f611a19a92f62a87fed30f9f27c`: 8/16/24/32 groups with matched disarmed and armed 2/8 CPU, three rounds of four threads / 512 verified O_DIRECT reads per group, P50/P95/P99. Strict host C17/PID1, Bash, Python and pin checks passed. TCG/KASAN latency is useful for relative screening, not typical phone performance. No default change, OEM/KMI, device, real Swap or release claim.
+
 ## 2026-12-10 07:03 UTC: single-page Delta passed concurrent guests; measured shared-base trial queued
 
 - Verified PR #40 completion for [#48490462541](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48490462541) attempt 1, received 12 seconds after the run's update; source `320efc57908b042e94032e94181e30ffdbb9e3b8`, control `427aa458274a1c147094411b7c7d5657448c7a1e`. Artifact 16374558810 SHA-256 `57ed226405bbedb66767a7b4994a3d820f9ebfe362eeabbfcb0aeea23f499b78` and all three serial hashes verified.
