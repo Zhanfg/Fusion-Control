@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 15:32 UTC: Preview 01 OEM acceptance audit staged
+
+- [6.6 full OEM #48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remained in Pinned OEM build at control `8be2d7ee4b927905d094ceb048b3d8f553d7194f`, cumulative source `8943dbd15be15eedb07d5df049cecfda0bffc4c0`. No terminal result or download yet; no rebuild dispatched.
+- [Offline Preview 01 auditor](https://github.com/Zhanfg/OnePlus13-kernel/commit/b4f2b8b21a626c5473eb7d83e0d28e92e43a79c8) binds source/tree/control and separately supplied archive SHA-256, checks Image/config/optional .ko hashes, treats missing/ambiguous modules as blockers, and reports changes across all existing reference export records. Three host fixtures and the archived OEM ColorOS 16 stock vs LZ4 recheck (11,638 exact export matches) passed. This follow-up does not change running build inputs; even a successful screen leaves target firmware ABI and flashing false.
+- Charon-Next main is now `93e6ad09724a4f0f063596b7c3241b0ce1c23c8f` (a targeted preflight change); no newer actual vendor build supersedes #48452201732. Candidate signature verification beyond structural PKCS#7 is being investigated against the embedded key; this would not establish ColorOS 17/OEM trust.
+- Cumulative M02 [#48579018223](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48579018223) remained in progress. Existing release gates, LZ4, Clang 18 and no-device-test state unchanged.
+
 ## 2026-12-10 15:19 UTC: first cumulative Memory Preview 02 profile accepted
 
 - Authenticated PR #40 event for [#48575489441](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48575489441), attempt 1, arrived ~14 s after the update. Cumulative source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `93494a16cd6cab079a96cbd86b8f6a39b3e76487`, artifact 16420667377 SHA-256 `e40804b2dc457dae2f1c3e208f0a6e2bfda694d169b17b46a3bf9ee7332bff74`. Checked each of five serial digests. Each actual no-Swap ARM64 guest had three base/pool and two record KUnit cases plus both suite passes, exact data and rollback, including the dense-frame gate; no checked sanitizer/lockdep diagnostics. Recorded 16,572 vmlinux symbol-version rows, SHA-256 `e4737e59d9ba0fb23140c7b7f5230be04edb51c058033336225e01a1ecfcc4e5`; export capture is not ABI acceptance.
