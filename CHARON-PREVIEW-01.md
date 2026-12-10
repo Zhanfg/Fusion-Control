@@ -5,7 +5,7 @@
 | Candidate | Frozen input | Build and downloads |
 |---|---|---|
 | Charon 6.6, PJZ110 | Common `8943dbd15be15eedb07d5df049cecfda0bffc4c0`; control `8be2d7ee4b927905d094ceb048b3d8f553d7194f` | [Full OEM build](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017); not the prior separate Common build. Await accepted evidence and raw inputs. |
-| Charon-Next 6.18, PJZ110 | Common `c22205f6c5bc5c483d45ffd8d39340a505976a2a`; control `b3a67850e72e621b09a7bc6ff2f7861a79a1f6f2` | [Existing full vendor build](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732), [unvalidated audit archive](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732/artifacts/16357794912), [image digests and precise dependency report](https://github.com/Zhanfg/Charon-Next/blob/d345c80a2acbf89d21d536ca46d06b766cbdd046/docs/PREVIEW-01-ACCEPTANCE.md). |
+| Charon-Next 6.18, PJZ110 | Common `c22205f6c5bc5c483d45ffd8d39340a505976a2a`; control `b3a67850e72e621b09a7bc6ff2f7861a79a1f6f2` | [Existing full vendor build](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732), [unvalidated audit archive](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732/artifacts/16357794912), [image digests and precise dependency report](https://github.com/Zhanfg/Charon-Next/blob/d477c2a336c45e63622c210be5fd7fd49faa482f/docs/PREVIEW-01-ACCEPTANCE.md). |
 
 ## Charon 6.6 contents (requested, not yet validated on this build)
 
