@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-10 — Standalone video interpolation CPU reference
+
+- [Source and host fixture tests](https://github.com/Zhanfg/Fusion-Control/tree/3d6323982c2efe049d70752862cd8bb1861175de/prototypes/video-interpolation) now produce a 2x-rate offline Y4M stream with motion-compensated interpolation. Four host tests passed. Uses no external model, Root privileges or archived executable; not an Android binary, NPU validation or real-time claim.
+- Qualcomm publicly identifies SM8750 HTP v79. Next: official QAIRT SDK, a self-authored quantized micrograph, exact CPU numerics plus verified HTP dispatch on PJZ110 before using an authorized flow model. No changes to SELinux or DSP/module signing; this does not gate either kernel delivery.
+
 ## 2026-12-10 15:54 UTC — Memory Preview 02: cumulative encrypted ZMS verified
 
 - [Cumulative ZMS 48582864924](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48582864924) succeeded for source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `808eafee2a83bb4e283729aeeb99820c962648c1`. [Evidence 16425545330](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48582864924/artifacts/16425545330) verified archive SHA-256 `fdfee159ae2e08143da208f46ecbb21bf9861bb0797e5edb62069d7317c45695` and both guest serial hashes.
