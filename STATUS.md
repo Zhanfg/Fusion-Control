@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 08:32 UTC: native-state rollback case matrix queued
+
+- Control `1d325e1d1dcd7077d72c06c9f3b186425768ba0e` adds four real last-target states after seven eligible scratch targets: empty, ZRAM SAME, ZRAM HUGE, and a compressible page with a dense XOR frame. The last case must reach the actual sparse-only decoder refusal, not an earlier generic failure. Each rejection must preserve original slot and aggregate memory counters, read back every page exactly, and leave no retained Delta context, workspace, base or record charge. No code change to production paths; the pinned source is `3cef45b8af6ffa08c4967755d63ffc49ad67abb2`.
+- Strict guest C17, PID1 refusal and auditor syntax passed. [#48505692313](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48505692313) queued once; no result yet. This tests rollback of closed isolated scratch slots, not physical writeback or production Swap.
+- Rechecked main refs and open PRs. The independent M02 CPU1 in-flight trial [#48504417514](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48504417514) is still running. Charon-Next latest completed vendor run remains #48452201732; exact-module-name evidence is host-tested only. No production settings or release changes.
+
 ## 2026-12-10 08:24 UTC: real M02 swapoff overlap verified in both guest topologies
 
 - [#48501133803](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48501133803) verified attempt 1 PR #40 completion arrived ~12 s after the run update. Source `fa286d12d17252e2b113921346c8ef69091bbb15`, control `df4348a2b4cca2847318d02ce29e9fe72c200d17`, artifact 16382310961 SHA-256 `0b70b18336e520cfeab7e9f291006d5f068adb58fee14bac4bb63e268b54441d`; archive and all three serial digests compared. Zero workers in the disarmed control.
