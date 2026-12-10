@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 15:54 UTC — Memory Preview 02: cumulative encrypted ZMS verified
+
+- [Cumulative ZMS 48582864924](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48582864924) succeeded for source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `808eafee2a83bb4e283729aeeb99820c962648c1`. [Evidence 16425545330](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48582864924/artifacts/16425545330) verified archive SHA-256 `fdfee159ae2e08143da208f46ecbb21bf9861bb0797e5edb62069d7317c45695` and both guest serial hashes.
+- ARM64 2/8 vCPU isolated encrypted RAM fixtures with KASAN/lockdep: 10 shadow + 3 pool + 2 record KUnit cases each; real packed I/O reduced aligned read and write from two blocks to one, byte-exact over 128 pairs per mode and CPU profile. Overflow preserved both pages without extra writes; genuine BIO EIO rolled back and retry succeeded; corruption rejection, 64 concurrent peer reads, CPU1 offline/online, batch controls and final release passed.
+- Experimental config only. Its 16,591 export records (`14fbed7c9bd882b96ba739d97b771325199f192dac12648e2b3cd24bec7f0956`) are capture, not ABI acceptance. Next gate is matched production default-off ABI, retaining LZ4. No OEM firmware/phone acceptance and no real storage use.
+- Charon 6.6 [48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remains in pinned full OEM build. No flash authorization.
+
 ## 2026-12-10 15:38 UTC: cumulative M02 accepted; encrypted ZMS next
 
 - [Cumulative M02 #48579018223](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48579018223) attempt 1 succeeded; authenticated PR #40 event arrived ~15 s after run update. Source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `e22a11c0895a8db83f3e492ce1c67612abb3a57f`, artifact 16422552025 SHA-256 `402d8a5fc5c03e204e9bd383542f442bbc8f6603f93a966521cc5aaea66f0893`. All six serial digests and the 16,554-row export ledger SHA-256 `076ddf44abbe9eef0148ba12822ba256119fc9f7e0864ad8e97f978d26fa81f4` matched.
