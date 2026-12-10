@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-10 21:09 UTC — Clang 20 replay preserved privately
+
+- All five expiring Clang 20 PGO/BOLT artifacts (both compilers, BOLT host tools, BOLT training and IR-PGO training) are preserved byte-for-byte in the private Vault: 227,773,993 bytes, original ZIP and members hashed, all archived sizes and SHA-256 verified through fresh authenticated reads. [Updated checkpoint](CHARON-CLANG20-CHECKPOINT.md) and [private provenance](https://github.com/Zhanfg/Charon-Reference-Vault/blob/9ed52d08ca6a7c9f920916381ff27e3d7520358d/analysis/charon-clang20-replay-20261210/provenance.json). No signing material published, no new CI or training. Clang 18 remains Preview 01.
+
 ## 2026-12-10 21:01 UTC — Exact .202 PM8008 selected; TMS prevented image emission
 
 - [48641544809](https://github.com/Zhanfg/Charon-Next/actions/runs/48641544809) built GKI and reached the target boot layer. Independently matched the [diagnostic ZIP](https://github.com/Zhanfg/Charon-Next/actions/runs/48641544809/artifacts/16454648123) SHA-256 `5cacb2b5923930afd97d84d79fab3af93bdb0c77680b1c7fd1726b2828c4f42c`. It proves the exact underscore PM8008 and debug-regulator were selected without retaining the competing identity; 716 candidate modules had 40,834 versioned imports checked, 0 mismatches and 0 missing providers in the inspected stage. This does not cover missing modules. The normal profile gate stopped before image emission because `tms_device_modules.ko` was absent, and recorded other firmware list omissions separately. The archive has no boot image.
