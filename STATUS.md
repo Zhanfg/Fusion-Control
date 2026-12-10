@@ -1,5 +1,11 @@
 # Project status
 
+## M05A single real backing BIO fault rolled back without losing either page (2026-12-10 01:38 UTC event)
+
+- Independently verified [run 48448244723](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48448244723), attempt 1, and [PR #40 completion](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7571897375). Compact archive `16356097323` SHA-256 `323e2817215b8e4eec0356a84ee915344c8cea7e61e362f467b0c44f8e650c15`; source `50847923ffe6c7b81c1b145cfb4ea0e2b6b8c90d`, control `bd9bfc5911870cb297deab518ac9c83b22314815`.
+- Both ARM64 guest topologies consumed one scoped block-layer fault on the disposable dm-crypt mapper, then preserved both pages byte-exactly, left zero allocated backing blocks, and succeeded on retry. All 15 KUnit cases and clean shutdown checked per guest. Serial SHA-256 `f39884d975cb587d08c05958543d494e2bfb140d6e175b681f57dc7e12781dae` / `49c3760fdcd6edb8672c47ad2d779b9854fa66f439826c171de8947b1818828f`. Fault injection remains in the QEMU overlay only; this is not production or real-device validation.
+- [Next guest run 48450079360](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48450079360) queued, exact source `77563fb7001b5e2c6e09b3d4fc1394bd73188d17`, control `33990486ff5a8d95afb2e3da70e57938fd01c9f1`. Gate: 64 exact peer reads during two-thread test and retained/final backing-block accounting, alongside prior positive and negative tests.
+
 ## M05A over-capacity packed admission preserves both resident pages (2026-12-10 01:22 UTC event)
 
 - [Run 48445580819 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48445580819), source `66d72b50b85a6ba2b9bb7ecb2e925d5b83afc8d9`, build control `df0390c25815541d21d044d61ea98fa4a07c9fff`. Independently verified [PR #40 delivery](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7571606121), completed run, matching source lock and compact evidence artifact `16353958445` (SHA-256 `cd9273b4ba2487508170269bd9cabf8ab9bd048eee4be231e61e28c2b4d08d9b`).
