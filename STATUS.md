@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-10 23:33 UTC — Exact PJZ110 .202 stock recovery byte gate
+
+- [Charon-Next `f8bc57b468cf1eb9b50724501b07f5f605252c93`](https://github.com/Zhanfg/Charon-Next/blob/f8bc57b468cf1eb9b50724501b07f5f605252c93/docs/PREVIEW-01-PJZ110-202-GATE.md) adds a read-only verifier for the three exact same-build stock recovery images (boot, vendor_boot, init_boot). The sizes, SHA-256 and full fingerprint independently matched the previously measured private stock receipt. Five host tests cover correct input and rejection of tampering, a wrong image kind, truncation, missing file, symlinks and non-regular input. The gate issues no device command and does not imply recovery availability on the user's device or authorize use of a candidate image.
+- [6.6 fixed-collector full OEM 48657253219](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48657253219) remains in its pinned build, no new module archive. Charon-Next's offline candidate is unchanged; code-signature consistency does not resolve device trust, active hardware behavior or recovery access. No duplicate build or phone action.
+
 ## 2026-12-10 23:04 UTC — Charon-Next all embedded module signatures verified against candidate kernel
 
 - Re-verified the original [NOT-FLASHABLE bundle](https://github.com/Zhanfg/Charon-Next/actions/runs/48647520532/artifacts/16460340294), hashed both boot images and independently parsed both embedded initramfs layers. The identical set of 718 module byte hashes matches the build manifest in each layer. All 718 unique detached signatures passed against the single certificate physically embedded in this pinned candidate; no embedded CMS certificates or system trust bundle were used. TMS and KGSL bit-flip negatives both failed verification. No verified module failed.
