@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 18:30 UTC — Exact ColorOS 17 .202 CDN retrieval started
+
+- The documented public [VioletToolBox ROM catalog](https://github.com/Smart-Paocai/VioletToolBox) lists exact `PJZ110_17.0.1.202(CN01)` under OnePlus 13's dynamic full channel. Its fresh CDN resolution returned an OPPO domain, and a direct byte-range request returned HTTP 206, real ZIP header and total length 9,362,396,418 bytes. Temporary cloud download for exact stock evidence was started once; nothing large stored on the RainYun VPS. [Firmware lookup record](CHARON-PJZ110-FIRMWARE-REFERENCE.json) contains no ephemeral URLs or credentials. For comparison, the public Quark listing has the same MD5 filename and 8.7G size, but download asks for sign-in; no account or third-party package was used.
+- Next: exact ZIP size and published MD5, SHA-256 and embedded fingerprint; independently anchored OTA/AVB checks before trusting extracted target stock modules or DT. Then extract only necessary partitions and check both candidates against the exact runtime evidence. No flash authorization.
+- [6.6 full OEM module-collection replay](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506) still running. 6.18 remains offline-only.
+
 ## 2026-12-10 18:00 UTC — Freeze Preview 01 target firmware identity; OTA payload not obtained
 
 - Target is PJZ110 ColorOS `17.0.1.202(CN01)`, not `.201`. [Exact target lookup record](CHARON-PJZ110-FIRMWARE-REFERENCE.json): catalog build `PJZ110_11.F.10_2100_202611130306`, 9,362,396,418 bytes, published MD5 `ec8c5cee5e0fa04d89fd6ece03069216`. The official OPPO OTA notes respond successfully and show the .202 release/November security patch. Catalog hashes are lookup metadata, not trusted vendor payload/AVB verification.

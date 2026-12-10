@@ -14,6 +14,21 @@
     "version_code": 2100
   },
   "flashable": false,
+  "fresh_public_resolution": {
+    "catalog": "https://github.com/Smart-Paocai/VioletToolBox",
+    "cdn_host": "gauss-compota-c-cn.allawnfs.com",
+    "content_type": "application/zip",
+    "full_download_verified": false,
+    "http_status": 206,
+    "package_type": "full",
+    "range": [
+      0,
+      4095
+    ],
+    "reported_total_bytes": 9362396418,
+    "selection": "OnePlus 13 (dynamic), exact PJZ110_17.0.1.202(CN01)",
+    "zip_local_header_observed": true
+  },
   "payload_sha256": null,
   "schema_version": 1,
   "scope": "metadata and endpoint observations only",
