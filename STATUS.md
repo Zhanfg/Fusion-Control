@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 16:04 UTC — Memory Preview 02 default-off Common ABI replay dispatched
+
+- [Run 48588051900](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900), source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `8cf3664fd6fd10eb9b2b5b4f5e00d9e6816f34e5`. Reuses SHA-256-verified [Batch 03 link and module evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48330427432/artifacts/16300417403), parent `ab4df8735cbb11cb72044bc48949f349ca04c8d1`, instead of repeating the reference build. Retains LZ4; excludes both optional codecs for this like-for-like control, not the experimental profile configs.
+- The gate requires matching Clang/LLD fingerprints, mode/tune and effective Kconfig before compile (only newly added disabled memory keys may differ), exact built Image configuration, all export names/CRC/provider/type/namespace, and identical Common module inventories. Four host config fixture tests passed. GitHub run pending; this is Common only, not the required paired full OEM or ColorOS 17 acceptance.
+- [P0 6.6 full OEM 48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) continues on source `8943dbd15be15eedb07d5df049cecfda0bffc4c0`. 6.18 boot artifacts remain offline-only; no new flashable output and no device test requested.
+
 ## 2026-12-10 — Standalone video interpolation CPU reference
 
 - [Source and host fixture tests](https://github.com/Zhanfg/Fusion-Control/tree/3d6323982c2efe049d70752862cd8bb1861175de/prototypes/video-interpolation) now produce a 2x-rate offline Y4M stream with motion-compensated interpolation. Four host tests passed. Uses no external model, Root privileges or archived executable; not an Android binary, NPU validation or real-time claim.
