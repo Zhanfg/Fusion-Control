@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 21:57 UTC — PJZ110 .202 watermark ABI gap closed in generated 6.6 evidence
+
+- Authenticated PR #40 relay comment 7601820001 for [full OEM 48629229074 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074). Source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`, control `85230aa28f72d05cc3e1763c8117be031fdd974c`. Independently hashed [compact evidence ZIP](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074/artifacts/16461780710): `462ea1d2f62cf7b8170729d92f0a8f91f8895371e08f74e7411c1d1f4907c371`. The real generated tracepoint is stock `0xb74f2db0`; its required iterator has distinct generated CRC `0x7616907a`.
+- Whole static stock replay passed with zero blockers: 1,082 module instances, 59,875 versioned imports (52,907 exact vmlinux CRCs, 4,413 exact modular link rows, 2,555 exact archived stock provider matches). [Private replay receipt](https://github.com/Zhanfg/Charon-Reference-Vault/blob/38e2050c6a2133864447d4c306ae08cbe193c060/analysis/pjz110-17.0.1.202/preview01-stock-replay-48629229074.json). This is not packaged module signature, active load closure or device acceptance.
+- Source compiled, but the original pinned collector failed after compilation while `debugfs rdump` tried to apply image file owners. No downloadable Image or system_dlkm modules from that attempt. Verified no reusable raw artifact and no active equivalent CI; dispatched [fixed-collector full OEM 48657253219](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48657253219) once on the identical source and control `d2d3b15e366e998a2fbccbe020c306ce141ba6a1`. Need actual ten optional modules, trace of their new exports, signatures and closure. No AK3 or phone test yet.
+
 ## 2026-12-10 21:34 UTC — PJZ110 .202 full stock-import replay ready
 
 - [Offline replay `d2d3b15e366e998a2fbccbe020c306ce141ba6a1`](https://github.com/Zhanfg/OnePlus13-kernel/blob/d2d3b15e366e998a2fbccbe020c306ce141ba6a1/docs/PREVIEW-01-PJZ110-202-STOCK-REPLAY.md) verifies the pinned portable stock reference plus independently hashed same-run OEM evidence, without fetching the OTA or large images. It separates linked kernel imports, modular table entries and retained stock providers, hard-fails unexplained CRC changes, and checks that both watermark KMI exports are generated. Four host tests passed.
