@@ -31,7 +31,7 @@
   },
   "payload_sha256": null,
   "schema_version": 1,
-  "scope": "metadata and endpoint observations only",
+  "scope": "catalog, authoritative CDN range observations, and embedded ZIP member metadata; complete archive and independent OEM trust not yet verified",
   "secondary_listing": "https://fwatlas.com/oneplus/oneplus-13/pjz110-17-0-1-202-cn01-pjz110-11-f-10-2100-202611130306",
   "vendor_download_observations": [
     {
@@ -52,5 +52,19 @@
     "sha256": "ecc98b640dd40a6102819a71294637289cec0b87ad4096b3b7fa3f890b1f38aa",
     "url": "https://gauss-compotacostauto-cn.allawnfs.com/remove-cb25beab6158ab4ec9c1a5e3cad7d860/component-ota/26/11/17/c22a60d29e574c968711b214ea11d789.html"
   },
-  "vendor_signature_verified": false
+  "vendor_signature_verified": false,
+  "embedded_metadata": {
+    "zip_metadata_crc_read_verified": true,
+    "model": "PJZ110",
+    "version": "PJZ110_17.0.1.202(CN01)",
+    "ota_id": "PJZ110_11.F.10_2100_202611130306",
+    "fingerprint": "OnePlus/PJZ110/OP5D0DL1:17/CP2A.260605.016/V.569eeef-2fa606a-2fc7f15:user/release-keys",
+    "security_patch": "2026-11-01",
+    "payload_bytes": 9362391008,
+    "embedded_payload_sha256": "14e78966594be669ff65ea14eb29c22b29e99a4c52cb5d6aeb6bc6069b922f33",
+    "embedded_metadata_sha256": "ae40e21f0be3d9a0a1b16d954564a43cbc2229ee63dbe7de660003b85193ac97",
+    "embedded_metadata_bytes": 340182,
+    "whole_payload_hash_verified": false,
+    "independent_vendor_trust_verified": false
+  }
 }
