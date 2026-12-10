@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 23:04 UTC — Charon-Next all embedded module signatures verified against candidate kernel
+
+- Re-verified the original [NOT-FLASHABLE bundle](https://github.com/Zhanfg/Charon-Next/actions/runs/48647520532/artifacts/16460340294), hashed both boot images and independently parsed both embedded initramfs layers. The identical set of 718 module byte hashes matches the build manifest in each layer. All 718 unique detached signatures passed against the single certificate physically embedded in this pinned candidate; no embedded CMS certificates or system trust bundle were used. TMS and KGSL bit-flip negatives both failed verification. No verified module failed.
+- [Updated acceptance](https://github.com/Zhanfg/Charon-Next/blob/f4a0773a575fc040c7ad138d36ef1fce77b43d92/docs/PREVIEW-01-PJZ110-202-GATE.md) and [archived per-module report plus reproducer](https://github.com/Zhanfg/Charon-Reference-Vault/tree/a1da1a250ac331624d60baa13a048eaab5308b9d/analysis/pjz110-17.0.1.202). Report SHA-256 `8fa95e35aebf07ff90bab796de4f0ac94ab207dfddae6d03628b6884ca951524`. This supersedes the nine-module cryptographic sample only. OEM/device trust, active DT/GPU behavior, and recovery readiness are not established; still not flashable.
+- [6.6 corrected packaging full OEM](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48657253219) remains in the pinned build. No newer module package, no duplicate full dispatch and no phone request.
+
 ## 2026-12-10 22:33 UTC — Preview 01 symbol-attribution gate handles both real stock watermark exports
 
 - [Control `1833ada3f59727c3cf73d32a69012da7e4175116`](https://github.com/Zhanfg/OnePlus13-kernel/blob/1833ada3f59727c3cf73d32a69012da7e4175116/docs/PREVIEW-01-EXPORT-TRACE.md) extends the same-run optional module trace with an explicit PJZ110 .202 stock replay. It admits exactly the measured tracepoint with two stock consumers and the required generated traceiter companion, without asserting that the iterator has a stock consumer or waiving unrelated additions, CRC mismatches, or unresolved module requests. The old optional-only behavior stays unchanged if no stock manifest is supplied. Six host tests passed.
