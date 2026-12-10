@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-10 17:00 UTC — Exact PJZ110 stock input collector staged
+
+- [Collector and runbook at 6ef9819](https://github.com/Zhanfg/OnePlus13-kernel/blob/6ef98198ce1bcb5a3c66d42f42efa5ed7d12c3ed/docs/PJZ110-STOCK-EVIDENCE.md) prepare exact partition/basename, module bytes digest, version CRCs, dependencies, signing metadata and raw load indexes for offline P0 audits. Three synthetic host tests passed, including retention of distinct PM8008 filenames and rejection of missing, duplicate or unsupported inputs. No module is loaded; extractor output never certifies OEM signature trust or ABI. No actual ColorOS 17 stock set has been accepted.
+- The [6.6 Preview 01 full OEM build 48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remains on the frozen control `8be2d7ee4b927905d094ceb048b3d8f553d7194f`, not the later offline tooling commit. No duplicate build. 6.18 has no newer complete run and stays offline-only; no phone test requested.
+
 ## 2026-12-10 16:34 UTC — Four Common Memory Preview 02 profiles evidenced; active 6.18 collision gated
 
 - Source `5942ef2287e983137d97db5b575dea36ca5608f7`; [consolidated acceptance evidence](CHARON-MEMORY-PREVIEW-02.md). Authenticated relay for [48589041643 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48589041643/attempts/1). Verified archive `7cbc87738833bb132015b6d53e9c1c0656553bcaf4d6c367ca5a14c72ab98be1`. Same Clang 18/LLD and stock effective settings: 16,926 complete exports and 16,405 vmlinux exports byte-identical versus Batch 03. 622 built-ins and 99 Common module entries unchanged. This is not full OEM ABI or a release. P0 [full OEM](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remains in progress; don't rerun baseline or block it on research.
