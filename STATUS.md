@@ -1,5 +1,11 @@
 # Project status
 
+## M05B mixed fallback and coalesced corruption recovery verified (2026-12-10 03:06 UTC)
+
+- [Run 48460126402](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48460126402) attempt 1 and [PR #40 receipt](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7573555239) verified. Source `d0f1f82652fc267554e91c1b0600ea9eb1bff361`, control `4d317655fe0f87d70b647c9a49080b394ecee11b`. Archive `16361137822` matched SHA-256 `f66f45b947ad8a69b4d811b4b6f1b0638aad6f5bec80a50a5ed97998581164df`; serial SHA-256 `fc7f950ab8c8acd147e6e50b27a39a72dd04dbb85ccc4b3d4139b16743e6b618` / `162201310c0b7300f8f1f8c7dcaada6c7476e3ccd311822b3039e47a6af1d753`.
+- Both guest topologies verified exact mixed resident/packed fallback after overwrite, one backing read for a corrupt coalesced request with two recorded failures and unchanged caller buffers, exact restoration via the coalesced and separate read paths, final release, 15 KUnit cases and clean shutdown. This is still scoped to the disposable encrypted QEMU test, not corruption handling on live Swap.
+- [Matched aligned read benchmark run 48461842743](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48461842743) now running, source `f4797523b3eb0144e7256c910af65ac2394b7a51`, control `008bd314fb396ba9ee0fc41c8dd123dd29d0af0a`. No latency result assigned yet.
+
 ## M05B matched aligned read benchmark staged (2026-12-10 03:00 UTC)
 
 - [Source `f479752`](https://github.com/Zhanfg/Charon/commit/f4797523b3eb0144e7256c910af65ac2394b7a51) and [control `008bd31`](https://github.com/Zhanfg/OnePlus13-kernel/commit/008bd314fb396ba9ee0fc41c8dd123dd29d0af0a) pinned on `research/packed-aligned-bench-118`. The same 8 KiB aligned direct read compares individually written versus packed pages using 128 exact pairs per mode in ABBA order on the disposable encrypted mapper. Logs require two versus one backing reads with ordered P50/P95/P99; the original separate-request benchmark remains an independent control. Strict guest host compile, non-guest refusal, runner syntax, and positive/incorrect counter validator checks passed. No latency result yet.
