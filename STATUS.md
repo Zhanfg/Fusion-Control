@@ -1,5 +1,10 @@
 # Project status
 
+## M05B matched aligned read benchmark staged (2026-12-10 03:00 UTC)
+
+- [Source `f479752`](https://github.com/Zhanfg/Charon/commit/f4797523b3eb0144e7256c910af65ac2394b7a51) and [control `008bd31`](https://github.com/Zhanfg/OnePlus13-kernel/commit/008bd314fb396ba9ee0fc41c8dd123dd29d0af0a) pinned on `research/packed-aligned-bench-118`. The same 8 KiB aligned direct read compares individually written versus packed pages using 128 exact pairs per mode in ABBA order on the disposable encrypted mapper. Logs require two versus one backing reads with ordered P50/P95/P99; the original separate-request benchmark remains an independent control. Strict guest host compile, non-guest refusal, runner syntax, and positive/incorrect counter validator checks passed. No latency result yet.
+- [Fallback and corruption controls run 48460126402](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48460126402) still in progress at this check. Dispatch the staged benchmark only once that baseline succeeds; if it fails, fix the control first. Charon-Next NFC vendor run remains verified; no duplicate full build started.
+
 ## M05B real two-page packed batch-in passed on two ARM64 guests (2026-12-10 02:52 UTC)
 
 - Verified [run 48457978045](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48457978045) attempt 1 from [PR #40](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7573278361), source `91b1f39a66dbb6ff830732e378f1a811820d38dc`, control `c6ccac02de9e0a74be66976cd2aa549aa1ec94f7`. Artifact `16360552924` matched SHA-256 `e3abff6b78ccbd2ecce657254657fbef48207dbd96d9130a3b0751acdefb99b4`; serial SHA-256 `0f34664555fd9d599476697deb47e7afbcdb25e7777abbcd9d830a7ddc497c7c` / `29007569577e529c2ffcedf1a007d618be961022034d49d544c93a3e0f21ad39`.
