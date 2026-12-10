@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 16:07 UTC — Common ABI replay: stock modular ZRAM assertion fixed
+
+- Authenticated relay received [48588051900 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900/attempts/1). Verified [failure archive 16426580584](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900/artifacts/16426580584) SHA-256 `57ff6360c5d6d47a7a99a3033951eeed21e3ba36651229eb89db065900db09ee`. Compile never started: preflight incorrectly required ZRAM built-in even though baseline and candidate both had stock `CONFIG_ZRAM=m`. Actual Kconfig diff contains only three newly present disabled memory symbols.
+- Corrected [control 537aa25](https://github.com/Zhanfg/OnePlus13-kernel/commit/537aa2571d468834d9273abb24c9611313d82fa6) pins exact modular ZRAM, LZ4 choice and string, MODVERSIONS, signing/protection and SELinux. All five host fixtures and the comparison of the two actual archived Kconfigs passed. Exact CRC/export/inventory comparison remains mandatory; no target firmware assumptions.
+- Same immutable source `5942ef2287e983137d97db5b575dea36ca5608f7` is running on [48589041643](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48589041643). The independent P0 OEM build 48572900017 continues untouched.
+
 ## 2026-12-10 16:04 UTC — Memory Preview 02 default-off Common ABI replay dispatched
 
 - [Run 48588051900](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900), source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `8cf3664fd6fd10eb9b2b5b4f5e00d9e6816f34e5`. Reuses SHA-256-verified [Batch 03 link and module evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48330427432/artifacts/16300417403), parent `ab4df8735cbb11cb72044bc48949f349ca04c8d1`, instead of repeating the reference build. Retains LZ4; excludes both optional codecs for this like-for-like control, not the experimental profile configs.
