@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-10 17:30 UTC — Optional module export trace staged
+
+- [Trace tool b1bb886](https://github.com/Zhanfg/OnePlus13-kernel/blob/b1bb886eb9e5823abdf68d1c7b47bf91182f756f/docs/PREVIEW-01-EXPORT-TRACE.md) is ready to map the 27 added vmlinux exports to actual CRC-bearing imports in the exact ten optional 4K modules. It verifies module input hashes against inventory, tracks peer providers, and keeps missing/zero/mismatching/ambiguous results as failures. Three host fixtures passed, including ambiguity. No export allowlist changed; target firmware and signature trust remain out of scope for this trace.
+- [Module collection replay 48603056506](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506) passed static preflight and is in its full OEM build step on frozen control `3dc28dec7b41f3ed6fb040af74976128190609ab`, unchanged source `8943dbd15be15eedb07d5df049cecfda0bffc4c0`. The offline tool does not change the running build. No current module payload or AK3; 6.18 unchanged, no device test.
+
 ## 2026-12-10 17:18 UTC — P0 6.6 complete OEM Image verified; delivery gate blocked
 
 - Authenticated relay for [48572900017 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/attempts/1). The full OEM 4K build completed. Exact Common `8943dbd15be15eedb07d5df049cecfda0bffc4c0`, control `8be2d7ee4b927905d094ceb048b3d8f553d7194f`. Independently verified [raw input ZIP 16431927066](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/artifacts/16431927066) and [compact evidence 16430733371](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/artifacts/16430733371). Actual Image SHA256 `ecca4e12f3c49b7fecbbd884a6b63bc4c7b5ec172d8e37fee3e330e9729de7f4`.
