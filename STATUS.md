@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 07:32 UTC: Charon-Next exact staged filename evidence
+
+- Charon-Next [`676e7af85220fe248c499c5f8f631ec932018a8b`](https://github.com/Zhanfg/Charon-Next/commit/676e7af85220fe248c499c5f8f631ec932018a8b), research branch `research/exact-boot-dependencies-618`: adds per-stage exact-filename dependency closure to the existing normalized inventory, distinguishing known built-ins, aliases with different spelling, genuinely missing files, absent dependency rows and duplicate exact rows. Separately exposes later roots already reached by the first-stage graph; does not assume Android loader alias/phase behavior.
+- 10 host fixture tests passed, including failure to traverse guessed hyphen aliases and ambiguous rows. Verified the latest compact build archive for #48452201732; it contains the earlier normalized inventory, not the original staged dep/load rows. No new 6.18 kernel build or device claim; run against a real staged layer at the next necessary build rather than duplicate the large vendor build solely for this evidence.
+- Checked main refs and open PRs. Charon 6.6 crossover/latency CI [#48494533247](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48494533247) remained in progress; no duplicate run.
+
 ## 2026-12-10 07:17 UTC: bounded Delta group shows first tracked net saving at 32 targets
 
 - PR #40 signal for [#48492368006](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48492368006) attempt 1 was verified and delivered 10 seconds after the run update. Source `39f91676f9a7d0133fb0b925737ea57bda116eca`, control `6c0ec552b4f8e80eee51292250940f9790e4d932`. Artifact 16376555775 SHA-256 `88770480612af4d1806a24f76bdc7a53abbf392d47e7b6cb2ecbe2d977887512`; checked archive and all three serial digests.
