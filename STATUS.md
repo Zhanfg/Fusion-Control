@@ -1,5 +1,11 @@
 # Project status
 
+## M05A over-capacity packed admission preserves both resident pages (2026-12-10 01:22 UTC event)
+
+- [Run 48445580819 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48445580819), source `66d72b50b85a6ba2b9bb7ecb2e925d5b83afc8d9`, build control `df0390c25815541d21d044d61ea98fa4a07c9fff`. Independently verified [PR #40 delivery](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7571606121), completed run, matching source lock and compact evidence artifact `16353958445` (SHA-256 `cd9273b4ba2487508170269bd9cabf8ab9bd048eee4be231e61e28c2b4d08d9b`).
+- Both ARM64 guests (1 and 8 vCPUs) passed 15 KUnit cases, rejected an oversized real compressed pair with no extra physical writes and both pages intact, then passed the encrypted two-slot write/read/free control. Serial SHA-256: `455b61763edeb0573e8b4a28dcfdccc6c2cf61bfe60758584a02353494c82d71` and `5a29bb0c6a05794c02303d94124d94c7bc5106e480638c9b02bf5325dc88d472`.
+- Next: verify rollback on a failed backing BIO and bounded overlapping reads/overwrite in the disposable guest fixture. No production admission, OEM ABI approval, phone tests, or default codec change.
+
 ## M05A real two-slot encrypted packed I/O passed on both ARM64 guests (2026-12-10 01:04 UTC event)
 
 - [Run 48443486671 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48443486671) and [PR #40 event](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7571252421) verified. Archive 16354041194 SHA-256 `b8f9074079dad7e342f4bfbe67e572c1ff772c0ce828ddd50898d75cd2289642`. Both 2-/8-vCPU ARM64 logs independently verified (serial SHA `3b36c24665f5382c30a4fad8d31d0998ba47976fc6e19319d5acaa9b933c584c` and `bb465ec44385f26e9a2ae7d9f4c12d56679eba485331764f34bfef6f92c475f6`): explicitly closed scratch device, one encrypted backing write for two pages, actual ZWP1 frame after decryption, byte-exact native reads, exact independent release and one final shared-block free. All 15 KUnit cases and clean shutdown also passed. This proves a one-block transaction on isolated encrypted RAM, not sustained write amplification, mobile power, latency, concurrent admission or any live-Swap performance claim. No production grouping, default LZ4 unchanged.
