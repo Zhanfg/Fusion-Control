@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 15:05 UTC: DENSE gate passed; cumulative Memory Preview 02 Alias/Delta CI running
+
+- Authenticated PR #40 completion for [#48572100655](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572100655), attempt 1, arrived ~21 s after GitHub's run update. Source `18ffc5d59127508182f589b3d12cd9201350c7d4`, control `3f9d93c6d5f1407baaf76551099e098236b551c7`; checked archive 16417404715 SHA-256 `5d433a0330d99b0b80569e1bb193a087917bf3b397c7075a690af10b822faaca` and all five serial hashes. Armed 2/8 CPU single/dual cases each reached actual `single_page_decoder_check` EOPNOTSUPP, preserved native bytes and stats and retained no Delta charge. EMPTY/SAME/HUGE independently passed and disarmed controls had no Delta work. Original gate was not reduced; no KASAN/lockdep diagnostic found.
+- [Cumulative run #48575489441](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48575489441) started once, control `93494a16cd6cab079a96cbd86b8f6a39b3e76487`, source remains `5942ef2287e983137d97db5b575dea36ca5608f7`. It materializes the pinned no-Swap profile, checks positive and negative assignments, links ARM64, requires five named base/record KUnit cases and both suite summaries on the actual guest serials, and archives vmlinux.symvers for later comparison. Local script checks and test-runner acceptance/refusal fixtures passed. Cumulative runtime, other profiles and ABI are still pending.
+- [6.6 Preview 01 full run #48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remains in the Pinned OEM build step, no new downloadable 6.6 artifact. 6.18 unchanged; no safe-to-flash candidate and no device test requested.
+
 ## Preview delivery follow-up: reusable Clang 20 checkpoint
 
 - [Toolchain inventory and independent ABBA evidence](CHARON-CLANG20-CHECKPOINT.md) now records both existing downloadable PGO/BOLT compiler artifacts, expiration, verified inner and executable hashes, and replay/certificate constraints. No new build or compiler default change; Clang 18 stays the first Preview.
