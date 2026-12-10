@@ -18,7 +18,7 @@
     "catalog": "https://github.com/Smart-Paocai/VioletToolBox",
     "cdn_host": "gauss-compota-c-cn.allawnfs.com",
     "content_type": "application/zip",
-    "full_download_verified": false,
+    "full_download_verified": true,
     "http_status": 206,
     "package_type": "full",
     "range": [
@@ -29,9 +29,9 @@
     "selection": "OnePlus 13 (dynamic), exact PJZ110_17.0.1.202(CN01)",
     "zip_local_header_observed": true
   },
-  "payload_sha256": null,
+  "payload_sha256": "14e78966594be669ff65ea14eb29c22b29e99a4c52cb5d6aeb6bc6069b922f33",
   "schema_version": 1,
-  "scope": "catalog, authoritative CDN range observations, and embedded ZIP member metadata; complete archive and independent OEM trust not yet verified",
+  "scope": "complete catalog-matched CDN ZIP, embedded CMS/payload and selected AVB consistency; independent device trust not established",
   "secondary_listing": "https://fwatlas.com/oneplus/oneplus-13/pjz110-17-0-1-202-cn01-pjz110-11-f-10-2100-202611130306",
   "vendor_download_observations": [
     {
@@ -64,7 +64,10 @@
     "embedded_payload_sha256": "14e78966594be669ff65ea14eb29c22b29e99a4c52cb5d6aeb6bc6069b922f33",
     "embedded_metadata_sha256": "ae40e21f0be3d9a0a1b16d954564a43cbc2229ee63dbe7de660003b85193ac97",
     "embedded_metadata_bytes": 340182,
-    "whole_payload_hash_verified": false,
+    "whole_payload_hash_verified": true,
     "independent_vendor_trust_verified": false
-  }
+  },
+  "verified_archive_sha256": "171a41010a7fb3aef113d7b45bc9002b142b700a0c889ab7d53023c42a9fc40e",
+  "vendor_signature_self_consistent": true,
+  "private_evidence": "https://github.com/Zhanfg/Charon-Reference-Vault/blob/342e714b6ea37d792a0455cf44329c8d221c9217/analysis/pjz110-17.0.1.202/whole-ota-receipt.json"
 }
