@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 15:38 UTC: cumulative M02 accepted; encrypted ZMS next
+
+- [Cumulative M02 #48579018223](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48579018223) attempt 1 succeeded; authenticated PR #40 event arrived ~15 s after run update. Source `5942ef2287e983137d97db5b575dea36ca5608f7`, control `e22a11c0895a8db83f3e492ce1c67612abb3a57f`, artifact 16422552025 SHA-256 `402d8a5fc5c03e204e9bd383542f442bbc8f6603f93a966521cc5aaea66f0893`. All six serial digests and the 16,554-row export ledger SHA-256 `076ddf44abbe9eef0148ba12822ba256119fc9f7e0864ad8e97f978d26fa81f4` matched.
+- Both armed ARM64 topologies: 2,048 pages exact under pressure, 16,384 actual write sectors, 824/856 async and 1,224/1,192 synchronous fallback. CPU1 transition traced 55 balanced callbacks each, overlap hits 117/226 (not unique worker counts) with the data pass. Fault exercise consumed exactly one real async BIO EIO with same-sector retry and 256 byte-exact swap pages/2,048 read sectors in each guest. No KASAN/locking diagnostic in checked serials; not OEM ABI or production swap evidence.
+- [Cumulative encrypted ZMS #48582864924](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48582864924) started once using the same source and control `808eafee2a83bb4e283729aeeb99820c962648c1`. Its existing isolated dm-crypt RAM checks are reused unchanged and exact mutual exclusions are checked after Kconfig resolution. Shell/preflight checks pass. Full link/KUnit/real EIO/CRC/lifetime/QEMU pending; no native user storage is involved. Default-off ABI profile still pending.
+- [6.6 Preview 01 full OEM #48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) still running; no downloadable 6.6 or device test request. 6.18 remains not flashable.
+
 ## 2026-12-10 15:32 UTC: Preview 01 OEM acceptance audit staged
 
 - [6.6 full OEM #48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remained in Pinned OEM build at control `8be2d7ee4b927905d094ceb048b3d8f553d7194f`, cumulative source `8943dbd15be15eedb07d5df049cecfda0bffc4c0`. No terminal result or download yet; no rebuild dispatched.
