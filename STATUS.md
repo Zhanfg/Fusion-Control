@@ -1,5 +1,13 @@
 # Project status
 
+## 2026-12-10 07:03 UTC: single-page Delta passed concurrent guests; measured shared-base trial queued
+
+- Verified PR #40 completion for [#48490462541](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48490462541) attempt 1, received 12 seconds after the run's update; source `320efc57908b042e94032e94181e30ffdbb9e3b8`, control `427aa458274a1c147094411b7c7d5657448c7a1e`. Artifact 16374558810 SHA-256 `57ed226405bbedb66767a7b4994a3d820f9ebfe362eeabbfcb0aeea23f499b78` and all three serial hashes verified.
+- Disarmed 2 CPU and armed 2/8 CPU all passed no-Swap ARM64 KASAN/lockdep guests; each completed four readers / 256 byte-exact reads alongside 16 original-base overwrites and discards. Armed live read workspace exactly 4,096 B; tracked owned 6,464 B live, 4,288 B after release, zero after reset. zsmalloc 20,480 B at live checkpoint with or without Delta. Less overhead, but this one target still costs 6,464 B more in tracked allocations than the native pair.
+- Charon `39f91676f9a7d0133fb0b925737ea57bda116eca` stages 1/8/32 scratch targets with one immutable base and one retained read page, keeping the existing record budget bounded; every record is staged and validated and every slot rechecked before the first native object is replaced. Slot locking precedes the fixture lock; that lock serializes the shared workspace and base/record accounting. No general ZRAM, Swap, or cross-application changes.
+- Build-control `6c0ec552b4f8e80eee51292250940f9790e4d932` passed host C17, PID1 guard, Bash/Python syntax and pin JSON checks. [#48492368006](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48492368006) dispatched once: benchmark matched 8- and 32-target workloads, last-target rollback, exact reads after discard of the native base, alternate releases, and empty reset. Need to verify physical backing + owned accounting from the actual archived evidence, not compressed payload alone. No OEM/KMI, device, default, or release claim.
+- Rechecked main refs and open PRs. Charon-Next latest completed hardware evidence remains #48452201732; 6.18 still monitored by the half-hour fallback.
+
 ## 2026-12-10 06:49 UTC: one-page Delta linked and read back; corrected guest gate running
 
 - Authenticated PR #40 event for [#48488035670](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48488035670) attempt 1 arrived 9 seconds after the GitHub run update. Source `320efc57908b042e94032e94181e30ffdbb9e3b8`, control `0730b7bc72be2591fc01b3d9e98eb593fb75fa7e`; verified artifact 16374423560 SHA-256 `59c1e1ab4db06d5985f2b0642330b54b0ebead9a128afcf6428862c21d009f55` and both guest serial hashes.
