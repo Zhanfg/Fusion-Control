@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 20:30 UTC — Charon-Next .202 staged boot experiment dispatched
+
+- Candidate [`51374637b1468cf9140cae42bc72622db0d69f9d`](https://github.com/Zhanfg/Charon-Next/commit/51374637b1468cf9140cae42bc72622db0d69f9d) selects only the measured PM8008 variant in the temporary module layer before depmod, checking its real module name, dependency and build metadata. The default-off profile routes TMS/NFC/debug-regulator in the stock first-stage and checks exact closure edges and candidate-local symbol CRC for both staged layers before relinking. Syntax and five host tests passed. Existing CRC/signing gates retained; ordinary workflow remains default-off for the experimental profile.
+- [New full OEM 6.18 build](https://github.com/Zhanfg/Charon-Next/actions/runs/48641544809) queued once on that exact source. Diagnostic packages are explicitly NOT-FLASHABLE; no new actual boot images yet. Full closure, active DT, firmware/device trust and device boot remain independently unverified.
+- Charon 6.6 [48629229074](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074) is still compiling. No duplicate full build, flash, or device request.
+
 ## 2026-12-10 20:00 UTC — Exact .202 normal-boot module-profile gate staged
 
 - Charon-Next [`1723232f0342b59c6dc3174a2ef581f0ccd33d48`](https://github.com/Zhanfg/Charon-Next/blob/1723232f0342b59c6dc3174a2ef581f0ccd33d48/docs/PREVIEW-01-PJZ110-202-GATE.md) adds an offline acceptance check for verified PJZ110 .202 boot requirements: TMS/Oplus NFC and debug-regulator first stage, exact underscore PM8008 late root with no competing implementation, exact dependencies, and the candidate's own NFC import/export CRC equality. One host fixture passed with five rejection cases. The gate does not alter boot images, disclose raw stock files, or authorize flashing.
