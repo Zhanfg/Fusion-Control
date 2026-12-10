@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 18:00 UTC — Freeze Preview 01 target firmware identity; OTA payload not obtained
+
+- Target is PJZ110 ColorOS `17.0.1.202(CN01)`, not `.201`. [Exact target lookup record](CHARON-PJZ110-FIRMWARE-REFERENCE.json): catalog build `PJZ110_11.F.10_2100_202611130306`, 9,362,396,418 bytes, published MD5 `ec8c5cee5e0fa04d89fd6ece03069216`. The official OPPO OTA notes respond successfully and show the .202 release/November security patch. Catalog hashes are lookup metadata, not trusted vendor payload/AVB verification.
+- Two distinct publicly published vendor downloadCheck URLs return HTTP 200 with JSON code 2306 and empty body, not an OTA package. Found no authenticated exact output from the checked alternate archive listing; it is not acceptable to substitute ColorOS 16 or another SKU. Do not download unverified large mirror files on the VPS. Next: a fresh vendor CDN link or independently verifiable extraction from the exact full OTA; confirm signed/AVB/package provenance and selected partition hashes before using bytes.
+- [6.6 4K full module-collection replay](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506) still in progress. 6.18 remains offline-only. No device test requested.
+
 ## 2026-12-10 17:30 UTC — Optional module export trace staged
 
 - [Trace tool b1bb886](https://github.com/Zhanfg/OnePlus13-kernel/blob/b1bb886eb9e5823abdf68d1c7b47bf91182f756f/docs/PREVIEW-01-EXPORT-TRACE.md) is ready to map the 27 added vmlinux exports to actual CRC-bearing imports in the exact ten optional 4K modules. It verifies module input hashes against inventory, tracks peer providers, and keeps missing/zero/mismatching/ambiguous results as failures. Three host fixtures passed, including ambiguity. No export allowlist changed; target firmware and signature trust remain out of scope for this trace.

@@ -1,0 +1,41 @@
+{
+  "abi_verified": false,
+  "catalog": "https://roms.danielspringer.at/api/ota.php?model=PJZ110",
+  "evidence": {
+    "build_timestamp": "2026-11-13T03:06:00",
+    "id": "4171da80f12aa62ffa4ae82b",
+    "md5": "ec8c5cee5e0fa04d89fd6ece03069216",
+    "model": "PJZ110",
+    "ota_version": "PJZ110_11.F.10_2100_202611130306",
+    "region": "CN",
+    "security_patch": "2026-11-01",
+    "size": 9362396418,
+    "version": "PJZ110_17.0.1.202(CN01)",
+    "version_code": 2100
+  },
+  "flashable": false,
+  "payload_sha256": null,
+  "schema_version": 1,
+  "scope": "metadata and endpoint observations only",
+  "secondary_listing": "https://fwatlas.com/oneplus/oneplus-13/pjz110-17-0-1-202-cn01-pjz110-11-f-10-2100-202611130306",
+  "vendor_download_observations": [
+    {
+      "http_status": 200,
+      "json_response_code": 2306,
+      "payload_received": false,
+      "source": "OTA catalog"
+    },
+    {
+      "http_status": 200,
+      "json_response_code": 2306,
+      "payload_received": false,
+      "source": "Daxia public index"
+    }
+  ],
+  "vendor_notes": {
+    "http_status": 200,
+    "sha256": "ecc98b640dd40a6102819a71294637289cec0b87ad4096b3b7fa3f890b1f38aa",
+    "url": "https://gauss-compotacostauto-cn.allawnfs.com/remove-cb25beab6158ab4ec9c1a5e3cad7d860/component-ota/26/11/17/c22a60d29e574c968711b214ea11d789.html"
+  },
+  "vendor_signature_verified": false
+}
