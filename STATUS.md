@@ -1,5 +1,10 @@
 # Project status
 
+## M02 native 6.6 swap handoff audit (2026-12-10 03:30 UTC)
+
+- [Exact source audit `875aca8`](https://github.com/Zhanfg/Charon/blob/875aca8ef2de65ca0690e627ca092752bab60ada/Documentation/charon/memory/KCOMPRESSD-118-CONTRACT.md), branch `research/kcompressd-118`. Identified two real constraints absent from a direct donor replay: `swapoff` drains entries before waiting live device references, and owner observation matches the original synchronous BIO and submitting task. Future handoff must not retain a borrowed `wbc`, wait on swapoff while holding its pin, or carry the owner scope across workers. Preserve native writeback accounting and error re-dirty; keep queue state outside Android KMI structures. Audit only; no runtime queue enabled.
+- [KASAN/lockdep run 48464416481](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48464416481) still in progress; last verified 6.18 NFC build unchanged. No duplicate dispatch.
+
 ## M05B aligned request latency measured; sanitizer guest queued (2026-12-10 03:25 UTC)
 
 - Verified [run 48461842743](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48461842743) attempt 1 from [PR #40 receipt](https://github.com/Zhanfg/OnePlus13-kernel/pull/40#issuecomment-7573899546). Source `f4797523b3eb0144e7256c910af65ac2394b7a51`, control `008bd314fb396ba9ee0fc41c8dd123dd29d0af0a`; artifact `16362188182` SHA-256 `8a16596b4e843090a3c4ebb82b27dde438423f952e7f119b14b9fd4c3a4c50fb`. Serial SHA-256 `d0f3446cea50ffee3805d2487a65f577ff1aaa605199bc59fe2f2e64c1f0a5dd` / `3f5fa6689be2d556e114953be751830fb09b9d3037e74dcc7129f1a04acfa354`. Both guests passed 15 KUnit cases and intact-data/fallback/corrupt-batch/restore controls.
