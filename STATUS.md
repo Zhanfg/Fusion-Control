@@ -1,5 +1,10 @@
 # Project status
 
+## M05A matched single versus packed encrypted writeback comparison queued (2026-12-10 02:00 UTC)
+
+- [Source `a813918`](https://github.com/Zhanfg/Charon/commit/a813918e069ecb563f687dccfba7826b65f4517e) and [control `0e59711`](https://github.com/Zhanfg/OnePlus13-kernel/commit/0e59711d86d4a56fc02786cf31ab7d67353bb8af). Same two byte-verified pages, same disposable encrypted RAM mapper, 128 pairs per mode per ARM64 guest, ordered in ABBA blocks. Test separately reports end-to-end pair write and pair read-back latency (P50/P95/P99), requires 2 vs 1 allocated/written 4 KiB backing units, 2 backing reads in both, and complete release after every cycle. These are ZRAM backing counters, not device NAND writes or real-device performance.
+- Strict static guest test compiled and refused to operate outside the designated guest; validator accepted matched ordered sample evidence and rejected unordered percentiles. [Run 48453335508](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48453335508) in progress. 6.18 [paired SM8750 NFC provider run 48452201732](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732) also still in progress. No production admission, default codec change, or release.
+
 ## Charon-Next stock NFC ID dependency and M05A packed peer runtime (2026-12-10 01:51 UTC)
 
 - [6.18 run 48444951175](https://github.com/Zhanfg/Charon-Next/actions/runs/48444951175) compiled the pinned THN31 C sources but failed MODPOST on unresolved `get_nfc_id`; the boot-layer omission gate correctly failed. Compact evidence archive `16356790543` matched SHA-256 `9dddc27533ccd5f7d1adc3cc8b9df43fa4bb6316a1fc858f5bab5ef8c3585c76`. Bounded reads, not a full archive download, checked the precise vendor log and staged SM8850 `oplus_nfc.ko`: it exports `is_support_chip`, not `get_nfc_id`.
