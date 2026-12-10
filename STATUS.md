@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 20:00 UTC — Exact .202 normal-boot module-profile gate staged
+
+- Charon-Next [`1723232f0342b59c6dc3174a2ef581f0ccd33d48`](https://github.com/Zhanfg/Charon-Next/blob/1723232f0342b59c6dc3174a2ef581f0ccd33d48/docs/PREVIEW-01-PJZ110-202-GATE.md) adds an offline acceptance check for verified PJZ110 .202 boot requirements: TMS/Oplus NFC and debug-regulator first stage, exact underscore PM8008 late root with no competing implementation, exact dependencies, and the candidate's own NFC import/export CRC equality. One host fixture passed with five rejection cases. The gate does not alter boot images, disclose raw stock files, or authorize flashing.
+- The existing [6.18 full build](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732) remains offline-only: its ordinary profile holds the stock-required TMS/NFC, the full profile contains both PM8008 providers, and no target candidate has passed this gate, full closure or device trust. Next apply the stock-aligned selections in a distinct staged candidate, regenerate depmod, verify actual signed module bytes and retest; do not alias a conflicting driver.
+- Charon 6.6 [48629229074](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074) is still compiling. The newer packaging-only control is staged, not concurrently dispatched. No actual new artifact or device request.
+
 ## 2026-12-10 19:39 UTC — Optional OEM module-archive failure diagnosed and fixed
 
 - Verified PR #40 completion relay comment 7598138421 for [48603056506 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506). The original-source OEM compilation produced an Image and all 11,665 export records; its authenticated [evidence ZIP](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506/artifacts/16447376894) proved byte-identical `Module.symvers` and effective config against the previous original-source build. The job failed *after* compiling: unprivileged `debugfs rdump` tried to apply embedded ext4 owners, so no module/flashable archive was produced.
