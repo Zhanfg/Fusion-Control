@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10: single-page sparse Delta decoder host-tested
+
+- [Charon `d316c0b1eb25a695f1ce73eb9b3b357e8499b5b0`](https://github.com/Zhanfg/Charon/commit/d316c0b1eb25a695f1ce73eb9b3b357e8499b5b0) adds a scratch-only decoder for sparse XOR frames using the decompressed base buffer directly. Shared run validation is retained; target copy still occurs only after target CRC. Non-sparse input is rejected by this specific helper, while the legacy general decoder remains available. No new frame format.
+- Strict C17 and ASan/UBSan host test compiled and ran: checked equivalence to the legacy decoder over first/last bytes and multiple runs, every truncated prefix left the output untouched, and CRC failure and unsupported format left it untouched. No kernel or ZRAM integration claim for this commit.
+- Next on `research/sddc-sparse-workspace-118`: wire a sparse-only path into the opt-in single-slot fixture, keep dense frames on the original storage fallback, compare against the existing two-page decoder before publish, retain slot lock/ownership and output-on-success semantics, then pin and run the guest accounting comparison. No default, production Swap or ownership policy changed.
+
 ## 2026-12-10 06:15 UTC: native scratch ZRAM Delta validated; decode-only saves workspace, not net RAM
 
 - Accepted authenticated PR #40 completion signals for [capacity/ledger #48483256235](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48483256235) and [decode-only #48484082428](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48484082428), both attempt 1; checked the matching repository, workflow ID/path, head SHA and conclusion. Events arrived at 06:14:45 and 06:15:18 UTC, 11 and 15 seconds after the respective run updates. No duplicate builds.
