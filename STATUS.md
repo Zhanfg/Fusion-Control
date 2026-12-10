@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 19:39 UTC — Optional OEM module-archive failure diagnosed and fixed
+
+- Verified PR #40 completion relay comment 7598138421 for [48603056506 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506). The original-source OEM compilation produced an Image and all 11,665 export records; its authenticated [evidence ZIP](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506/artifacts/16447376894) proved byte-identical `Module.symvers` and effective config against the previous original-source build. The job failed *after* compiling: unprivileged `debugfs rdump` tried to apply embedded ext4 owners, so no module/flashable archive was produced.
+- Fixed in control [`4343476f378a4444363b06d6af9e40e7517e1fd9`](https://github.com/Zhanfg/OnePlus13-kernel/commit/4343476f378a4444363b06d6af9e40e7517e1fd9): enumerate the exact image read-only and dump only unique regular inodes without applying ownership. The old failure was reproduced on an ext4 fixture; four real ext4 tests passed (foreign owner, duplicate filenames, symlink, missing signature). Existing structure, size and signature gates remain, and actual same-run module-byte evidence is still pending.
+- Current same-source fix candidate [48629229074](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074) remains in flight at its already pinned control. Do not cancel or start a concurrent identical full compile; first obtain the actual generated stock CRC and any reusable evidence, then collect with fixed control. No new downloadable kernel, AK3, or device test.
+
 ## 2026-12-10 19:30 UTC — OEM KMI validator requires the trace iterator companion
 
 - Verified PR #40 completion relay comment 7597904785 for [48627428795 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48627428795) and read the [failure artifact](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48627428795/artifacts/16445683607). The repaired OEM source tree staged successfully. Kleaf then stopped both KMI symbol-list targets before kernel compilation because `__traceiter_android_vh_mm_get_zone_mark` was missing from the Oplus list alongside its tracepoint.
