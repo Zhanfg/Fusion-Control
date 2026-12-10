@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-10 16:34 UTC — Four Common Memory Preview 02 profiles evidenced; active 6.18 collision gated
+
+- Source `5942ef2287e983137d97db5b575dea36ca5608f7`; [consolidated acceptance evidence](CHARON-MEMORY-PREVIEW-02.md). Authenticated relay for [48589041643 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48589041643/attempts/1). Verified archive `7cbc87738833bb132015b6d53e9c1c0656553bcaf4d6c367ca5a14c72ab98be1`. Same Clang 18/LLD and stock effective settings: 16,926 complete exports and 16,405 vmlinux exports byte-identical versus Batch 03. 622 built-ins and 99 Common module entries unchanged. This is not full OEM ABI or a release. P0 [full OEM](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017) remains in progress; don't rerun baseline or block it on research.
+- Charon-Next [collision gate f0c55cf](https://github.com/Zhanfg/Charon-Next/blob/f0c55cf6b92a1f310b3086166e7e6dfa3681f73f/docs/PREVIEW-01-COLLISION-GATE.md) refuses active ambiguous normalized names before boot list generation, with three host fixtures. Pinned ColorOS 16 references the underscore PM8008 variant, not evidence for the actual ColorOS 17 DT/provider/ABI. Existing 6.18 build outputs stay offline-only. No new build/flash.
+
 ## 2026-12-10 16:07 UTC — Common ABI replay: stock modular ZRAM assertion fixed
 
 - Authenticated relay received [48588051900 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900/attempts/1). Verified [failure archive 16426580584](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48588051900/artifacts/16426580584) SHA-256 `57ff6360c5d6d47a7a99a3033951eeed21e3ba36651229eb89db065900db09ee`. Compile never started: preflight incorrectly required ZRAM built-in even though baseline and candidate both had stock `CONFIG_ZRAM=m`. Actual Kconfig diff contains only three newly present disabled memory symbols.
