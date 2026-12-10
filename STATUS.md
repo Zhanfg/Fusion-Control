@@ -1,5 +1,9 @@
 # Project status
 
+## Preview delivery follow-up: reusable Clang 20 checkpoint
+
+- [Toolchain inventory and independent ABBA evidence](CHARON-CLANG20-CHECKPOINT.md) now records both existing downloadable PGO/BOLT compiler artifacts, expiration, verified inner and executable hashes, and replay/certificate constraints. No new build or compiler default change; Clang 18 stays the first Preview.
+
 ## 2026-12-10: delivery priority — Charon / Charon-Next Preview 01
 
 - User changed priority from independent experiments to delivery. Both existing automations now prioritize Preview 01; the existing PR #40 completion subscription and half-hour fallback remain.
