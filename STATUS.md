@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 19:30 UTC — OEM KMI validator requires the trace iterator companion
+
+- Verified PR #40 completion relay comment 7597904785 for [48627428795 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48627428795) and read the [failure artifact](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48627428795/artifacts/16445683607). The repaired OEM source tree staged successfully. Kleaf then stopped both KMI symbol-list targets before kernel compilation because `__traceiter_android_vh_mm_get_zone_mark` was missing from the Oplus list alongside its tracepoint.
+- Added the required matching entry to the same list without altering the callback, configuration or generated-CRC gate. Cumulative [source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`](https://github.com/Zhanfg/Charon/commit/6f1ecdf646e9e19361ef399fe72b3c6805fea82d), tree `60aa6d86011c27e2c96f74ab6fbcf211cdafc620`, control `85230aa28f72d05cc3e1763c8117be031fdd974c`. Independently reconstructed the full root tree with OEM modes and verified each required symbol-list entry occurs once.
+- [New full OEM build](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074) in progress, separate from the initial candidate's optional module collection [48603056506](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506). No new Image or AK3 yet; exact candidate CRC, complete target ABI and device trust remain gates. No device test requested.
+
 ## 2026-12-10 19:21 UTC — OEM source-staging failure fixed without weakening tree checks
 
 - Validated PR #40 GitHub Actions completion relay for [48625255816 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48625255816), comment 7597653529 (received 19:21:05 UTC). Static preflight passed; compilation did not start. The staging gate rejected a source tree differing only in the original executable mode of `drivers/android/vendor_hooks.c` and `android/abi_gki_aarch64_oplus`. [Failure evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48625255816/artifacts/16446395576).
