@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 06:32 UTC: one-page ZRAM scratch path committed and builds pinned
+
+- Charon `320efc57908b042e94032e94181e30ffdbb9e3b8` replaces the fixed two-page read workspace with one page only in the opt-in scratch fixture. Before publication the paired legacy and generic full decoders still independently reconstruct the expected bytes, and the actual one-page sparse reader must match too. Unsupported formats preserve the original native slot; the shipped default has not changed.
+- Build-control `0730b7bc72be2591fc01b3d9e98eb593fb75fa7e` pins this source and the affected blobs, runs the sparse C17 host test and explicitly compiles the decoder object. [#48488035670](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48488035670) is in progress. The serial parser expects exactly one page, but that run's guest C program still expects two; do not interpret that stale fixture gate as a data-plane or allocator failure. Preserve and inspect any build evidence; do not cancel or reissue the same SHA.
+- Follow-up control `427aa458274a1c147094411b7c7d5657448c7a1e` fixes both accounting thresholds to require exactly one page and adds four concurrent readers (256 checked reads) with 16 original-base overwrites/discards in each guest case. Strict host C17 with pthreads, PID1 guard and Bash syntax pass; guest execution is pending. After checking the first run, dispatch this different control SHA and verify the archive before reporting a result.
+- Charon-Next latest completed hardware evidence remains [#48452201732](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732); main and PR #40 were rechecked. No new OEM/KMI, real-device, or release claim; 6.18 remains covered by the half-hour poll.
+
 ## 2026-12-10: single-page sparse Delta decoder host-tested
 
 - [Charon `d316c0b1eb25a695f1ce73eb9b3b357e8499b5b0`](https://github.com/Zhanfg/Charon/commit/d316c0b1eb25a695f1ce73eb9b3b357e8499b5b0) adds a scratch-only decoder for sparse XOR frames using the decompressed base buffer directly. Shared run validation is retained; target copy still occurs only after target CRC. Non-sparse input is rejected by this specific helper, while the legacy general decoder remains available. No new frame format.
