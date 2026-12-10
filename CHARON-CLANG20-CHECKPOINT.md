@@ -2,6 +2,20 @@
 
 This is an experiment; do not use it for the Charon 6.6 Preview 01. That build remains pinned to Clang 18.
 
+## Durable private copy
+
+All five original ZIPs (227,773,993 bytes total) were copied without repacking or running their contents and independently re-downloaded and byte/hash-verified from a [private Vault draft](https://github.com/Zhanfg/Charon-Reference-Vault/releases/tag/untagged-40b7db75476f6e97135f). This is a private checkpoint, not a public release. [Provenance manifest](https://github.com/Zhanfg/Charon-Reference-Vault/blob/9ed52d08ca6a7c9f920916381ff27e3d7520358d/analysis/charon-clang20-replay-20261210/provenance.json) records each original build/control, original Actions expiry, exact member SHA-256 values and Vault asset IDs. The archived manifest itself (asset `862336111`) has SHA-256 `5d78a088f4d0b970b1f95d84523ceb93807f6602e89d7bada2e17fc7de52373f`.
+
+| Verified exact input/output | Original Actions artifact | Private Vault asset |
+|---|---:|---:|
+| clang20-bolt-host-tools | 16333311184 | 862294280 |
+| clang20-bolt-training-profiles | 16337831650 | 862296345 |
+| clang20-irpgo-training-profile | 16304500501 | 862299083 |
+| clang20-pgo-thinlto-compiler | 16313596011 | 862305139 |
+| clang20-bolt-compiler | 16338905521 | 862319569 |
+
+After Actions expiry, use authenticated access to the Vault asset by ID. For example: `gh api repos/Zhanfg/Charon-Reference-Vault/releases/assets/862305139 -H 'Accept: application/octet-stream' > clang20-pgo-thinlto.zip`. Verify the resulting ZIP and the inner artifact against the manifest before replay. The two compiler ZIPs' inner tar hashes match the previous independent replay. No change to the Clang 18 first release, no rerun of training, and no upload of signing keys.
+
 ## Binaries and immutable fingerprints
 
 | Download | Archive SHA-256 (GitHub metadata) | Inner tar SHA-256 (verified in replay evidence) |
@@ -16,7 +30,7 @@ Resolved executable SHA-256 in the verified replay evidence:
 | PGO | `5c3f1f470efe83c5e037c9976accc6909ff2372a16935a7b22ca4b0ed3808113` | `591d268a806b63c60e4ec75d4f4c12d02ae7b038d87f0546368b26fb250108d0` |
 | BOLT | `fa87d73377732dca3506516937e376ec222d0a49fa6b6e783431cb332d8bec4d` | `22838fb45e29e9aad577ac5e9264da1a29bf47e667fd1e4a62aa722f452053b8` |
 
-Availability checked Dec 10, 2026. Current compiler downloads expire Dec 16, 2026 UTC; avoid depending on old artifact links without checking retention. Re-verify outer, inner and executable digests before reuse. No large binary download was needed for this manifest; GitHub outer hashes are not independent local download verification.
+Historical Actions links expire December 16 UTC for both compiler ZIPs, BOLT host tools and BOLT training profiles, and December 23 for the IR-PGO training profile. Prefer the independently verified private copies above. Re-verify outer, inner and executable digests before reuse.
 
 ## Independent comparison and replay
 
