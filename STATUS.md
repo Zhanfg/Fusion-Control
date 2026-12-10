@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 22:33 UTC — Preview 01 symbol-attribution gate handles both real stock watermark exports
+
+- [Control `1833ada3f59727c3cf73d32a69012da7e4175116`](https://github.com/Zhanfg/OnePlus13-kernel/blob/1833ada3f59727c3cf73d32a69012da7e4175116/docs/PREVIEW-01-EXPORT-TRACE.md) extends the same-run optional module trace with an explicit PJZ110 .202 stock replay. It admits exactly the measured tracepoint with two stock consumers and the required generated traceiter companion, without asserting that the iterator has a stock consumer or waiving unrelated additions, CRC mismatches, or unresolved module requests. The old optional-only behavior stays unchanged if no stock manifest is supplied. Six host tests passed.
+- Replayed authentic `Module.symvers` from [earlier candidate 48572900017](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/artifacts/16430733371) and [hook candidate 48629229074](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48629229074/artifacts/16461780710), both ZIP digests verified: 11,665 to 11,667 rows, no old rows changed, exactly the measured hook/companion added. This test does not attribute the 27 original feature exports without the ten actual optional module binaries.
+- [6.6 packaging run 48657253219](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48657253219) still compiling with its original pins; this offline diagnostic commit does not alter that run or trigger another. Charon-Next offline image state unchanged. No device or release action.
+
 ## 2026-12-10 22:06 UTC — Charon-Next GPU packaging and candidate signatures reconciled
 
 - Independently decoded both actual 48647520532 boot images. 718 module bytes per image match the full CI inventory and have valid signature trailer structure; nine critical modules per image passed detached PKCS#7 verification against the embedded candidate build certificate (bit-flip negatives rejected). Certificate DER SHA-256 `03a6c14d901b02388976e09a56b632fb1da3846a54088d1e9419202ab49fdf62`. This does not verify the remaining 709 cryptographic signatures or establish OEM/device/AVB trust. Actual early TMS/NFC/debug and late exact PM8008 roots verified; candidate NFC CRC `0x7851be11` both directions. Full image directly names WALT and Tuna; ordinary is not equivalent.
