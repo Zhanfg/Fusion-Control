@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-10 06:49 UTC: one-page Delta linked and read back; corrected guest gate running
+
+- Authenticated PR #40 event for [#48488035670](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48488035670) attempt 1 arrived 9 seconds after the GitHub run update. Source `320efc57908b042e94032e94181e30ffdbb9e3b8`, control `0730b7bc72be2591fc01b3d9e98eb593fb75fa7e`; verified artifact 16374423560 SHA-256 `59c1e1ab4db06d5985f2b0642330b54b0ebead9a128afcf6428862c21d009f55` and both guest serial hashes.
+- Four targeted objects compiled and the ARM64 Image linked; disarmed 2 CPU completed. Armed 2 CPU published a native Delta and read both pages exactly (ordinary payload 2,112 → 1,049 B), then stopped at the stale in-guest 8 KiB gate before its live allocation row. No 8 CPU trace; this is not a full guest pass, nor a checked allocation result. The old source/run was not reissued.
+- [Corrected exact-size and concurrency trial #48490462541](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48490462541) is running with the same kernel and control `427aa458274a1c147094411b7c7d5657448c7a1e`. It adds 256 concurrent target reads with 16 base overwrites/discards and requires exactly 4 KiB workspace in the guest and serial auditor.
+- [Offline comparison tool](https://github.com/Zhanfg/OnePlus13-kernel/commit/bd3b3cb65ce920b4f4db3bec6fcb971ac9079bad) separates ordinary payload from backing pages and Delta-owned allocation; actual decode-only matched evidence showed −1,063 B ordinary payload but +10,560 B live tracked allocation. The tool rejected both the failed armed capture and unequal CPU topology; it does not report total system RAM, peak, or general workloads. No event-triggered duplicate builds, default change or release.
+
 ## 2026-12-10 06:32 UTC: one-page ZRAM scratch path committed and builds pinned
 
 - Charon `320efc57908b042e94032e94181e30ffdbb9e3b8` replaces the fixed two-page read workspace with one page only in the opt-in scratch fixture. Before publication the paired legacy and generic full decoders still independently reconstruct the expected bytes, and the actual one-page sparse reader must match too. Unsupported formats preserve the original native slot; the shipped default has not changed.
