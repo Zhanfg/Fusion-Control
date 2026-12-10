@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-10 06:02 UTC: M04I Delta decode-only workspace variant queued
+
+- Charon `e28e0ac8fb2fb062ea4bd7018180e07e12476b00` compares the crypto wrapper and direct in-tree generic decoders against the same original before publishing, then frees the transient crypto transform and its encoder vmalloc pages. The live read path uses only preallocated scratch. Generation, immutable base CRC, SDDC framing, output CRC and exact-length checks are shared. The generic decoder matches the existing LZ4KD frame dispatch; no new compressor, normal paths or production defaults.
+- Control `1df84fe69b154b46095549eb6ac745f29f8caf1c` keeps exact readback, base overwrite/release and reset gates, adds all three affected kernel objects and requires the live accounting to show zero retained encoder pages and zero private transform slab. Strict host C/PID 1 and shell checks passed. [48484082428](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48484082428) queued as its own matched variant. [48483256235](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48483256235), the two-page base-capacity fix with the older retained encoder, is still running for comparison. No measurements or net-memory claims yet.
+- 30-minute fallback verified all four main refs and no new Charon-Next run. No duplicate monitoring; LZ4 remains normal default.
+
 ## 2026-12-10 05:56 UTC: Delta base encoder output-capacity defect reproduced and corrected
 
 - Native Delta [48480418533](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48480418533), PR #40 verified comment 7576582998, and allocation-ledger [48481316063](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48481316063), verified comment 7576602714, both linked and booted; attempt 1. Downloaded evidence 16370883344 SHA-256 `58d0253fa4cf263925f643f76bc089564331f29f0f37b00ea409a47196801b04` and 16371425619 SHA-256 `6e30cf0ec8223f9c8cee6968e3a45cef36da370b7d4ce7c7d0ed11beca348885`. Disarmed control passed exact data and reset; the ledger control showed zero Delta-owned bytes and 20,480 bytes backing its two independent objects. Both armed 2-vCPU boots refused identical data as intended, then stopped before the first published nonidentical Delta marker; 8 vCPU not reached. No armed acceptance claim.
