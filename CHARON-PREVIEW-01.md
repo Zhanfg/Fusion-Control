@@ -4,8 +4,12 @@
 
 | Candidate | Frozen input | Build and downloads |
 |---|---|---|
-| Charon 6.6, PJZ110 | Common `8943dbd15be15eedb07d5df049cecfda0bffc4c0`; control `8be2d7ee4b927905d094ceb048b3d8f553d7194f` | [Full OEM build](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017); not the prior separate Common build. Await accepted evidence and raw inputs. |
+| Charon 6.6, PJZ110 | Common `8943dbd15be15eedb07d5df049cecfda0bffc4c0`; control `8be2d7ee4b927905d094ceb048b3d8f553d7194f` | [Full OEM build](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017); not the prior separate Common build. [Verified raw Image and input ZIP, offline only](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/artifacts/16431927066); [evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48572900017/artifacts/16430733371); [4K module collection replay](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48603056506). |
 | Charon-Next 6.18, PJZ110 | Common `c22205f6c5bc5c483d45ffd8d39340a505976a2a`; control `b3a67850e72e621b09a7bc6ff2f7861a79a1f6f2` | [Existing full vendor build](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732), [unvalidated audit archive](https://github.com/Zhanfg/Charon-Next/actions/runs/48452201732/artifacts/16357794912), [image digests and precise dependency report](https://github.com/Zhanfg/Charon-Next/blob/d477c2a336c45e63622c210be5fd7fd49faa482f/docs/PREVIEW-01-ACCEPTANCE.md). |
+
+## Verified Charon 6.6 build result
+
+The 4K OEM build passed; Image SHA-256 `ecca4e12f3c49b7fecbbd884a6b63bc4c7b5ec172d8e37fee3e330e9729de7f4`. The original archive independently hashes to `9f3668da6feb9441181d2e632502d1e332902f41fc5ec4661bc3609238c4bffc`. [Static audit](CHARON-PREVIEW-01-OEM-AUDIT.json) matches all 11,638 existing ColorOS 16 exports and records 27 additions. All ten new module files were missing from the flat dist archive; a packaging-only replay will inspect the correct 4K system_dlkm image from the same build, not mix artifacts. No executable AK3 or approved boot image, and no target ColorOS 17 module trust/ABI claim.
 
 ## Charon 6.6 contents (requested, not yet validated on this build)
 

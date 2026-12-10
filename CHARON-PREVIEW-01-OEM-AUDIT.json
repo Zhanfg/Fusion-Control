@@ -1,0 +1,303 @@
+{
+  "artifacts": {
+    "evidence": {
+      "id": 16430733371,
+      "sha256": "0ab364ccd0c4c973aad89c73be75804db16a94cb7da0cb703d9fae14f229f107"
+    },
+    "raw": {
+      "id": 16431927066,
+      "sha256": "9f3668da6feb9441181d2e632502d1e332902f41fc5ec4661bc3609238c4bffc"
+    },
+    "stock": {
+      "id": 16014769309,
+      "sha256": "b9dab4a82ed324f89b34fbbd79c0182be863b816545bd3f933c381e249e30b78"
+    }
+  },
+  "attempt": 1,
+  "candidate_exports": 11665,
+  "changes_to_existing_exports": [],
+  "config_sha256": "05f4c82d743e204c1046153e927affc1e99374b9e40e8c4df57436c87396fece",
+  "control": "8be2d7ee4b927905d094ceb048b3d8f553d7194f",
+  "flashable": false,
+  "image_sha256": "ecca4e12f3c49b7fecbbd884a6b63bc4c7b5ec172d8e37fee3e330e9729de7f4",
+  "new_export_records": {
+    "flow_hash_from_keys": {
+      "crc": "0x460f4a34",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "gnet_stats_copy_app": {
+      "crc": "0x64ad60c3",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "ip6t_alloc_initial_table": {
+      "crc": "0x959864a5",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "ip6t_do_table": {
+      "crc": "0x435c7931",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "ip6t_register_table": {
+      "crc": "0x3fbee537",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "ip6t_unregister_table_exit": {
+      "crc": "0x5f62b734",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nf_ct_get_tuple_skb": {
+      "crc": "0x38e90891",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nf_nat_ipv6_register_fn": {
+      "crc": "0x0f2e4b7b",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nf_nat_ipv6_unregister_fn": {
+      "crc": "0x3acdb24c",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nf_register_sockopt": {
+      "crc": "0xdf894e1c",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nf_unregister_sockopt": {
+      "crc": "0xc1b083b4",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nfnetlink_subsys_register": {
+      "crc": "0x6404dd02",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nfnetlink_subsys_unregister": {
+      "crc": "0x4450edcb",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nfnetlink_unicast": {
+      "crc": "0x671318c1",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nfnl_lock": {
+      "crc": "0x5ce3b588",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "nfnl_unlock": {
+      "crc": "0xdb065657",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "tcp_prot": {
+      "crc": "0xe28b8d04",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "tcp_register_congestion_control": {
+      "crc": "0xb8265e8e",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "tcp_unregister_congestion_control": {
+      "crc": "0x1c2a12d2",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "tcpv6_prot": {
+      "crc": "0xe9791e34",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_find_table": {
+      "crc": "0x48b3dadc",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_register_matches": {
+      "crc": "0x38c04125",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_register_targets": {
+      "crc": "0x9fc563a3",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_register_template": {
+      "crc": "0x7e09ae81",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_unregister_matches": {
+      "crc": "0x585f42fa",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_unregister_targets": {
+      "crc": "0x89c933e5",
+      "export": "EXPORT_SYMBOL",
+      "namespace": "",
+      "provider": "vmlinux"
+    },
+    "xt_unregister_template": {
+      "crc": "0x184b01bf",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "provider": "vmlinux"
+    }
+  },
+  "observed_new_exports": [
+    "flow_hash_from_keys",
+    "gnet_stats_copy_app",
+    "ip6t_alloc_initial_table",
+    "ip6t_do_table",
+    "ip6t_register_table",
+    "ip6t_unregister_table_exit",
+    "nf_ct_get_tuple_skb",
+    "nf_nat_ipv6_register_fn",
+    "nf_nat_ipv6_unregister_fn",
+    "nf_register_sockopt",
+    "nf_unregister_sockopt",
+    "nfnetlink_subsys_register",
+    "nfnetlink_subsys_unregister",
+    "nfnetlink_unicast",
+    "nfnl_lock",
+    "nfnl_unlock",
+    "tcp_prot",
+    "tcp_register_congestion_control",
+    "tcp_unregister_congestion_control",
+    "tcpv6_prot",
+    "xt_find_table",
+    "xt_register_matches",
+    "xt_register_targets",
+    "xt_register_template",
+    "xt_unregister_matches",
+    "xt_unregister_targets",
+    "xt_unregister_template"
+  ],
+  "offline_screen_passed": false,
+  "reference_exports": 11638,
+  "reference_scope": "pinned OEM ColorOS 16 comparison only",
+  "run": 48572900017,
+  "source": "8943dbd15be15eedb07d5df049cecfda0bffc4c0",
+  "structural_module_signatures": {
+    "ip6table_nat.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "ip_set.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "ip_set_hash_ip.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "ip_set_hash_net.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "ntfs3.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "sch_cake.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "sch_fq_pie.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "sch_pie.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "tcp_brutal.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    },
+    "xt_set.ko": {
+      "digests": [],
+      "issue": "missing or ambiguous",
+      "passed": false
+    }
+  },
+  "target_firmware_abi_verified": false,
+  "unexpected_new_exports": [
+    "flow_hash_from_keys",
+    "gnet_stats_copy_app",
+    "ip6t_alloc_initial_table",
+    "ip6t_do_table",
+    "ip6t_register_table",
+    "ip6t_unregister_table_exit",
+    "nf_ct_get_tuple_skb",
+    "nf_nat_ipv6_register_fn",
+    "nf_nat_ipv6_unregister_fn",
+    "nf_register_sockopt",
+    "nf_unregister_sockopt",
+    "nfnetlink_subsys_register",
+    "nfnetlink_subsys_unregister",
+    "nfnetlink_unicast",
+    "nfnl_lock",
+    "nfnl_unlock",
+    "tcp_prot",
+    "tcp_register_congestion_control",
+    "tcp_unregister_congestion_control",
+    "tcpv6_prot",
+    "xt_find_table",
+    "xt_register_matches",
+    "xt_register_targets",
+    "xt_register_template",
+    "xt_unregister_matches",
+    "xt_unregister_targets",
+    "xt_unregister_template"
+  ]
+}
