@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 08:35 UTC — Offline Android app source and CPU-only APK verification started
+
+- [App source `8c3cdeae46f32e61d333fc6a496033384cf98cb6`](https://github.com/Zhanfg/Fusion-Control/tree/8c3cdeae46f32e61d333fc6a496033384cf98cb6/prototypes/video-interpolation/android-htp/apk) adds a local UI and exact CPU reference before any optional HTP capture. The default has no QNN dependencies, root, Internet/storage permissions, or upload; HTP is an explicit local build option only. Committed manifest, default-off option, CPU-only CI and no artifact publication were checked.
+- First CPU CI [48745974228](https://github.com/Zhanfg/Fusion-Control/actions/runs/48745974228) generated and verified the fixture and Gradle; the actual runner lacked `sdkmanager` before compiling Java. [Workflow fix `f3795523261827de887773e43ef9042f10f097f8`](https://github.com/Zhanfg/Fusion-Control/commit/f3795523261827de887773e43ef9042f10f097f8) installs exact official Android 35 platform/build-tools ZIPs in runner scratch and checks the SDK repository manifest's digest. [CPU-only build 48746147215](https://github.com/Zhanfg/Fusion-Control/actions/runs/48746147215) is now running on that exact change.
+- No verified APK, Android execution, hardware dispatch, or public package yet. The CI will check signing, embedded original model, only arm64 non-QNN libraries and permissions; it does not publish an APK. The existing kernel candidates remain offline only, unchanged.
+
 ## 2026-12-11 08:05 UTC — Android v79 admission component compiled against the actual official API
 
 - [Released QNN EP v2.9.0](https://github.com/onnxruntime/onnxruntime-qnn/releases/tag/v2.9.0) resolves to `b0f366154e2532b552cdb9546537fbecf7c7ff16`, whose parser explicitly handles v79. Public Maven catalogs were inspected by bounded ranges: ORT Android 1.30.0, QNN EP 2.9.0, QAIRT runtime 2.53.0; the latter two actually list the arm64 QNN plugin and the v79 stub/skeleton. No SDK, archived npufg DLL/library/model, or runtime binary was shipped.
