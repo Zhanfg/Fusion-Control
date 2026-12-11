@@ -20,3 +20,27 @@ The prior DENSE issue was resolved by preserving the final size limit while prov
 1. Port selected changes independently to the verified OEM Preview 01 line, with experimental features off; compare full paired OEM inputs with the exact stock target once available. This aggregate Common candidate is not that OEM port.
 2. Verify ABI/KMI, OEM module/provider load and measured hardware behavior on the intended PJZ110 ColorOS 17 baseline. No device test is being requested while these conditions remain open.
 3. Keep Alias/Delta, ZMS and kcompressd experimental; resolve real ownership/isolation and test pressure, resource accounting, large realistic workloads, signal/shutdown and sustained power before production. LZ4KDS as a default comes last, not in Preview 01.
+
+## Default-off OEM source projection
+
+[Source `b8fbf979b7b128513c86a113959be440e10c33d3`](https://github.com/Zhanfg/Charon/commit/b8fbf979b7b128513c86a113959be440e10c33d3),
+tree `5fb99fb51a4c9777356d9af8162995b38ef0153d`, branches from the
+exact full-OEM .202 Preview 01 candidate `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`.
+It copies only the real Memory Preview 02 changes since tested Batch 03
+(`ab4df8735cbb11cb72044bc48949f349ca04c8d1`), not the inherited
+scheduler, storage, OEM-driver or other branch history.
+
+Of 59 memory differences, 58 exact blobs (45 additions, 13 modifications)
+had identical expected preimages/modes at the OEM parent and were staged
+without source conflicts. The single overlapping file, `gki_defconfig`,
+is intentionally identical to the OEM parent: the two experimental codec
+module selections are not imported. This preserves the Preview 01
+networking, native ZRAM and watermark configuration. No production branch
+or package was changed. [Projection receipt](https://github.com/Zhanfg/Charon-Reference-Vault/blob/4e3e00ccf69dfb5b28f7643843d5d0808dc48a8e/analysis/pjz110-17.0.1.202/charon-memory-preview02-oem-default-off-source.json).
+
+This is **source and static scope verification only**. Before a full OEM
+run, verify the effective 4 KiB, Clang 18 / ordinary LZ4 config with the
+entire experimental set off, then compare both actual per-target symbol
+tables and module/provider inventories to the same OEM baseline. Keep
+all previous Common/guest evidence labeled with its prior source SHA; it
+does not attest this new projection. This is not a daily or flashable package.
