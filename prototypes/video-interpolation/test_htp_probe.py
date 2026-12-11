@@ -49,12 +49,11 @@ class HtpProbe(unittest.TestCase):
         self.assertFalse(r["pjz110_v79_hardware_verified"])
         self.assertEqual(sum(v["output_values"] for v in r["cases"].values()),144)
 
-    def test_no_false_qnn_pass_on_unsupported_host(self):
+    def test_no_false_qnn_pass_before_runtime_or_filesystem_access(self):
         from unittest.mock import patch
-        d=self.root/"fixture"; generate(d)
-        with patch("htp_probe.platform.machine",return_value="x86_64"):
-            with self.assertRaisesRegex(ValueError,"supported ARM64"):
-                execute(d,self.root/"htp","qnn-htp")
+        with patch("htp_probe.verify_bytes", side_effect=AssertionError("must not read fixture")):
+            with self.assertRaisesRegex(ValueError, "no approved v79-capable execution provider"):
+                execute(self.root/"missing",self.root/"htp","qnn-htp")
         self.assertFalse((self.root/"htp").exists())
 
 

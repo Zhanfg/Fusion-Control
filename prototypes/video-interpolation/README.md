@@ -32,17 +32,16 @@ python htp_probe.py generate fixture
 python htp_probe.py run fixture cpu-result --backend cpu
 ```
 
-The CPU requirements are for the verified Linux host reference **only**.
-On a supported ARM64 system with an independently installed official,
-QNN-enabled runtime, the explicit experimental option
-`--backend qnn-htp` requests the HTP v79 path, disables CPU fallback and
-CPU-side graph I/O quantization, and saves the ORT provider trace plus QNN
-profiling output. A CPU-only package cannot pass that mode. Neither the
-requested backend name, a positive return code, nor a package that merely
-ships a v79 library proves a run on the PJZ110 DSP. Review a contemporaneous
-QAIRT/HTP execution trace against the exact device, model and numerics.
-The runner does not install an Android app, touch SELinux/DSP protections,
-ship Qualcomm libraries, or control clocks/thermal policies.
+The pinned dependencies are a Linux CPU reference **only**. The former
+`--backend qnn-htp` request now fails before creating an evidence directory:
+[ORT v1.23.2's actual parser](https://github.com/microsoft/onnxruntime/blob/v1.23.2/onnxruntime/core/providers/qnn/qnn_execution_provider.cc#L152-L166)
+does not recognize `79` and only logs a warning, leaving the architecture
+unset. Architecture autodetection, an available QNN provider, or a matching
+numerical result is not an independent HTP v79 receipt. The next device
+harness needs an exact reviewed upstream revision that recognizes v79, a
+compatible official QAIRT SDK/library set, no CPU fallback, and real device
+and provider execution traces. No npufg binaries/models, generic production
+allowlist, or changes to DSP/SELinux/access protections are used.
 
 Verified on the host: ONNX checker, ORT CPU provider trace, six tests,
 and both cases byte-for-byte, with model SHA-256
@@ -52,3 +51,5 @@ or real-time claims from this result.
 
 - [Qualcomm QAIRT HTP backend documentation](https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/htp_backend.html)
 - [ONNX Runtime QNN EP: options, fallback and profiling](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider)
+
+Source-only candidate for a future Android harness: [QNN EP commit `31a5868`](https://github.com/onnxruntime/onnxruntime-qnn/blob/31a5868a977adefb8aefc0cb982a225f4bfcd8de/onnxruntime/core/providers/qnn/soc_utility/soc_utils.cc#L283-L292) accepts `79`; [its SoC table](https://github.com/onnxruntime/onnxruntime-qnn/blob/31a5868a977adefb8aefc0cb982a225f4bfcd8de/onnxruntime/core/providers/qnn/soc_utility/soc_table.h#L32) maps SM8750 to 79. This is not a selected release, built Android runtime, redistribution approval, or hardware result.

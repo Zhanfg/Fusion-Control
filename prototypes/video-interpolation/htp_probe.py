@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import platform
 import time
 
 SHAPE=(1,2,8,8)
@@ -111,6 +110,10 @@ def verify_bytes(fixture_root):
 
 
 def execute(fixture_root,out,backend):
+    # ORT v1.23.2 silently ignores unknown htp_arch values, including 79.
+    # Keep a stable refusal until a reviewed, pinned v79 provider is integrated.
+    if backend != "cpu":
+        raise ValueError("HTP v79 is blocked: no approved v79-capable execution provider is integrated")
     import numpy as np
     import onnxruntime as ort
     model,cases=verify_bytes(fixture_root)
@@ -118,22 +121,12 @@ def execute(fixture_root,out,backend):
     options.intra_op_num_threads=1
     options.inter_op_num_threads=1
     provider="CPUExecutionProvider"
-    provider_options=None
-    opts={}
-    if backend=="qnn-htp":
-        if platform.machine().lower() not in ("arm64","aarch64"):
-            raise ValueError("HTP mode requires a supported ARM64 runtime and device")
-        provider="QNNExecutionProvider"
-        opts={"backend_type":"htp","htp_arch":"79","offload_graph_io_quantization":"0",
-              "profiling_level":"detailed","profiling_file_path":str((out/"qnn-profile.csv").resolve())}
-        options.add_session_config_entry("session.disable_cpu_ep_fallback","1")
-        provider_options=[opts]
     if provider not in ort.get_available_providers():
         raise ValueError("requested provider unavailable; no CPU substitution")
     out.mkdir(mode=0o700)
     options.enable_profiling=True
     options.profile_file_prefix=str((out/"ort-profile").resolve())
-    session=ort.InferenceSession(model,sess_options=options,providers=[provider],provider_options=provider_options)
+    session=ort.InferenceSession(model,sess_options=options,providers=[provider])
     session.disable_fallback()
     active=session.get_providers()
     if not active or active[0]!=provider:
@@ -157,17 +150,14 @@ def execute(fixture_root,out,backend):
     events=json.loads(raw_trace)
     compute_providers=sorted({event.get("args",{}).get("provider") for event in events
                               if event.get("cat")=="Node" and event.get("args",{}).get("provider")})
-    profile_csv=out/"qnn-profile.csv"
-    qnn_profile=profile_csv.is_file() and profile_csv.stat().st_size>0
     evidence={"backend_requested":backend,"runtime_version":ort.__version__,"actual_session_providers":active,
               "observed_node_providers":compute_providers,"ort_profile_sha256":digest(raw_trace),
-              "cpu_fallback_disabled_for_qnn":backend=="qnn-htp","qnn_profile_present":qnn_profile,
-              "qnn_profile_sha256":digest(profile_csv.read_bytes()) if qnn_profile else None,
-              "requested_htp_arch":79 if backend=="qnn-htp" else None,
+              "cpu_fallback_disabled_for_qnn":False,"qnn_profile_present":False,
+              "qnn_profile_sha256":None,"requested_htp_arch":None,
               "model_sha256":digest(model),"cases":records,"exact_numerics":all(x["exact"] for x in records.values()),
               "expected_provider_only":compute_providers==[provider],
               "pjz110_v79_hardware_verified":False,
-              "requires_external_device_and_qairt_trace_confirmation":backend=="qnn-htp"}
+              "requires_external_device_and_qairt_trace_confirmation":False}
     (out/"result.json").write_text(json.dumps(evidence,sort_keys=True,indent=2)+"\n")
     return evidence
 
@@ -182,9 +172,10 @@ def main():
     if a.action=="generate":
         generate(a.fixture)
         return 0
+    if a.backend != "cpu":
+        p.error("HTP v79 is blocked: no approved v79-capable execution provider is integrated")
     result=execute(a.fixture,a.output,a.backend)
-    return int(not (result["exact_numerics"] and result["expected_provider_only"] and
-                    (a.backend=="cpu" or result["qnn_profile_present"])))
+    return int(not (result["exact_numerics"] and result["expected_provider_only"]))
 
 
 if __name__=="__main__":
