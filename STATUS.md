@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 10:33 UTC — Offline gate for the HTP v79 probe
+
+- [Source c78a6a26](https://github.com/Zhanfg/Fusion-Control/commit/c78a6a26067b71f51ee6797ea5861287ebb272f4) implements bounded, offline admission of one HTP capture: verifies both original outputs; rejects CPU or unlabelled nodes; requires distinct positive QAIRT BACKEND execute roots paired with ORT QNN activity and independent provider CSV execute rows. It distinguishes setup/host rows and always returns hardware attestation false.
+- [Host CI 48764502025](https://github.com/Zhanfg/Fusion-Control/actions/runs/48764502025) and [unchanged ARM64 CPU APK packaging 48764501602](https://github.com/Zhanfg/Fusion-Control/actions/runs/48764501602) passed. Eight host cases include corrupt bytes, CPU fallback, setup/host-only, unrelated parent, duplicate root timestamp, CSV without execution, and symlink refusal. These cases are synthetic; Android CPU x86_64 evidence remains separately in 48759724411. No ARM64 runtime or HTP APK/run, no redistribution or device action.
+- Existing kernel candidates unchanged; no duplicate OEM build or monitoring. Next NPU step: canary build with the pinned official dependencies without distributing them, then compare actual PJZ110 CPU and HTP captures with the gate.
+
 ## 2026-12-11 10:04 UTC — Android CPU reference executed and verified in guest
 
 - [Android emulator CI 48759724411](https://github.com/Zhanfg/Fusion-Control/actions/runs/48759724411) passed on actual API 35 x86_64 guest image revision 9 with KVM. Source `528e2d0e46113e721c91f43901eea1b48cb68613`. The instrumented app ran the original QDQ graph in ORT Android 1.30.0, independent app-private readback matched both 72-byte buffers, and the recorded trace contained six CPU provider kernel events only. Actual profile SHA-256 `17cf2a5b5814644ae191b5a3b5b93ead2bf9215432264c7b30f889a1f840a476`.
