@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 02:34 UTC — Both Preview 01 AVB and restore scopes pinned
+
+- [Control `fa9c0bde5287815e1c310a607f964e5f3b723455`](https://github.com/Zhanfg/OnePlus13-kernel/blob/fa9c0bde5287815e1c310a607f964e5f3b723455/docs/PREVIEW-01-PJZ110-202-AVB-BOUNDARY.md) and six host fixtures pass. The actual exact .202 receipt replay confirms that the stock chained `boot` owns its content descriptor while the root `vbmeta`, not `vbmeta_system`, owns verified `system_dlkm` content. The root declares recovery, but recovery image bytes were not verified; rollback index locations are not live device values. Neither the prior OTA keys nor the candidates have an independently confirmed device anchor. [Private replay output](https://github.com/Zhanfg/Charon-Reference-Vault/blob/ec8bcc6edba2dafa6315296e84615d6a70925980/analysis/pjz110-17.0.1.202/preview01-stock-avb-boundary.json), SHA-256 `c6c0bbee079d70f5a80c98647e8c757a39559f077c7f1d2f0acdede3c6ff03da`.
+- 6.6 run 48677768400 supplies raw Image and matching GKI files, not authenticated partition images. Any future proposal pairing a changed boot with changed system_dlkm would need both exact stock restoration sources and account for both AVB scopes. There is no authorized, verified install route; no boot-only AK3. 6.18 run 48647520532 supplies two distinct non-stock boot images; neither the embedded module certificate nor the generated image design proves device AVB acceptance. No route inferred from presumed unlock state, no partition/security changes, no device test. No redundant build scheduled.
+
 ## 2026-12-11 02:04 UTC — 6.6 Preview 01 exact retained vendor → candidate GKI check
 
 - [Control `97229388bf0f032c459265357ed6988a932a1a73`](https://github.com/Zhanfg/OnePlus13-kernel/blob/97229388bf0f032c459265357ed6988a932a1a73/docs/PREVIEW-01-GKI-COHORT.md) adds the checksum-pinned coexistence audit and seven passing host regression tests. Used the retained OEM build 48677768400 receipts/compact ZIP, not another raw download or compile.
