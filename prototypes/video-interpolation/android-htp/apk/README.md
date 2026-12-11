@@ -20,9 +20,17 @@ runner and prints an evidence digest. It publishes no APK.
 
 The separate arm64 HTP debug build is opt-in:
 `-PenableOfficialHtp=true :app:assembleHtpDebug` plus the same fixture
-property. This requests official dependencies under their own licenses;
-do not redistribute an HTP build without verifying authorization. No
-HTP profile is built or uploaded by default. The app first compares CPU
+property. The Maven POM advertises an AI Hub Model License, but the exact
+2.53.0 AAR embeds an AI Stack License. The runtime build requires the
+operator to review that exact embedded license and record their acceptance
+through `-PacceptedQairtLicenseSha256=<reviewed-license-sha256>`. Do not set this
+on behalf of someone who has not accepted the terms. Do not assume this
+permits standalone redistribution. Public CI never enables this mode.
+
+`-PverifyHtpSource=true :app:assembleHtpDebug` validates the same HTP Java
+entry point and manifest against Android SDK and ORT, without resolving or
+packaging any Qualcomm libraries. The package ID ends in `.htpcheck` and
+cannot validate DSP execution. Public CI checks it but does not upload it. The app first compares CPU
 outputs against both pinned originals and requires CPU-only trace events.
 A captured HTP result is still not proof of DSP execution. No physical device
 or HTP test is currently claimed.

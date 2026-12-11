@@ -1,7 +1,9 @@
 plugins { id 'com.android.application' version '8.9.2' }
 def enableHtp = providers.gradleProperty('enableOfficialHtp').orElse('false').get() == 'true'
+def verifyHtpSource = providers.gradleProperty('verifyHtpSource').orElse('false').get() == 'true'
+if (verifyHtpSource && enableHtp) throw new GradleException('Choose the source-only check or the licensed HTP runtime, not both')
 def emulatorCpu = providers.gradleProperty('charonCpuEmulator').orElse('false').get() == 'true'
-if (emulatorCpu && enableHtp) throw new GradleException('The emulator CPU test must not include the HTP flavor')
+if (emulatorCpu && (enableHtp || verifyHtpSource)) throw new GradleException('The emulator CPU test must not include the HTP flavor')
 def fixtures = providers.gradleProperty('fixtureDirectory').orNull
 if (fixtures == null) throw new GradleException('Generate the original fixture and set -PfixtureDirectory=/absolute/path')
 def fixtureRoot = new File(fixtures)
@@ -24,13 +26,13 @@ android {
     flavorDimensions 'backend'
     productFlavors {
         cpu { dimension 'backend'; applicationIdSuffix '.cpu' }
-        if (enableHtp) {
-            htp { dimension 'backend'; applicationIdSuffix '.htp' }
+        if (enableHtp || verifyHtpSource) {
+            htp { dimension 'backend'; applicationIdSuffix(enableHtp ? '.htp' : '.htpcheck') }
         }
     }
     sourceSets {
         main.assets.srcDir(fixtureRoot)
-        if (enableHtp) {
+        if (enableHtp || verifyHtpSource) {
             htp.java.srcDir('../../src/main/java')
         }
     }

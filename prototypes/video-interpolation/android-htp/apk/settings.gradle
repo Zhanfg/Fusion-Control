@@ -3,5 +3,10 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories { google(); mavenCentral() }
 }
+def enableHtp = providers.gradleProperty('enableOfficialHtp').orElse('false').get() == 'true'
+def reviewedQairtLicense = 'ec1dccfdcba5c6e64126e84199b8362bf4999107bfa567ebe831dbb4c461692b'
+if (enableHtp && providers.gradleProperty('acceptedQairtLicenseSha256').orNull != reviewedQairtLicense) {
+    throw new GradleException('QNN Runtime 2.53.0 requires review and acceptance of the embedded Qualcomm AI Stack License before dependency resolution; see README.md')
+}
 rootProject.name = 'CharonAdmission'
 include ':app'
