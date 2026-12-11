@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 04:33 UTC — Paired Common configuration gate started on new OEM memory source
+
+- [Control `e0af22ee2eb7cde71489299f21b2085c5f5a7725`](https://github.com/Zhanfg/OnePlus13-kernel/commit/e0af22ee2eb7cde71489299f21b2085c5f5a7725) pins exact baseline `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`, projected candidate `b8fbf979b7b128513c86a113959be440e10c33d3`, their trees and critical source blobs. The default-off Common configuration pair uses the same Clang 18 toolchain, exact same source GKI defconfig and per-tree gki_defconfig/savedefconfig/olddefconfig. It rejects nonexperimental changes, retains hard signature/MODVERSIONS/SELinux and 4K/LZ4 checks, and permits only newly visible experimental settings that are off. Six checker tests and shell syntax validation passed.
+- Started once [48714057398](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714057398), queued at dispatch. This compares only effective **Common** configuration on the OEM baselines, not the merged OEM Kleaf config, full compilation or any ABI/device claim. If it passes, add the exact staged OEM configuration/protection gate and plan the paired OEM run with nonflattened Common/MSM symbol evidence. No Preview 01 rebuild, flash or device action.
+
 ## 2026-12-11 04:03 UTC — Memory Preview 02 default-off OEM source candidate pinned
 
 - [Candidate `b8fbf979b7b128513c86a113959be440e10c33d3`](https://github.com/Zhanfg/Charon/commit/b8fbf979b7b128513c86a113959be440e10c33d3) tree `5fb99fb51a4c9777356d9af8162995b38ef0153d`, on `integration/memory-preview-02-oem-default-off`. Parent is the exact successful .202 OEM Preview 01 source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`. Selected the delta since Batch 03, not the 246-file broad ancestry comparison. Verified all 58 exact source path preimages and modes and re-read the new commit diff; no unrelated drivers or scheduler history are imported. The overlapping `gki_defconfig` remains the exact OEM blob; optional LZ4KD/ZSTD-Page module config lines were not adopted. Ordinary LZ4 and Preview 01 scope remain unchanged.
