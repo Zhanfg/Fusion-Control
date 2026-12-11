@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 01:34 UTC — Exact packaged GKI CRC provider check ready
+
+- [Control `a0531212457665dacecbd15c1342fdc5940aa5eb`](https://github.com/Zhanfg/OnePlus13-kernel/blob/a0531212457665dacecbd15c1342fdc5940aa5eb/docs/PREVIEW-01-GKI-COHORT.md) adds the read-only check that traces versioned imports from actual same-run ARM64 GKI/optional binaries to vmlinux rows or uniquely named packaged providers. It compares the provider CRC and owner with the link table and records dependency reachability where indexes exist. Seven host regression cases passed, including a matching row with no actual provider, duplicate providers, owner/CRC confusion, and a provider outside the indexed closure. This is tooling evidence, not a candidate pass.
+- [Full 6.6 OEM cohort build 48677768400](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400) remains in its pinned build step, with no duplicate dispatch. Cumulative source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`; no new candidate product yet. Reuse the same raw and compact ZIPs for exact closure, all-module detached CMS and the new CRC check once available. Latest 6.18 successful build remains 48647520532, offline only. Neither line is cleared for phone use; no action requested.
+
 ## 2026-12-11 01:03 UTC — Same-run 6.6 GKI CMS integrity audit ready
 
 - [Control `1a4341e48d18db104c1518e9453c2497be84e76c`](https://github.com/Zhanfg/OnePlus13-kernel/blob/1a4341e48d18db104c1518e9453c2497be84e76c/docs/PREVIEW-01-GKI-COHORT.md) adds a detached CMS verifier for every exact cohort module against the matching certificate physically found in the same hash-verified Image. It records member/certificate hashes and bitflip rejection, with no preloaded certificate accepted as trust. All six host fixtures passed, including attached content, missing/ambiguous or wrong cert, malformed trailer and tampered payload. This is still a host validation of the checker, not a cohort or device pass.
