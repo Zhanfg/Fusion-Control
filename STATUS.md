@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 10:03 UTC — Official Android emulator launcher exercised
+
+- [Run 48755453336](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755453336) assembled both x86_64 APKs and installed the image. A direct `ldd` invocation on packaged QEMU, without the launcher environment, reported bundled Qt and Android emulator libraries unresolved; this is not a guest or app failure. The [official emulator source](https://android.googlesource.com/platform/external/qemu/%2B/refs/heads/emu-main-dev/android/docs/DEVELOPMENT.md) confirms the launcher manages those paths.
+- [Commit 528e2d0e](https://github.com/Zhanfg/Fusion-Control/commit/528e2d0e46113e721c91f43901eea1b48cb68613) now verifies the official launcher and KVM, and [run 48759724411](https://github.com/Zhanfg/Fusion-Control/actions/runs/48759724411) reached the guest-stage step. No Android inference result has been reported yet. No kernel candidate/change, no OEM rebuild or flashing.
+- Reviewed the pinned QNN v2.9.0 source selectors for backend execute versus host/init events and saved acceptance criteria privately. A profile's existence or static device selection does not prove HTP execution.
+
 ## 2026-12-11 09:35 UTC — Android guest installation order corrected
 
 - [Run 48755185605](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755185605) installed `libpulse0`, but inspecting a presumed QEMU path before the SDK emulator install blocked startup. [Commit 6242d12cf](https://github.com/Zhanfg/Fusion-Control/commit/6242d12cf19940fa27d524297d58899ccf06599f) explicitly installs emulator and platform tools with the selected SDK image, then resolves the actual QEMU executable and verifies its linkage. [Run 48755453336](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755453336) is queued. Both previous guest APK assembles and separate ARM64 regression succeeded; there is still no Android execution or HTP evidence.
