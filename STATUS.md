@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 06:03 UTC — Offline acceptance tools staged for the running Memory Preview 02 OEM build
+
+- [Run 48714790626](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626) is still in its pinned OEM build; only the static preflight ZIP is available. Active source remains `b8fbf979b7b128513c86a113959be440e10c33d3` / control `e92f3c9446e606bf7dc5a32e8d9542601838e6b7`. No rebuild or premature artifact claim.
+- [Private offline ZIP verifier](https://github.com/Zhanfg/Charon-Reference-Vault/tree/a68d4b90c3a5b9c04aa03d8b7ac5593a49fec9eb/analysis/pjz110-17.0.1.202/memory-oem-offline-verifier) independently checks the actual ARM64 image header and compressed embedded IKCONFIG against its sidecar, pins the archive and source lock, checks retained safety/defaults, and rejects a misleading flashability flag. Six synthetic tests passed; new Image bytes remain unverified pending upload.
+- The second verifier independently reads actual compact export CRC/owner/type/namespace, module paths, load/builtin indexes and label-scoped candidate receipt hashes. The verified 540,429-byte OEM reference extracted 11,667 export rows, 487 module paths, 622 builtin entries and 152 load rows; four malformed evidence cases were rejected and a namespace mutation changed the comparison. There are no candidate link-table results yet and no baseline-to-candidate independent scoped KMI comparison. Preview 01 remains offline only; no phone test needed.
+
 ## 2026-12-11 05:35 UTC — HTP v79 option no longer mistaken for device admission
 
 - The pinned [ONNX Runtime v1.23.2 parser](https://github.com/microsoft/onnxruntime/blob/v1.23.2/onnxruntime/core/providers/qnn/qnn_execution_provider.cc#L152-L166) does **not** recognize `htp_arch=79`; it logs a warning instead of rejecting and leaves the architecture unset. The probe [now refuses HTP before importing the runtime, reading the model or creating evidence](https://github.com/Zhanfg/Fusion-Control/commit/964d953abf733f470ba60a2e4861d6cf5d5e669e) until a reviewed provider is integrated. Two focused unit checks and the defined CLI exit/no-evidence negative control passed. The earlier independently verified CPU results still stand; a new native binary was not built.
