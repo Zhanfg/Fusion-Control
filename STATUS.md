@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 07:33 UTC — Single offline handoff for the three verified OEM candidate cohorts
+
+- [Private PJZ110 .202 download index and local verifier](https://github.com/Zhanfg/Charon-Reference-Vault/tree/95dda90f28ca34c0382d2dbcba3806da2f79a246/analysis/pjz110-17.0.1.202/offline-candidate-handoff) ties the 6.6 Preview 01, 6.6 Memory Preview 02 and 6.18 Preview 01 bundles to their original exact source, run, actual Image/boot hashes, checks, held gates and recovery references. All six currently available ZIP metadata records match the independently retained receipts. Offline packages expire between Dec 17 21:48 and Dec 18 06:48 UTC. No duplicated archive, publication, retention change or new build.
+- Python verifier identifies the exact archived cohort, checks the raw payload without filesystem extraction and never grants a flashable result. Six synthetic checks passed, including cross-cohort mismatch, duplicate leaf names, symlink or parent traversal, tampered archive and changed payload. This convenience tool complements, not replaces, the previously executed candidate binary/ABI audits. No actual scoped table or live AVB proof has appeared and no device test is requested.
+- Current GitHub runs: 48731235134 was only the completion relay for the already handled OEM run. No in-progress OEM/Next candidate build at this check.
+
 ## 2026-12-11 07:06 UTC — Exact 4K runfiles scoped-evidence collector is ready for the next necessary OEM build
 
 - The verified 48714790626 log creates `sun_perf_dist.runfiles` under the wrapper's own `oki/bazel-cache`, not a guaranteed kernel-platform convenience symlink. The pinned [vendor 4K rule](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8750/blob/6028f47faddaa27700f8dd3a1d83906ea8f27170/msm_kernel_la.bzl) feeds `//common:kernel_aarch64` and `//msm-kernel:sun_perf` into one flattened distribution which permits duplicate names. No individual table path is in the completed archive.
