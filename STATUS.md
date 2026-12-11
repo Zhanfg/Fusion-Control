@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 11:40 UTC — Exact stock .202 base DT inventory complete
+
+- Reproduced both entire hash-pinned `vendor_boot` and `dtbo` partitions in 27 HTTP ranges totaling 15,569,894 bytes from the previously verified 9,362,396,418-byte OTA. All 13 base DTB and 6 DTBO hashes independently match the first full-OTA artifact.
+- No exact legacy OEM PM8008 match strings in these raw base or overlay nodes. Four bases are `qcom,sun`; each raw overlay still carries the recorded NFC nodes. [Charon-Next acceptance note 4b464b41](https://github.com/Zhanfg/Charon-Next/commit/4b464b4182cc20ffa0d648b663ee4614e8d914b4) preserves the underscore module placement and the open device-selected DT, live binding, and AVB gates. No candidate/source/package change. Optional Sun-only host overlays are being checked separately and cannot prove device selection.
+- No licensed HTP runtime build, no repeated OEM CI, and no device action. Existing Preview artifacts remain NOT-FLASHABLE.
+
 ## 2026-12-11 11:39 UTC — Exact PJZ110 DTBO replay for Charon-Next acceptance
 
 - Reconstructed the exact ColorOS .202 `dtbo` partition with bounded HTTP ranges, the previously pinned payload metadata SHA-256, per-operation hashes, and independently pinned partition SHA-256 `9ff88b77271b4ddd025b043218293f926d502fed46bca198fe6be70ab019fbb4`. No second whole OTA download. All six overlay hashes match the earlier full-OTA audit; each has the NFC nodes, but none directly declares the pinned OEM PM8008 compatibles. This does not rule out those compatibles in a base DT.
