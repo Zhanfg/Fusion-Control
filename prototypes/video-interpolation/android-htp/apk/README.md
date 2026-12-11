@@ -26,3 +26,10 @@ HTP profile is built or uploaded by default. The app first compares CPU
 outputs against both pinned originals and requires CPU-only trace events.
 A captured HTP result is still not proof of DSP execution. No Android
 instrumentation or device testing is currently claimed.
+
+The separate CI emulator job exercises the same app CPU runner on an official
+x86_64 API 35 emulator using a debug-only instrumented test. The explicit
+`-PcharonCpuEmulator=true` override is mutually exclusive with HTP and does not
+change the default ARM64 package. The job reads back both independent test
+outputs and the actual CPU provider trace. It neither publishes an APK nor
+proves operation on PJZ110, ARM64, or HTP.

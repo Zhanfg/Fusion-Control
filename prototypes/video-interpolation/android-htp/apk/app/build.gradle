@@ -1,5 +1,7 @@
 plugins { id 'com.android.application' version '8.9.2' }
 def enableHtp = providers.gradleProperty('enableOfficialHtp').orElse('false').get() == 'true'
+def emulatorCpu = providers.gradleProperty('charonCpuEmulator').orElse('false').get() == 'true'
+if (emulatorCpu && enableHtp) throw new GradleException('The emulator CPU test must not include the HTP flavor')
 def fixtures = providers.gradleProperty('fixtureDirectory').orNull
 if (fixtures == null) throw new GradleException('Generate the original fixture and set -PfixtureDirectory=/absolute/path')
 def fixtureRoot = new File(fixtures)
@@ -16,7 +18,8 @@ android {
         targetSdk 35
         versionCode 1
         versionName '0.1.0'
-        ndk { abiFilters 'arm64-v8a' }
+        testInstrumentationRunner 'org.charon.probe.CpuReferenceInstrumentation'
+        ndk { abiFilters(emulatorCpu ? 'x86_64' : 'arm64-v8a') }
     }
     flavorDimensions 'backend'
     productFlavors {
