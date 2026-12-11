@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 06:34 UTC — Native CPU reference verified; OEM job remains active
+
+- [Native C++17 CPU control `d4c87c7eb5ecb408e7ffef79c0b00ca521f84f39`](https://github.com/Zhanfg/Fusion-Control/blob/d4c87c7eb5ecb408e7ffef79c0b00ca521f84f39/prototypes/video-interpolation/README.md) linked against official ORT 1.23.2 on x86-64 Linux. The original 513-byte QDQ graph ran twice, both 72-value results matched the independent reference exactly, and all six captured compute events were CPU. Six original Python tests passed; the native receipt rejected a reused output folder, a bit-flipped tensor and a substituted provider identity. [Exact captured trace, byte outputs and build/runtime fingerprints in the private vault](https://github.com/Zhanfg/Charon-Reference-Vault/blob/bc72030dde72f92d47d101b2572ca3da7b8961a8/analysis/npufg-0.6.94/original-native-ort-cpu-receipt.json). No third-party archives were used or shipped. The original probe remains CPU-only until a v79-capable authorized provider is built; no Android/HTP or real-time claim.
+- [Memory Preview 02 full OEM 48714790626](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626) still has only the preflight evidence. No new full package, no duplicate job, and no reason to ask for device testing.
+
 ## 2026-12-11 06:03 UTC — Offline acceptance tools staged for the running Memory Preview 02 OEM build
 
 - [Run 48714790626](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626) is still in its pinned OEM build; only the static preflight ZIP is available. Active source remains `b8fbf979b7b128513c86a113959be440e10c33d3` / control `e92f3c9446e606bf7dc5a32e8d9542601838e6b7`. No rebuild or premature artifact claim.
