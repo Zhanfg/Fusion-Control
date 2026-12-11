@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 09:32 UTC — Android CPU guest execution gate started
+
+- [Source a59506db0](https://github.com/Zhanfg/Fusion-Control/commit/a59506db01e385b097dd9282c4819d599e766a5f) adds a separate debug-only API 35 x86_64 instrumentation run of the actual Android CPU runner. The native ARM64 default build is unchanged; the emulator override refuses HTP. No APK is distributed.
+- [Android emulator run 48754848914](https://github.com/Zhanfg/Fusion-Control/actions/runs/48754848914) is in progress. The gate requires both 72-byte outputs to match independently and the actual ORT profile to contain exclusively CPU execution. Local workflow/shell parsing and a positive/negative checker replay passed; the latter rejects a corrupt output and a non-CPU event. Mock results are not Android runtime evidence.
+- Exact candidate Git refs and build runs for Charon 6.6, Charon-Next 6.18 and Memory Preview 02 are unchanged; no OEM rebuild was dispatched and no device action is needed.
+
 ## 2026-12-11 09:04 UTC — Android CPU-only reference APK passed packaging verification
 
 - [Run 48746147215](https://github.com/Zhanfg/Fusion-Control/actions/runs/48746147215) reached Java compilation and rejected unavailable `Files.readString` in the Android compile SDK. [Fix c1ededa69](https://github.com/Zhanfg/Fusion-Control/commit/c1ededa69d5818acb80eff03c7b5753a22c22f25) uses bounded UTF-8 reads on Android and portable writes for optional HTP capture.
