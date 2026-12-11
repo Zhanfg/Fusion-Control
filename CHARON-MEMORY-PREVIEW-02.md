@@ -1,4 +1,4 @@
-# Charon Memory Preview 02 — Common validation evidence
+# Charon Memory Preview 02 — Common and full OEM validation evidence
 
 **Development evidence only. No boot package, flash authorization, ColorOS 17 ABI acceptance, or production-default change.** Default remains LZ4.
 
@@ -17,7 +17,7 @@ The prior DENSE issue was resolved by preserving the final size limit while prov
 
 ## Remaining release gates
 
-1. Port selected changes independently to the verified OEM Preview 01 line, with experimental features off; compare full paired OEM inputs with the exact stock target once available. This aggregate Common candidate is not that OEM port.
+1. The separate default-off OEM projection described below completed a full build and a paired flat-table check. Recover exact, independently selected 4K Common and MSM link tables and compare module/provider closure against the exact stock target. The earlier Common guest evidence is not a test of the projected OEM source.
 2. Verify ABI/KMI, OEM module/provider load and measured hardware behavior on the intended PJZ110 ColorOS 17 baseline. No device test is being requested while these conditions remain open.
 3. Keep Alias/Delta, ZMS and kcompressd experimental; resolve real ownership/isolation and test pressure, resource accounting, large realistic workloads, signal/shutdown and sustained power before production. LZ4KDS as a default comes last, not in Preview 01.
 
@@ -38,9 +38,8 @@ module selections are not imported. This preserves the Preview 01
 networking, native ZRAM and watermark configuration. No production branch
 or package was changed. [Projection receipt](https://github.com/Zhanfg/Charon-Reference-Vault/blob/4e3e00ccf69dfb5b28f7643843d5d0808dc48a8e/analysis/pjz110-17.0.1.202/charon-memory-preview02-oem-default-off-source.json).
 
-This is **source and static scope verification only**. Before a full OEM
-run, verify the effective 4 KiB, Clang 18 / ordinary LZ4 config with the
-entire experimental set off, then compare both actual per-target symbol
-tables and module/provider inventories to the same OEM baseline. Keep
-all previous Common/guest evidence labeled with its prior source SHA; it
-does not attest this new projection. This is not a daily or flashable package.
+## Full default-off OEM build (offline output, not flashable)
+
+[Run 48714790626](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626) completed using control `e92f3c9446e606bf7dc5a32e8d9542601838e6b7`. The [downloadable raw Image archive](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626/artifacts/16494577978) has ZIP SHA-256 `ce89d3f695d009987192f2970da0a3ee92a3b9e6576c838ae79013714795ba4b` and Image SHA-256 `1b526d71dae65b46dea6890a9aa2e80cabfed87fd236a3a1230955c08bfe42fb`. Verified actual embedded IKCONFIG and 4 KiB Image header; ordinary LZ4, CUBIC, module signature policy and SELinux are unchanged. Three added options are all disabled.
+
+Independently compared the [compact evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626/artifacts/16494159103) with exact OEM baseline 48677768400: flat `Module.symvers` identical byte-for-byte (11,667 nonzero CRCs), 487 identical module paths and identical boot indexes. Separate configured Common and MSM tables were not captured. Equal paths do not prove module byte equality or vendor/provider acceptance. The raw Image is not an AK3 or boot package; exact target KMI and device AVB remain unresolved. Do not flash and do not run phone tests from this artifact.
