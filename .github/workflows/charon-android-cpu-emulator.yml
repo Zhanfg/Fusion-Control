@@ -85,12 +85,15 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends libpulse0
           fi
-          ldd "$host_sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64" > "$RUNNER_TEMP/charon-qemu-ldd.txt"
+          # Ensure the official packages are installed before inspecting their payload.
+          "$sdkmanager" --install "emulator" "platform-tools" "$image"
+          qemu=$(find "$host_sdk/emulator/qemu" -name qemu-system-x86_64 -type f -print -quit)
+          test -x "$qemu"
+          ldd "$qemu" > "$RUNNER_TEMP/charon-qemu-ldd.txt"
           if grep -F 'not found' "$RUNNER_TEMP/charon-qemu-ldd.txt"; then
             exit 1
           fi
           "$host_sdk/emulator/emulator" -version
-          "$sdkmanager" --install "$image"
           cat "$host_sdk/system-images/android-35/google_apis/x86_64/source.properties"
           echo no | "$bin/avdmanager" create avd --name CharonCpuCi --package "$image"
           "$host_sdk/emulator/emulator" -avd CharonCpuCi -port 5554 -no-window -gpu swiftshader_indirect \
