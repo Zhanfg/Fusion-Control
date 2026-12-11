@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 04:03 UTC — Memory Preview 02 default-off OEM source candidate pinned
+
+- [Candidate `b8fbf979b7b128513c86a113959be440e10c33d3`](https://github.com/Zhanfg/Charon/commit/b8fbf979b7b128513c86a113959be440e10c33d3) tree `5fb99fb51a4c9777356d9af8162995b38ef0153d`, on `integration/memory-preview-02-oem-default-off`. Parent is the exact successful .202 OEM Preview 01 source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`. Selected the delta since Batch 03, not the 246-file broad ancestry comparison. Verified all 58 exact source path preimages and modes and re-read the new commit diff; no unrelated drivers or scheduler history are imported. The overlapping `gki_defconfig` remains the exact OEM blob; optional LZ4KD/ZSTD-Page module config lines were not adopted. Ordinary LZ4 and Preview 01 scope remain unchanged.
+- [Evidence and next gates](https://github.com/Zhanfg/Fusion-Control/blob/9f5031a3e37ae1994912f86326435b79344de2ef/CHARON-MEMORY-PREVIEW-02.md): effective Kconfig/static preflight, then separately controlled paired-OEM build and ABI/module-provider comparisons. Previous Common-only and guest passes are tied to the original cumulative commit `5942ef2`; they are not newly observed tests for this projection. No new compile or candidate Image yet, no flash/device action and no P0 branch changed.
+
 ## 2026-12-11 03:33 UTC — Exact paired stock restore file checker shipped to control
 
 - [Control `be13c315d741e382132e239df80de403ae1daf59`](https://github.com/Zhanfg/OnePlus13-kernel/blob/be13c315d741e382132e239df80de403ae1daf59/docs/PREVIEW-01-PJZ110-202-AVB-BOUNDARY.md) provides one read-only checker for both exact .202 local stock restore scopes. The 6.6 paired scope additionally requires the whole untouched stock `system_dlkm.img` and matching `vbmeta.img`, rather than claiming the three boot-family files suffice. All five length/SHA pins independently matched the original stock receipt; the 6.18 boot-family scope reuses its three established pins. Seven host tests passed, including same-size corruption, truncated partition, substituted symlink, FIFO, invalid AVB header, and incomplete local scope.
