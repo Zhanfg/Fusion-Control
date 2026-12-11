@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 00:33 UTC — Exact stock normal GKI load-closure checker ready
+
+- [Control `ec269db2286aed6f8e77ecf7c38c537da45c0de2`](https://github.com/Zhanfg/OnePlus13-kernel/blob/ec269db2286aed6f8e77ecf7c38c537da45c0de2/docs/PREVIEW-01-GKI-COHORT.md) adds a read-only audit pinned to the actual Image, CI control/source lock and same-run cohort archive. It checks each module/index byte hash, follows exact-name hard dependencies, distinguishes available built-ins, detects absent roots/edges and collisions, and flags stock roots not reached by candidate lists. Six host tests passed. The checksum-bound stock evidence supplied 78 exact normal system_dlkm roots, including Bluetooth, RTL8150 and 9pnet_fd. Candidate result, signing and runtime remain separate.
+- [48677768400](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400) passed static preflight and is still in the pinned OEM build. No new artifacts, no rerun and no device action. Charon-Next offline status unchanged.
+
 ## 2026-12-11 00:05 UTC — Same-run 6.6 GKI module cohort audit dispatched
 
 - [Control `7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09`](https://github.com/Zhanfg/OnePlus13-kernel/blob/7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09/docs/PREVIEW-01-GKI-COHORT.md) adds a default-off, read-only capture from the exact OEM flattened system_dlkm. It retains signed module bytes, load/depmod text indexes and per-file hashes, not a partition image, key, signing change or installer. Six new and four existing ext4 host tests passed, including duplicate names, links, missing roots, compressed-module rejection and absent structural trailers. Source lock, toolchain and kernel configuration are unchanged.
