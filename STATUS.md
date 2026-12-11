@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-11 09:35 UTC — Android guest installation order corrected
+
+- [Run 48755185605](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755185605) installed `libpulse0`, but inspecting a presumed QEMU path before the SDK emulator install blocked startup. [Commit 6242d12cf](https://github.com/Zhanfg/Fusion-Control/commit/6242d12cf19940fa27d524297d58899ccf06599f) explicitly installs emulator and platform tools with the selected SDK image, then resolves the actual QEMU executable and verifies its linkage. [Run 48755453336](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755453336) is queued. Both previous guest APK assembles and separate ARM64 regression succeeded; there is still no Android execution or HTP evidence.
+
 ## 2026-12-11 09:33 UTC — Android guest runner prerequisite isolated
 
 - [Run 48754848914](https://github.com/Zhanfg/Fusion-Control/actions/runs/48754848914) compiled both x86_64 APKs, then QEMU stopped before boot with an unresolved `libpulse.so.0` dependency. The separate [ARM64 packaging regression 48754848871](https://github.com/Zhanfg/Fusion-Control/actions/runs/48754848871) passed.
