@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 11:39 UTC — Exact PJZ110 DTBO replay for Charon-Next acceptance
+
+- Reconstructed the exact ColorOS .202 `dtbo` partition with bounded HTTP ranges, the previously pinned payload metadata SHA-256, per-operation hashes, and independently pinned partition SHA-256 `9ff88b77271b4ddd025b043218293f926d502fed46bca198fe6be70ab019fbb4`. No second whole OTA download. All six overlay hashes match the earlier full-OTA audit; each has the NFC nodes, but none directly declares the pinned OEM PM8008 compatibles. This does not rule out those compatibles in a base DT.
+- Seven replay/parser host tests passed. The targeted `vendor_boot` replay is in progress in isolated scratch; next parse its exact base trees and test single-overlay application against them. No conclusion about device-selected overlays, active binding, signatures, or AVB. Scripts and partial actual evidence are archived privately; no firmware or release published.
+- Charon 6.6 and Memory Preview 02 full OEM runs and Charon-Next candidate artifacts unchanged. HTP runtime remains unstarted awaiting owner acceptance of the exact embedded terms; latest x86_64 emulator and host CI passed. The separate parallel ARM64 packaging run 48769272311 stopped resolving Gradle dependencies due to Maven Central HTTP 429; the same commit's ARM64 SDK-only HTP packaging passed in 48769272465. No repeat queued.
+
 ## 2026-12-11 11:03 UTC — Source-only HTP Android build passed; runtime license confirmation pending
 
 - [Commit 85553af2](https://github.com/Zhanfg/Fusion-Control/commit/85553af20b4c5f798bfff79c2f00770cce8d6ddb) adds an explicit SDK-only HTP flavor, normal optional `libcdsprpc.so` Android declaration, and a build-settings guard before any Qualcomm runtime dependency resolution. [Run 48769272465](https://github.com/Zhanfg/Fusion-Control/actions/runs/48769272465) confirmed a non-accepted attempt is refused offline; the source-only package `org.charon.probe.htpcheck` assembled, passed v2 signature verification, contained exactly the two pinned ARM64 ORT CPU libraries, and no Qualcomm runtime. APK SHA-256 `31ef486a1259986c48d822d9adfacfd787cb0f5fbe2012dd3812b3bec7e2f2fb`; not uploaded or run.
