@@ -1,0 +1,52 @@
+plugins { id 'com.android.application' version '8.9.2' }
+def enableHtp = providers.gradleProperty('enableOfficialHtp').orElse('false').get() == 'true'
+def fixtures = providers.gradleProperty('fixtureDirectory').orNull
+if (fixtures == null) throw new GradleException('Generate the original fixture and set -PfixtureDirectory=/absolute/path')
+def fixtureRoot = new File(fixtures)
+if (!fixtureRoot.isAbsolute() || !new File(fixtureRoot, 'probe.onnx').isFile()) {
+    throw new GradleException('fixtureDirectory must point to the reviewed original probe assets')
+}
+
+android {
+    namespace 'org.charon.probe'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.charon.probe'
+        minSdk 31
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    flavorDimensions 'backend'
+    productFlavors {
+        cpu { dimension 'backend'; applicationIdSuffix '.cpu' }
+        if (enableHtp) {
+            htp { dimension 'backend'; applicationIdSuffix '.htp' }
+        }
+    }
+    sourceSets {
+        main.assets.srcDir(fixtureRoot)
+        if (enableHtp) {
+            htp.java.srcDir('../../src/main/java')
+        }
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/libQnnHtp*Skel.so', '**/libQnnDsp*Skel.so']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.30.0'
+    if (enableHtp) {
+        htpImplementation 'com.qualcomm.qti:onnxruntime-android-qnn:2.9.0'
+        htpImplementation 'com.qualcomm.qti:qnn-runtime:2.53.0'
+    }
+}

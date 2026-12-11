@@ -1,0 +1,65 @@
+name: Charon Android CPU control
+on:
+  push:
+    branches: ['feat/charon-video-interpolation']
+    paths:
+      - 'prototypes/video-interpolation/android-htp/apk/**'
+      - '.github/workflows/charon-android-cpu.yml'
+permissions:
+  contents: read
+jobs:
+  cpu-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Gradle and generate original fixtures
+        shell: bash
+        run: |
+          candidate="$RUNNER_TEMP/gradle-8.11.1-bin.zip"
+          curl -fsSL --retry 2 --max-time 120 https://services.gradle.org/distributions/gradle-8.11.1-bin.zip -o "$candidate"
+          echo "f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6  $candidate" | sha256sum -c
+          unzip -q "$candidate" -d "$RUNNER_TEMP"
+          python -m pip install --disable-pip-version-check 'onnx==1.19.1' 'numpy==2.2.4'
+          python prototypes/video-interpolation/htp_probe.py generate "$RUNNER_TEMP/charon-original-fixture"
+          echo "c12b65892fd48cb0e8a8d1e39425db890c60fe0fd3bddb7959f99900b7b813bf  $RUNNER_TEMP/charon-original-fixture/probe.onnx" | sha256sum -c
+      - name: Build CPU-only debug APK
+        shell: bash
+        working-directory: prototypes/video-interpolation/android-htp/apk
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+          "$RUNNER_TEMP/gradle-8.11.1/bin/gradle" --no-daemon --console=plain \
+            "-PfixtureDirectory=$RUNNER_TEMP/charon-original-fixture" :app:assembleCpuDebug
+      - name: Check actual unsigned inputs and signed offline APK contents
+        shell: bash
+        working-directory: prototypes/video-interpolation/android-htp/apk
+        run: |
+          apk=app/build/outputs/apk/cpu/debug/app-cpu-debug.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt2" dump badging "$apk" > "$RUNNER_TEMP/charon-badging.txt"
+          grep -F "package: name='org.charon.probe.cpu'" "$RUNNER_TEMP/charon-badging.txt"
+          grep -F "native-code: 'arm64-v8a'" "$RUNNER_TEMP/charon-badging.txt"
+          if "$tools/aapt2" dump permissions "$apk" | grep -E 'android.permission.(INTERNET|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE)'; then
+            echo "Unexpected network or storage permission" >&2
+            exit 1
+          fi
+          python - "$apk" <<'PY'
+          import hashlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              libs={name for name in z.namelist() if name.startswith("lib/") and name.endswith(".so")}
+              assert libs and all(n.startswith("lib/arm64-v8a/") for n in libs), libs
+              assert all("qnn" not in n.lower() for n in libs), libs
+              assert "lib/arm64-v8a/libonnxruntime.so" in libs
+              assert hashlib.sha256(z.read("assets/probe.onnx")).hexdigest()=="c12b65892fd48cb0e8a8d1e39425db890c60fe0fd3bddb7959f99900b7b813bf"
+              print("Exactly ARM64 libraries:", sorted(libs))
+          PY
+          sha256sum "$apk"
+          echo "Build verification only; no APK distribution, Android instrumentation, or HTP/device claim."
