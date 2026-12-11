@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 12:00 UTC — Preview 01 integration branches pinned to the verified OEM cohort
+
+- Fast-forwarded only the dedicated `integration/preview-01-oem-6.6.118` branches, with no force, main merge or rerun. GitHub reported zero divergence from the prior heads and confirmed the new refs: Charon source [`6f1ecdf6`](https://github.com/Zhanfg/Charon/commit/6f1ecdf646e9e19361ef399fe72b3c6805fea82d) and build control [`7b6c18d6`](https://github.com/Zhanfg/OnePlus13-kernel/commit/7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09). The immutable lock retains the original fix ref for provenance. This freezes the already-built Clang 18 / ordinary LZ4 candidate, not a new binary.
+- [Complete OEM run 48677768400](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400) used that exact control SHA. [Offline ZIP](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400/artifacts/16477486912) and [compact evidence](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400/artifacts/16477847288) remain live with their pinned digests. No repeat downloads. The exact GKI link scope, OEM signer/load behavior, and PJZ110 AVB/recovery gates remain open. **Not flashable; no AK3 or device test requested.**
+- Charon-Next and Memory Preview 02 build cohorts unchanged. Fusion Control documentation and host checks for the prior checkpoint passed. No runtime license approval or device action recorded.
+
 ## 2026-12-11 11:42 UTC — Host DT overlay trial bounded and archived
 
 - Upstream libfdt 1.7.2 did not complete any of the 24 independent Sun base × overlay trials inside 25 seconds per trial. Archived all timeouts and actual raw node inventory privately; this is not evidence that the OnePlus bootloader cannot apply those overlays. Exact raw 13/6 hash matches remain valid, runtime binding is still unknown, and the official paired test images have not changed. Temporary raw images were cleared. No new build or device action.
