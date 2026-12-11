@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 10:04 UTC — Android CPU reference executed and verified in guest
+
+- [Android emulator CI 48759724411](https://github.com/Zhanfg/Fusion-Control/actions/runs/48759724411) passed on actual API 35 x86_64 guest image revision 9 with KVM. Source `528e2d0e46113e721c91f43901eea1b48cb68613`. The instrumented app ran the original QDQ graph in ORT Android 1.30.0, independent app-private readback matched both 72-byte buffers, and the recorded trace contained six CPU provider kernel events only. Actual profile SHA-256 `17cf2a5b5814644ae191b5a3b5b93ead2bf9215432264c7b30f889a1f840a476`.
+- Results archived privately. This demonstrates Android x86_64 CPU correctness only. ARM64 packaging passed separately, but ARM64 runtime, physical PJZ110 and HTP v79 remain unverified. Next: native ARM64 CPU runtime validation or controlled device test packaging, then licensed QNN backend execution evidence. No APK uploaded or device action requested; kernel offline candidates are unchanged.
+
 ## 2026-12-11 10:03 UTC — Official Android emulator launcher exercised
 
 - [Run 48755453336](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755453336) assembled both x86_64 APKs and installed the image. A direct `ldd` invocation on packaged QEMU, without the launcher environment, reported bundled Qt and Android emulator libraries unresolved; this is not a guest or app failure. The [official emulator source](https://android.googlesource.com/platform/external/qemu/%2B/refs/heads/emu-main-dev/android/docs/DEVELOPMENT.md) confirms the launcher manages those paths.
