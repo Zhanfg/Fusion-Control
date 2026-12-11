@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 00:05 UTC — Same-run 6.6 GKI module cohort audit dispatched
+
+- [Control `7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09`](https://github.com/Zhanfg/OnePlus13-kernel/blob/7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09/docs/PREVIEW-01-GKI-COHORT.md) adds a default-off, read-only capture from the exact OEM flattened system_dlkm. It retains signed module bytes, load/depmod text indexes and per-file hashes, not a partition image, key, signing change or installer. Six new and four existing ext4 host tests passed, including duplicate names, links, missing roots, compressed-module rejection and absent structural trailers. Source lock, toolchain and kernel configuration are unchanged.
+- [Full OEM cohort-capture run 48677768400](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400) was dispatched once after verifying there was no active equivalent run and the previous successful package retained only ten optional modules. The old build key is not reusable across independent compilation; obtain the Image and cohort together. When ready, independently inspect cryptographic validity, exact closure/selection, stock firmware interactions and the three directly requested GKI modules at risk. No new downloadable output or device action yet. Both delivered artifacts remain offline only.
+
 ## 2026-12-10 23:49 UTC — Do not call the 6.6 artifact stock-compatible: GKI trust dependency found
 
 - Read the actual verified 6.6 Image's Android GKI policy tables, not just source allowlists: 9,199 sorted access entries in the fixed-width table; the separate 507-entry protected export table is byte-identical to the pinned source's generated representation. `CONFIG_MODULE_SIG_PROTECT` is still enabled. All 986 stock unsigned vendor module occurrences have their captured versioned vmlinux imports inside the actual access table (other dependency classes remain separate).
