@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 07:06 UTC — Exact 4K runfiles scoped-evidence collector is ready for the next necessary OEM build
+
+- The verified 48714790626 log creates `sun_perf_dist.runfiles` under the wrapper's own `oki/bazel-cache`, not a guaranteed kernel-platform convenience symlink. The pinned [vendor 4K rule](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8750/blob/6028f47faddaa27700f8dd3a1d83906ea8f27170/msm_kernel_la.bzl) feeds `//common:kernel_aarch64` and `//msm-kernel:sun_perf` into one flattened distribution which permits duplicate names. No individual table path is in the completed archive.
+- Build-control [`04817350169f01343f95c0b6caaa334b5f4a04ba`](https://github.com/Zhanfg/OnePlus13-kernel/commit/04817350169f01343f95c0b6caaa334b5f4a04ba) now selects the original outputs through actual exact-4K dist runfiles manifests under that wrapper cache and records manifest and file hashes. It rejects 16K, flattened fallback, missing/ambiguous configuration and symlink alias. On a clean checkout: all 25 preflight unit tests passed (six selector tests), and all 101 static checks passed. [Private follow-up receipt](https://github.com/Zhanfg/Charon-Reference-Vault/blob/f718985cc433a9edc6f6b3f586ae1f3305103b23/analysis/pjz110-17.0.1.202/charon-memory-oem-scoped-capture-followup.json).
+- This is a capture-path change, not a new compiled kernel, device sign-off or recovery of the archived run's discarded outputs. The last verified artifact and control SHA remain unchanged. No duplicate full build was started. Both Preview 01 lines and Memory Preview 02 remain not flashable.
+
 ## 2026-12-11 06:51 UTC — Memory Preview 02 complete OEM Image and paired flat evidence verified (offline only)
 
 - Authenticated PR #40 comment `7612572036` from GitHub Actions, and independently confirmed [run 48714790626 attempt 1](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48714790626) on the allowlisted OEM workflow completed successfully. Source `b8fbf979b7b128513c86a113959be440e10c33d3`, tree `5fb99fb51a4c9777356d9af8162995b38ef0153d`, control `e92f3c9446e606bf7dc5a32e8d9542601838e6b7`. No re-dispatch.
