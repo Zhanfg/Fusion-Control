@@ -24,8 +24,8 @@ property. This requests official dependencies under their own licenses;
 do not redistribute an HTP build without verifying authorization. No
 HTP profile is built or uploaded by default. The app first compares CPU
 outputs against both pinned originals and requires CPU-only trace events.
-A captured HTP result is still not proof of DSP execution. No Android
-instrumentation or device testing is currently claimed.
+A captured HTP result is still not proof of DSP execution. No physical device
+or HTP test is currently claimed.
 
 The separate CI emulator job exercises the same app CPU runner on an official
 x86_64 API 35 emulator using a debug-only instrumented test. The explicit
@@ -33,3 +33,13 @@ x86_64 API 35 emulator using a debug-only instrumented test. The explicit
 change the default ARM64 package. The job reads back both independent test
 outputs and the actual CPU provider trace. It neither publishes an APK nor
 proves operation on PJZ110, ARM64, or HTP.
+
+### Review an HTP capture offline
+
+Run `python ../verify_htp_capture.py /path/to/one-exported-htp-session` from this
+folder. Use the HTP subdirectory of one app-private session from the debug app,
+not a device-wide export. The verifier reads the two expected output files, the
+capture receipt, and ORT JSON plus provider CSV. It rejects CPU fallback,
+missing backend dispatch, corrupt bytes, and unreadable trace schemas. The
+result is still an unattested content check. Backend device rows are reported,
+not treated as automatic proof of physical PJZ110/HTP v79 execution.

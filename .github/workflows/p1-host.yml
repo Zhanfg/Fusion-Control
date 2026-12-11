@@ -24,3 +24,6 @@ jobs:
           sudo apt-get install -y -qq python3-jsonschema
           cargo +1.85.1 build --locked --bin fusionctl
           /usr/bin/python3 tests/check_cli_schema.py target/debug/fusionctl
+      - name: Verify offline HTP capture gate (synthetic host cases)
+        working-directory: prototypes/video-interpolation/android-htp
+        run: python3 -m unittest -v test_verify_htp_capture
