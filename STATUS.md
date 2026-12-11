@@ -1,5 +1,12 @@
 # Project status
 
+## 2026-12-11 09:04 UTC — Android CPU-only reference APK passed packaging verification
+
+- [Run 48746147215](https://github.com/Zhanfg/Fusion-Control/actions/runs/48746147215) reached Java compilation and rejected unavailable `Files.readString` in the Android compile SDK. [Fix c1ededa69](https://github.com/Zhanfg/Fusion-Control/commit/c1ededa69d5818acb80eff03c7b5753a22c22f25) uses bounded UTF-8 reads on Android and portable writes for optional HTP capture.
+- [Run 48750255366](https://github.com/Zhanfg/Fusion-Control/actions/runs/48750255366) built and signed the APK, but the final manifest gate found a merged Internet permission. [Fix a7fbc7cfa](https://github.com/Zhanfg/Fusion-Control/commit/a7fbc7cfac00b0f407ca8e6c7c98637f94cb6f28) removes Internet and external-storage permissions at manifest merge; the actual APK check remains in place.
+- [Run 48750473764](https://github.com/Zhanfg/Fusion-Control/actions/runs/48750473764) passed SDK, Android build, debug APK v2 signature, exact `org.charon.probe.cpu` package, ARM64-only two ORT libraries and absence of QNN, permission gate and embedded original-model SHA. APK SHA-256 `cc0a3539a678ee041e8f44fd6436368281973de8072e95ab73429a0025ffab2d`. This workflow does not upload the APK. No Android device execution/HTP evidence or user device action. Next: controlled private CPU runtime verification, before the HTP variant.
+- P0/P1 OEM and 6.18 build states are unchanged; their offline evidence is not flashable. No duplicate OEM CI dispatched.
+
 ## 2026-12-11 08:35 UTC — Offline Android app source and CPU-only APK verification started
 
 - [App source `8c3cdeae46f32e61d333fc6a496033384cf98cb6`](https://github.com/Zhanfg/Fusion-Control/tree/8c3cdeae46f32e61d333fc6a496033384cf98cb6/prototypes/video-interpolation/android-htp/apk) adds a local UI and exact CPU reference before any optional HTP capture. The default has no QNN dependencies, root, Internet/storage permissions, or upload; HTP is an explicit local build option only. Committed manifest, default-off option, CPU-only CI and no artifact publication were checked.
