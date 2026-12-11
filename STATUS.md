@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 09:33 UTC — Android guest runner prerequisite isolated
+
+- [Run 48754848914](https://github.com/Zhanfg/Fusion-Control/actions/runs/48754848914) compiled both x86_64 APKs, then QEMU stopped before boot with an unresolved `libpulse.so.0` dependency. The separate [ARM64 packaging regression 48754848871](https://github.com/Zhanfg/Fusion-Control/actions/runs/48754848871) passed.
+- [Commit 3b73aa469](https://github.com/Zhanfg/Fusion-Control/commit/3b73aa4698c8a6b5461ec49c4132e363084b6465) fixes the ephemeral CI runner dependency and checks dynamic library resolution before boot. [Replacement run 48755185605](https://github.com/Zhanfg/Fusion-Control/actions/runs/48755185605) has started. The test gates and app remain unchanged. No guest inference result or package delivery yet.
+
 ## 2026-12-11 09:32 UTC — Android CPU guest execution gate started
 
 - [Source a59506db0](https://github.com/Zhanfg/Fusion-Control/commit/a59506db01e385b097dd9282c4819d599e766a5f) adds a separate debug-only API 35 x86_64 instrumentation run of the actual Android CPU runner. The native ARM64 default build is unchanged; the emulator override refuses HTP. No APK is distributed.
