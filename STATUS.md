@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-11 01:03 UTC — Same-run 6.6 GKI CMS integrity audit ready
+
+- [Control `1a4341e48d18db104c1518e9453c2497be84e76c`](https://github.com/Zhanfg/OnePlus13-kernel/blob/1a4341e48d18db104c1518e9453c2497be84e76c/docs/PREVIEW-01-GKI-COHORT.md) adds a detached CMS verifier for every exact cohort module against the matching certificate physically found in the same hash-verified Image. It records member/certificate hashes and bitflip rejection, with no preloaded certificate accepted as trust. All six host fixtures passed, including attached content, missing/ambiguous or wrong cert, malformed trailer and tampered payload. This is still a host validation of the checker, not a cohort or device pass.
+- [48677768400](https://github.com/Zhanfg/OnePlus13-kernel/actions/runs/48677768400) remains in the pinned full OEM build on control `7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09`, cumulative source `6f1ecdf646e9e19361ef399fe72b3c6805fea82d`. No new build or flashable artifact. Next: exact closure, CRC/provider replay and CMS on the new cohort once CI delivers it. Charon-Next remains offline-only; no phone action requested.
+
 ## 2026-12-11 00:33 UTC — Exact stock normal GKI load-closure checker ready
 
 - [Control `ec269db2286aed6f8e77ecf7c38c537da45c0de2`](https://github.com/Zhanfg/OnePlus13-kernel/blob/ec269db2286aed6f8e77ecf7c38c537da45c0de2/docs/PREVIEW-01-GKI-COHORT.md) adds a read-only audit pinned to the actual Image, CI control/source lock and same-run cohort archive. It checks each module/index byte hash, follows exact-name hard dependencies, distinguishes available built-ins, detects absent roots/edges and collisions, and flags stock roots not reached by candidate lists. Six host tests passed. The checksum-bound stock evidence supplied 78 exact normal system_dlkm roots, including Bluetooth, RTL8150 and 9pnet_fd. Candidate result, signing and runtime remain separate.
