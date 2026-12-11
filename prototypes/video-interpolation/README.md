@@ -53,3 +53,22 @@ or real-time claims from this result.
 - [ONNX Runtime QNN EP: options, fallback and profiling](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider)
 
 Source-only candidate for a future Android harness: [QNN EP commit `31a5868`](https://github.com/onnxruntime/onnxruntime-qnn/blob/31a5868a977adefb8aefc0cb982a225f4bfcd8de/onnxruntime/core/providers/qnn/soc_utility/soc_utils.cc#L283-L292) accepts `79`; [its SoC table](https://github.com/onnxruntime/onnxruntime-qnn/blob/31a5868a977adefb8aefc0cb982a225f4bfcd8de/onnxruntime/core/providers/qnn/soc_utility/soc_table.h#L32) maps SM8750 to 79. This is not a selected release, built Android runtime, redistribution approval, or hardware result.
+
+## Native Linux CPU control
+
+A C++17 client now runs both fixed UINT8 cases through the ORT C/C++ API;
+it is a control for future native Android work, not a QNN/HTP runner.
+Acquire the official [ORT v1.23.2 headers](https://github.com/microsoft/onnxruntime/tree/v1.23.2/include/onnxruntime/core/session)
+and the matching Linux shared library separately. No runtime or model from
+the reference archive is distributed. With the above Python fixture
+generated as `fixture`:
+
+```sh
+bash build-native-cpu-probe.sh python3 "$ORT_HEADERS" "$ORT_LIBRARY" fixture cpu-build
+env -u LD_LIBRARY_PATH -u LD_PRELOAD ./cpu-build/charon-native-cpu-probe native-result
+python3 native_probe_fixture.py verify-cpu fixture native-result
+```
+
+The verifier checks exact bytes and CPU-only compute events independently
+of the executable's exit status. The runner refuses to overwrite results.
+Validated on Linux x86-64; no Android or DSP result is implied.
