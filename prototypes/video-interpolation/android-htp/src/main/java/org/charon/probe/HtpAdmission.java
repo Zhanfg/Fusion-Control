@@ -132,9 +132,9 @@ public final class HtpAdmission {
                 !Files.isRegularFile(qnnTrace) || Files.size(qnnTrace) == 0) {
             throw new IOException("Required provider traces unavailable");
         }
-        Files.writeString(evidence.resolve("capture.txt"),
-                "scope=unattested HTP candidate capture\n"
+        Files.write(evidence.resolve("capture.txt"),
+                ("scope=unattested HTP candidate capture\n"
                 + "model=PJZ110\nsoc=SM8750\nrequested_htp_arch=79\nort=1.30.0\n"
-                + "cpu_fallback=disabled\nrequires_external_trace_review=true\n");
+                + "cpu_fallback=disabled\nrequires_external_trace_review=true\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 }

@@ -68,7 +68,11 @@ final class CpuControl {
         }
         if (!trace.getParent().equals(root) || Files.size(trace) <= 0 || Files.size(trace) > (1 << 20))
             throw new IOException("没有可核对的 CPU 执行记录。");
-        var events = new JSONArray(Files.readString(trace));
+        byte[] profile;
+        try (var in = Files.newInputStream(trace)) { profile = in.readNBytes((1 << 20) + 1); }
+        if (profile.length == 0 || profile.length > (1 << 20))
+            throw new IOException("CPU 执行记录超出大小限制。");
+        var events = new JSONArray(new String(profile, java.nio.charset.StandardCharsets.UTF_8));
         int kernels = 0;
         for (int i = 0; i < events.length(); i++) {
             var event = events.getJSONObject(i);
