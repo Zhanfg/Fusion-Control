@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-11 11:03 UTC — Source-only HTP Android build passed; runtime license confirmation pending
+
+- [Commit 85553af2](https://github.com/Zhanfg/Fusion-Control/commit/85553af20b4c5f798bfff79c2f00770cce8d6ddb) adds an explicit SDK-only HTP flavor, normal optional `libcdsprpc.so` Android declaration, and a build-settings guard before any Qualcomm runtime dependency resolution. [Run 48769272465](https://github.com/Zhanfg/Fusion-Control/actions/runs/48769272465) confirmed a non-accepted attempt is refused offline; the source-only package `org.charon.probe.htpcheck` assembled, passed v2 signature verification, contained exactly the two pinned ARM64 ORT CPU libraries, and no Qualcomm runtime. APK SHA-256 `31ef486a1259986c48d822d9adfacfd787cb0f5fbe2012dd3812b3bec7e2f2fb`; not uploaded or run.
+- QNN Runtime 2.53.0 Maven metadata names the AI Hub Model License, but the exact archive's embedded PDF is the Qualcomm AI Stack License, SHA-256 `ec1dccfdcba5c6e64126e84199b8362bf4999107bfa567ebe831dbb4c461692b`. Only the license and notice were read by bounded HTTP range, not runtime binary members. Exact terms and evidence privately archived. Owner review and explicit acceptance requested before any internal runtime build; no npufg code/model use, runtime release, device validation, or security changes.
+- Existing P0/P1 OEM runs unchanged and no new OEM builds launched. All prior candidate links remain offline-only and not flashable.
+
 ## 2026-12-11 10:33 UTC — Offline gate for the HTP v79 probe
 
 - [Source c78a6a26](https://github.com/Zhanfg/Fusion-Control/commit/c78a6a26067b71f51ee6797ea5861287ebb272f4) implements bounded, offline admission of one HTP capture: verifies both original outputs; rejects CPU or unlabelled nodes; requires distinct positive QAIRT BACKEND execute roots paired with ORT QNN activity and independent provider CSV execute rows. It distinguishes setup/host rows and always returns hardware attestation false.
