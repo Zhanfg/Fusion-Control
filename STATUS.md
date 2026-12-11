@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-11 11:42 UTC — Host DT overlay trial bounded and archived
+
+- Upstream libfdt 1.7.2 did not complete any of the 24 independent Sun base × overlay trials inside 25 seconds per trial. Archived all timeouts and actual raw node inventory privately; this is not evidence that the OnePlus bootloader cannot apply those overlays. Exact raw 13/6 hash matches remain valid, runtime binding is still unknown, and the official paired test images have not changed. Temporary raw images were cleared. No new build or device action.
+
 ## 2026-12-11 11:40 UTC — Exact stock .202 base DT inventory complete
 
 - Reproduced both entire hash-pinned `vendor_boot` and `dtbo` partitions in 27 HTTP ranges totaling 15,569,894 bytes from the previously verified 9,362,396,418-byte OTA. All 13 base DTB and 6 DTBO hashes independently match the first full-OTA artifact.
