@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-11 14:00 UTC — Corrected the Charon-Next recovery link in the offline handoff
+
+- The previous Charon-Next recovery URL returned 404. The [private cohort index](https://github.com/Zhanfg/Charon-Reference-Vault/blob/e6333549819a631418caecec2ebbc5f01836ba80/analysis/pjz110-17.0.1.202/offline-candidate-handoff/offline-cohorts.json) now points at the exact PJZ110 .202 [recovery prerequisites](https://github.com/Zhanfg/Charon-Next/blob/4b464b4182cc20ffa0d648b663ee4614e8d914b4/docs/PREVIEW-01-PJZ110-202-GATE.md#recovery-prerequisites-no-flash-authorization), with the read-only stock-image checker verified to exist at the same commit. Only that URL changed in the index. Source, build, checksums and all device gates are unchanged; no download, rerun or device action.
+
 ## 2026-12-11 12:00 UTC — Preview 01 integration branches pinned to the verified OEM cohort
 
 - Fast-forwarded only the dedicated `integration/preview-01-oem-6.6.118` branches, with no force, main merge or rerun. GitHub reported zero divergence from the prior heads and confirmed the new refs: Charon source [`6f1ecdf6`](https://github.com/Zhanfg/Charon/commit/6f1ecdf646e9e19361ef399fe72b3c6805fea82d) and build control [`7b6c18d6`](https://github.com/Zhanfg/OnePlus13-kernel/commit/7b6c18d6f2e4c8bf84c7b28f60c4fe1517b03e09). The immutable lock retains the original fix ref for provenance. This freezes the already-built Clang 18 / ordinary LZ4 candidate, not a new binary.
