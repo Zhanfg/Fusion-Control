@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-11 21:13 UTC — Offline Preview artifacts preserved before CI retention expiry
+
+- Verified private archival copies for three existing candidate ZIPs and their three compact evidence ZIPs, totaling 155,483,453 bytes. All six original lengths and SHA-256 digests matched independent authenticated reads of the stored copies. The original Actions links and retention dates remain the provenance; nothing was rebuilt, published, or changed on a device. The existing source and acceptance gates are unchanged: all three candidates remain **offline-only, not flashable**.
+
 ## 2026-12-11 14:00 UTC — Corrected the Charon-Next recovery link in the offline handoff
 
 - The previous Charon-Next recovery URL returned 404. The [private cohort index](https://github.com/Zhanfg/Charon-Reference-Vault/blob/e6333549819a631418caecec2ebbc5f01836ba80/analysis/pjz110-17.0.1.202/offline-candidate-handoff/offline-cohorts.json) now points at the exact PJZ110 .202 [recovery prerequisites](https://github.com/Zhanfg/Charon-Next/blob/4b464b4182cc20ffa0d648b663ee4614e8d914b4/docs/PREVIEW-01-PJZ110-202-GATE.md#recovery-prerequisites-no-flash-authorization), with the read-only stock-image checker verified to exist at the same commit. Only that URL changed in the index. Source, build, checksums and all device gates are unchanged; no download, rerun or device action.
