@@ -1,5 +1,10 @@
 # Project status
 
+## 2026-12-12 — Internal QNN HTP v79 Android probe packaged
+
+- [Source 85553af2](https://github.com/Zhanfg/Fusion-Control/commit/85553af20b4c5f798bfff79c2f00770cce8d6ddb), official QNN Runtime 2.53.0, QNN provider 2.9.0, and ORT Android 1.30.0 assembled into a private ARM64 debug APK. Verified APK v2 signature, 24 byte-identical native library entries against official AARs (including the original v79 DSP skeleton), both original test cases, optional stock `libcdsprpc.so` declaration, and absence of network or shared-storage permissions. Verification here covers packaging and the exact bundled fixture bytes, not inference.
+- No reference-module models or binaries, no public APK, no phone installation, and no DSP execution or stock-device acceptance claimed. Kernel Preview artifacts and flash gates are unchanged.
+
 ## 2026-12-11 21:13 UTC — Offline Preview artifacts preserved before CI retention expiry
 
 - Verified private archival copies for three existing candidate ZIPs and their three compact evidence ZIPs, totaling 155,483,453 bytes. All six original lengths and SHA-256 digests matched independent authenticated reads of the stored copies. The original Actions links and retention dates remain the provenance; nothing was rebuilt, published, or changed on a device. The existing source and acceptance gates are unchanged: all three candidates remain **offline-only, not flashable**.
